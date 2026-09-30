@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医临床思维训练平台 · 学习画像</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="profile" data-role="student">
+<div class="app">
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div><h1>我的学习画像</h1><p>四诊采集、辨证分析、治法方药、临床决策四项能力可视化，随训练动态更新。</p></div>
+    </div>
+
+    <div class="profile-grid">
+      <section class="card">
+        <div class="card-head"><h3>能力雷达图</h3><span class="tag">示意数据</span></div>
+        <div class="radar-wrap" id="radar"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>四项能力指标</h3></div>
+        <div class="rings" id="profile-rings"></div>
+      </section>
+
+      <section class="card full">
+        <div class="card-head"><h3>能力成长趋势</h3><span class="tag">近 6 周</span></div>
+        <div id="trend"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>待提升能力</h3></div>
+        <div class="weak-item"><span class="tag warn">治法方药</span>方药与证候的匹配度有待加强</div>
+        <div class="weak-item"><span class="tag warn">辨证分析</span>辨证理由对舌象信息的引用不足</div>
+        <a class="text-link" href="path.html">查看学习路径建议 ›</a>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>最近训练</h3></div>
+        <div class="train-list">
+          <div class="train-row"><span class="t-name">头痛病例 · 完整训练</span><span class="t-meta">今日 · 82 分</span></div>
+          <div class="train-row"><span class="t-name">咳嗽病例 · 专项训练</span><span class="t-meta">昨日 · 76 分</span></div>
+          <div class="train-row"><span class="t-name">胃脘痛病例 · 完整训练</span><span class="t-meta">3 天前 · 71 分</span></div>
+          <div class="train-row"><span class="t-name">眩晕病例 · 完整训练</span><span class="t-meta">上周 · 68 分</span></div>
+          <div class="train-row"><span class="t-name">失眠病例 · 专项训练</span><span class="t-meta">上周 · 65 分</span></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      <span class="foot-brand">中医临床思维训练平台 · 广西中医药大学</span>
+      <span>版本 V1.0（草案）· 密级：内部资料 · 2026 年 9 月</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

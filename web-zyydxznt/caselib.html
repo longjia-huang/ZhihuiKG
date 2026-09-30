@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医临床思维训练平台 · 病例库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="caselib" data-role="student">
+<div class="app">
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div><h1>病例库</h1><p>选择病种，预览病例与素材，进入模拟诊疗。</p></div>
+    </div>
+
+    <div class="caselib">
+      <aside class="case-list">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" id="case-search" placeholder="搜索病例名称、病种">
+        </div>
+        <ul class="case-items">
+          <li class="case-item is-active" data-case="headache"><span class="case-dot"></span>头痛 <small>4 例</small></li>
+          <li class="case-item" data-case="cough"><span class="case-dot"></span>咳嗽 <small>6 例</small></li>
+          <li class="case-item" data-case="stomach"><span class="case-dot"></span>胃脘痛 <small>5 例</small></li>
+          <li class="case-item" data-case="dizziness"><span class="case-dot"></span>眩晕 <small>3 例</small></li>
+          <li class="case-item" data-case="insomnia"><span class="case-dot"></span>失眠 <small>2 例</small></li>
+        </ul>
+      </aside>
+
+      <div class="case-detail">
+        <span class="tag" id="case-tag">教学演示</span>
+        <h2 id="case-title">头痛病例</h2>
+        <div class="patient-line" id="case-patient"></div>
+        <p class="summary" id="case-summary"></p>
+        <div class="ask-points">
+          <h4>模拟问诊要点</h4>
+          <div class="points" id="case-points"></div>
+        </div>
+        <div class="tongue-pulse">
+          <div class="tp-item"><span>舌象</span><b id="case-tongue"></b></div>
+          <div class="tp-item"><span>脉象</span><b id="case-pulse"></b></div>
+        </div>
+        <div class="ask-points">
+          <h4>辨证参考</h4>
+          <div id="case-pattern"></div>
+        </div>
+        <a class="btn-primary" href="simulate.html">开始模拟诊疗 <span class="arrow">→</span></a>
+      </div>
+
+      <aside class="case-assets">
+        <h3>病例素材</h3>
+        <div id="case-assets"></div>
+      </aside>
+    </div>
+
+    <footer class="app-footer">
+      <span class="foot-brand">中医临床思维训练平台 · 广西中医药大学</span>
+      <span>版本 V1.0（草案）· 密级：内部资料 · 2026 年 9 月</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

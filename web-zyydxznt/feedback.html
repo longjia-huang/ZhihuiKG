@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医临床思维训练平台 · 训练反馈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="feedback" data-role="student">
+<div class="app">
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h1>头痛病例 · 本次训练反馈</h1>
+        <p>训练用时 06:42 · 提交于 2026-09-30 10:24 · 完成度 100%</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn-ghost" id="export-report">导出报告</button>
+        <a class="btn-ghost" href="caselib.html">返回病例库</a>
+      </div>
+    </div>
+
+    <!-- 得分概览 -->
+    <div class="score-banner">
+      <div class="score-main">
+        <div class="score-ring" style="--p:82"><div class="sr-inner"><b>82</b><span>分</span></div></div>
+        <div class="score-info">
+          <h2>本次训练表现良好</h2>
+          <p>辨证思路清晰，方药基本得当；注意将已查看的舌象信息充分纳入辨证理由。</p>
+          <div class="score-tags">
+            <span class="tag">四诊采集完整</span>
+            <span class="tag">辨证正确</span>
+            <span class="tag warn">2 处需改进</span>
+          </div>
+        </div>
+      </div>
+      <div class="score-ability" id="ability-bars"></div>
+    </div>
+
+    <!-- 过程反馈 + 四诊回顾 -->
+    <div class="fb-grid2">
+      <section class="card">
+        <div class="card-head"><h3>过程反馈</h3><span class="tag warn">2 处需改进</span></div>
+        <div id="defect-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>四诊采集回顾</h3><span class="tag">示意数据</span></div>
+        <div class="compare-table" id="exam-compare"></div>
+      </section>
+    </div>
+
+    <!-- 辨证方药评价 -->
+    <section class="card" style="margin-top:24px">
+      <div class="card-head"><h3>辨证与方药评价</h3><span class="tag">自动批改</span></div>
+      <div id="pattern-eval"></div>
+    </section>
+
+    <!-- 推荐学习 -->
+    <section class="card" style="margin-top:24px">
+      <div class="card-head"><h3>推荐学习</h3><span class="tag">根据错误点匹配</span></div>
+      <div class="rec-grid" id="rec-grid"></div>
+    </section>
+
+    <!-- 问诊过程回放 -->
+    <section class="card" style="margin-top:24px">
+      <div class="card-head"><h3>问诊过程回放</h3><span class="tag">关键节点</span></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <div class="fb-footer">
+      <button class="btn-primary" id="again-btn">再练一次</button>
+      <button class="btn-ghost" id="full-report">查看完整报告</button>
+      <p>复习相关知识后，返回本病例再次练习，检验理解是否掌握。</p>
+    </div>
+
+    <footer class="app-footer">
+      <span class="foot-brand">中医临床思维训练平台 · 广西中医药大学</span>
+      <span>版本 V1.0（草案）· 密级：内部资料 · 2026 年 9 月</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

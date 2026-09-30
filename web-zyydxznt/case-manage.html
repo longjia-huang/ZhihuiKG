@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医临床思维训练平台 · 案例训练</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="caseManage" data-role="teacher">
+<div class="app">
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div><h1>案例训练</h1><p>布置病例训练任务，查看各班级提交情况与训练进度。</p></div>
+      <div class="page-actions">
+        <button class="btn-primary" id="add-task">+ 布置训练任务</button>
+      </div>
+    </div>
+
+    <div class="res-toolbar">
+      <div class="search-lg">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="task-search" placeholder="搜索任务名称、班级">
+      </div>
+    </div>
+
+    <div class="task-list" id="task-list"></div>
+
+    <footer class="app-footer">
+      <span class="foot-brand">中医临床思维训练平台 · 广西中医药大学</span>
+      <span>版本 V1.0（草案）· 密级：内部资料 · 2026 年 9 月</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

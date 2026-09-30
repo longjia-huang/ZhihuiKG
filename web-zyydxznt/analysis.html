@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医临床思维训练平台 · 教师端学情分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="analysis" data-role="teacher">
+<div class="app">
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div><h1>班级学情概览</h1><p>从训练数据出发，发现学习共性问题，支持针对性教学与指导。</p></div>
+    </div>
+
+    <div class="scope-tabs" id="scope-tabs">
+      <button>学生</button><button class="is-active">班级</button><button>专业</button>
+    </div>
+
+    <div class="analysis-grid">
+      <section class="card">
+        <div class="card-head"><h3>能力维度表现</h3><span class="tag">示意数据</span></div>
+        <div class="bars" id="bars"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>共性问题</h3><span class="tag warn">需关注</span></div>
+        <div class="common-issue">
+          <img class="issue-thumb" src="assets/tongue.jpg" alt="舌象" loading="lazy">
+          <b id="issue-text">辨证理由中对舌象信息的引用不足</b>
+          <p id="issue-desc">部分学生在辨证理由的书写中，对舌象信息的引用不够充分，未能有效将舌象与证候联系。</p>
+          <button class="btn-primary sm" data-know="tongue">查看关联知识点</button>
+        </div>
+      </section>
+    </div>
+    <p class="scope-hint">可切换「个人画像」与「专业概览」，查看不同维度的学情统计。</p>
+
+    <footer class="app-footer">
+      <span class="foot-brand">中医临床思维训练平台 · 广西中医药大学</span>
+      <span>版本 V1.0（草案）· 密级：内部资料 · 2026 年 9 月</span>
+    </footer>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
