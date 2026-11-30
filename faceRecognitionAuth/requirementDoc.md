@@ -159,16 +159,22 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   .fc-camera{position:relative;height:240px;border-radius:var(--pm-radius-xl);overflow:hidden;
     background:linear-gradient(160deg,var(--pm-text-title),var(--pm-color-primary-dark) 60%,var(--pm-color-primary-dark));
     color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .fc-cam-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;background:#0b1220;
+    transform:scaleX(-1);opacity:0;transition:opacity .3s ease}
+  .fc-camera.has-stream .fc-cam-video{opacity:1}
+  .fc-camera.has-stream .fc-face{display:none}
+  .fc-camera.has-stream .fc-camera__oval{border-color:rgba(255,255,255,.62);border-style:solid}
+  .fc-camera.has-stream .fc-camera__hint{text-shadow:0 1px 4px rgba(0,0,0,.65)}
   .fc-camera__oval{position:absolute;left:50%;top:46%;width:128px;height:160px;transform:translate(-50%,-50%);
-    border:2px dashed rgba(255,255,255,.34);border-radius:50%}
+    border:2px dashed rgba(255,255,255,.34);border-radius:50%;z-index:1}
   .fc-face{width:96px;height:96px;color:rgba(255,255,255,.5);position:relative;z-index:1;margin-top:8px}
   .fc-face svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-  .fc-scan{position:absolute;left:12%;right:12%;top:20%;height:2px;background:var(--pm-color-success);
+  .fc-scan{position:absolute;left:12%;right:12%;top:20%;height:2px;background:var(--pm-color-success);z-index:2;
     box-shadow:0 0 12px var(--pm-color-success);opacity:0;border-radius:2px}
   .fc-camera.is-scanning .fc-scan{opacity:1;animation:fc-scan 1.4s ease-in-out infinite}
   @keyframes fc-scan{0%,100%{top:22%}50%{top:72%}}
-  .fc-camera__hint{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:rgba(255,255,255,.74);z-index:2}
-  .fc-camera__status{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:6px;
+  .fc-camera__hint{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:rgba(255,255,255,.74);z-index:3}
+  .fc-camera__status{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;
     padding:4px 12px;border-radius:var(--pm-radius-pill);background:rgba(255,255,255,.14);font-size:11px;white-space:nowrap}
   .fc-camera__status .pm-dot{background:var(--pm-color-warning)}
   .fc-camera.is-scanning .fc-camera__status .pm-dot{background:var(--pm-color-success);animation:fc-blink 1s infinite}
@@ -176,10 +182,15 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   .fc-camera.is-ok{border:1px solid var(--pm-color-success-border)}
   .fc-camera.is-ok .fc-camera__status .pm-dot{background:var(--pm-color-success)}
   .fc-camera__check{display:none;width:64px;height:64px;border-radius:50%;background:var(--pm-color-success);
-    color:#fff;place-items:center;position:relative;z-index:2}
+    color:#fff;place-items:center;position:relative;z-index:4}
   .fc-camera__check .pm-icon{width:30px;height:30px}
   .fc-camera.is-ok .fc-camera__check{display:grid}
+  .fc-camera.is-ok .fc-cam-video{opacity:.5}
   .fc-camera.is-ok .fc-face,.fc-camera.is-ok .fc-camera__oval{display:none}
+
+  .fc-cam-badge .pm-dot{background:var(--pm-color-success)}
+  .fc-cam-badge.is-off{background:var(--pm-color-warning-bg);color:var(--pm-color-warning)}
+  .fc-cam-badge.is-off .pm-dot{background:var(--pm-color-warning)}
 
   .fc-steps{display:flex;flex-direction:column;gap:2px;margin:16px 0 12px}
   .fc-step{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px;color:var(--pm-text-sub)}
@@ -315,17 +326,18 @@ pm-page（全屏，无顶部导航与左侧功能栏）
             <h2 class="fc-card__title">
               <svg class="pm-icon"><use href="#i-users"></use></svg>人脸识别认证
             </h2>
-            <span class="pm-tag pm-tag--success pm-tag--sm"><span class="pm-dot"></span>摄像头已连接</span>
+            <span class="pm-tag pm-tag--success pm-tag--sm fc-cam-badge is-off" id="camBadge"><span class="pm-dot"></span><span id="camBadgeText">摄像头待开启</span></span>
           </div>
 
           <div class="fc-camera" id="camera">
+            <video class="fc-cam-video" id="camPreview" autoplay muted playsinline></video>
             <span class="fc-camera__status"><span class="pm-dot"></span><span id="cameraStatus">等待认证</span></span>
             <span class="fc-camera__oval"></span>
             <span class="fc-face">
               <svg viewBox="0 0 120 120"><circle cx="60" cy="44" r="24"/><path d="M22 108c0-21 17-34 38-34s38 13 38 34"/></svg>
             </span>
             <span class="fc-camera__check"><svg class="pm-icon"><use href="#i-check"></use></svg></span>
-            <span class="fc-camera__hint" id="cameraHint">请正对屏幕，保持光线充足</span>
+            <span class="fc-camera__hint" id="cameraHint">点击“开始人脸识别”后将调用摄像头</span>
           </div>
 
           <div class="fc-steps">
@@ -355,7 +367,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
 
           <div class="fc-tip">
             <svg class="pm-icon"><use href="#i-settings"></use></svg>
-            <span>人脸信息经加密后仅用于本次身份核验，不用于其他用途；如多次识别失败，可联系任课教师进行人工核验。</span>
+            <span>摄像头画面仅在本机处理、不会上传，人脸信息经加密后仅用于本次身份核验；如多次识别失败，可联系任课教师进行人工核验。</span>
           </div>
         </aside>
       </div>
@@ -453,6 +465,9 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   var learning = false;
   var learnSeconds = 0;
   var DURATION = 1813;
+  var camPreview = document.getElementById('camPreview');
+  var camStream = null;
+  var camToken = 0;
 
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -474,16 +489,62 @@ pm-page（全屏，无顶部导航与左侧功能栏）
     else { text.textContent = '待开始'; }
   }
 
+  function setCamBadge(ok, text){
+    var badge = $('#camBadge');
+    badge.classList.toggle('is-off', !ok);
+    $('#camBadgeText').textContent = text || (ok ? '摄像头已连接' : '摄像头待开启');
+  }
+
+  function stopCamera(){
+    if(camStream){
+      camStream.getTracks().forEach(function(t){ t.stop(); });
+      camStream = null;
+    }
+  }
+
+  function openCamera(done){
+    function fail(msg){
+      setCamBadge(false);
+      done(false, msg);
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      fail('当前浏览器不支持调用摄像头，已切换模拟识别'); return;
+    }
+    if(!window.isSecureContext){
+      fail('需通过 https 或 localhost 访问才能调用摄像头，已切换模拟识别'); return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false })
+      .then(function(stream){
+        camStream = stream;
+        camPreview.srcObject = stream;
+        var p = camPreview.play();
+        if(p && p.catch){ p.catch(function(){}); }
+        $('#camera').classList.add('has-stream');
+        setCamBadge(true);
+        done(true, '');
+      })
+      .catch(function(err){
+        var name = err && err.name;
+        var msg = name === 'NotAllowedError' ? '摄像头权限被拒绝，已切换模拟识别'
+                : name === 'NotFoundError' ? '未检测到摄像头设备，已切换模拟识别'
+                : '无法访问摄像头，已切换模拟识别';
+        fail(msg);
+      });
+  }
+
   function resetAuth(){
+    camToken++;
+    stopCamera();
     if(progressTimer){ clearInterval(progressTimer); progressTimer = null; }
     scanning = false;
     authed = false;
     progress = 0;
     setProgress(0);
     [1, 2, 3].forEach(function(n){ setStep(n, 'wait'); });
-    $('#camera').classList.remove('is-scanning', 'is-ok');
+    $('#camera').classList.remove('is-scanning', 'is-ok', 'has-stream');
+    setCamBadge(false);
     $('#cameraStatus').textContent = '等待认证';
-    $('#cameraHint').textContent = '请正对屏幕，保持光线充足';
+    $('#cameraHint').textContent = '点击“开始人脸识别”后将调用摄像头';
     $('#authBtn').disabled = false;
     $('#authBtnText').textContent = '开始人脸识别';
     $('#retryBtn').style.display = 'none';
@@ -512,12 +573,23 @@ pm-page（全屏，无顶部导航与左侧功能栏）
     [1, 2, 3].forEach(function(n){ setStep(n, 'wait'); });
     setStep(1, 'active');
     $('#camera').classList.add('is-scanning');
-    $('#cameraStatus').textContent = '活体检测中';
-    $('#cameraHint').textContent = '请保持面部在取景框内，不要遮挡';
+    $('#cameraStatus').textContent = '正在连接摄像头…';
+    $('#cameraHint').textContent = '请在浏览器提示中允许使用摄像头';
     $('#authBtn').disabled = true;
     $('#authBtnText').textContent = '识别中…';
     $('#retryBtn').style.display = 'none';
 
+    var token = ++camToken;
+    openCamera(function(ok, msg){
+      if(token !== camToken || !scanning) return;
+      if(!ok){ toast(msg); }
+      $('#cameraStatus').textContent = '活体检测中';
+      $('#cameraHint').textContent = ok ? '请保持面部在取景框内，不要遮挡' : '模拟识别中，请保持面部在取景框内';
+      runScanProgress();
+    });
+  }
+
+  function runScanProgress(){
     progressTimer = setInterval(function(){
       progress = Math.min(100, progress + 2);
       setProgress(progress);
@@ -543,6 +615,9 @@ pm-page（全屏，无顶部导航与左侧功能栏）
     $('#authBtn').disabled = false;
     if(!ok){ toast('认证未通过，请重新识别'); resetAuth(); return; }
     authed = true;
+    var liveCam = !!camStream;
+    stopCamera();
+    setCamBadge(true, liveCam ? '活体核验完成' : '模拟核验完成');
     setStep(3, 'done');
     $('#camera').classList.add('is-ok');
     $('#cameraStatus').textContent = '认证通过';
@@ -569,6 +644,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
     resetAuth();
     setTimeout(startAuth, 200);
   });
+  window.addEventListener('pagehide', stopCamera);
 
   /* ---------- 课程学习 ---------- */
   function updateLearningUI(){
