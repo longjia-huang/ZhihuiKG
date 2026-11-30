@@ -1,76 +1,289 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>网站集合导航</title>
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-    body{background:#f7f8fa;padding:40px 20px}
-    .container{max-width:1000px;margin:0 auto}
-    .title{text-align:center;margin-bottom:40px;font-size:28px;color:#222}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill(),minmax(260px,1fr));gap:20px}
-    .card{background:white;border-radius:12px;padding:30px;box-shadow:0 4px 12px rgba(0,0,0,0.08);text-decoration:none;color:#333;transition:0.3s}
-    .card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.1)}
-    .card h3{font-size:20px;margin-bottom:10px;color:#2f54eb}
-    .card p{font-size:14px;color:#666;line-height:1.5}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教学功能演示总览 · AI 教学中心</title>
+<link rel="stylesheet" href="./02.UI主题内容/skills/polymas-ui/assets/pm-ui.css">
+<style>
+  /* 页面级样式（仅使用 pm- 设计变量） */
+  /* 修正 pm-ui.css 中分页 .pm-page 与主容器同名造成的居中冲突 */
+  main.pm-page{align-items:stretch;justify-content:flex-start;height:auto;min-width:0;width:100%;max-width:1680px;margin:0 auto;
+    padding:24px 28px 28px;background:var(--pm-bg-page);border-radius:0;cursor:default;color:var(--pm-text-title)}
+
+  /* 顶部主视觉 */
+  .hp-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:center;
+    padding:32px 36px;border-radius:var(--pm-radius-xl);overflow:hidden;color:#fff;
+    background:linear-gradient(120deg,#002b66 0%,#0a3fa8 52%,#1546f2 100%)}
+  .hp-hero::before{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.20),rgba(255,255,255,0) 68%);pointer-events:none}
+  .hp-hero::after{content:"";position:absolute;left:36%;bottom:-190px;width:420px;height:420px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.10);pointer-events:none}
+  .hp-hero__main{position:relative;z-index:1;min-width:0}
+  .hp-hero__tag{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--pm-radius-pill);
+    background:rgba(255,255,255,.16);font-size:12px;letter-spacing:.4px}
+  .hp-hero__title{margin:16px 0 0;font-family:var(--pm-font-display);font-size:36px;line-height:46px;font-weight:700;letter-spacing:1px}
+  .hp-hero__desc{margin:10px 0 0;font-size:14px;line-height:24px;color:rgba(255,255,255,.80);max-width:620px}
+  .hp-hero__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .hp-hero__chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--pm-radius-pill);
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);font-size:12px;color:rgba(255,255,255,.92)}
+  .hp-hero__chip b{font-weight:600}
+  .hp-hero__chip .pm-icon{width:14px;height:14px;opacity:.85}
+
+  /* 课程卡片 */
+  .hp-course{position:relative;z-index:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+    border-radius:var(--pm-radius-xl);padding:12px;backdrop-filter:blur(6px)}
+  .hp-course__thumb{position:relative;border-radius:var(--pm-radius-lg);overflow:hidden;aspect-ratio:16/9;background:#001a40}
+  .hp-course__thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .hp-course__dur{position:absolute;right:10px;bottom:8px;padding:2px 8px;border-radius:var(--pm-radius-sm);
+    background:rgba(0,0,0,.6);font-size:11px;font-variant-numeric:tabular-nums}
+  .hp-course__body{padding:12px 4px 4px}
+  .hp-course__name{font-size:15px;font-weight:600;margin:0}
+  .hp-course__meta{margin:6px 0 0;font-size:12px;line-height:18px;color:rgba(255,255,255,.72)}
+  .hp-course__live{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:rgba(255,255,255,.86)}
+  .hp-course__live .pm-dot{background:var(--pm-color-success)}
+  .hp-course__live--off .pm-dot{background:var(--pm-color-warning)}
+
+  /* 功能列表 */
+  .hp-section{margin-top:24px}
+  .hp-section__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .hp-section__title{margin:0;font-size:18px;font-weight:600}
+  .hp-section__desc{margin:4px 0 0;font-size:13px;color:var(--pm-text-sub)}
+
+  .hp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .hp-card{position:relative;display:flex;flex-direction:column;background:var(--pm-bg-container);border:1px solid transparent;
+    border-radius:var(--pm-radius-xl);padding:22px 22px 18px;text-decoration:none;color:inherit;
+    transition:transform var(--pm-transition),box-shadow var(--pm-transition),border-color var(--pm-transition)}
+  .hp-card:hover{transform:translateY(-3px);box-shadow:var(--pm-shadow-md);border-color:var(--pm-color-primary-border)}
+  .hp-card:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(21,70,242,.18);border-color:var(--pm-color-primary)}
+  .hp-card__top{display:flex;align-items:flex-start;gap:14px;padding-right:44px}
+  .hp-card__icon{width:44px;height:44px;flex:none;border-radius:var(--pm-radius-lg);display:grid;place-items:center;
+    background:var(--pm-color-primary-bg);color:var(--pm-color-primary)}
+  .hp-card__icon .pm-icon{width:22px;height:22px}
+  .hp-card__no{position:absolute;right:22px;top:20px;font-family:var(--pm-font-display);font-size:26px;line-height:1;
+    font-weight:700;color:var(--pm-bg-profound);letter-spacing:1px}
+  .hp-card__title{margin:0;font-size:17px;line-height:25px;font-weight:600}
+  .hp-card__sub{margin:4px 0 0;font-size:12px;color:var(--pm-text-sub)}
+  .hp-card__desc{margin:14px 0 0;font-size:13px;line-height:21px;color:var(--pm-text-content);flex:1}
+  .hp-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hp-card__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;
+    border-top:1px solid var(--pm-border-shallow)}
+  .hp-card__stat{font-size:12px;color:var(--pm-text-sub)}
+  .hp-card__stat b{color:var(--pm-text-title);font-weight:600}
+  .hp-card__go{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--pm-color-primary)}
+  .hp-card__go .pm-icon{width:14px;height:14px;transition:transform var(--pm-transition)}
+  .hp-card:hover .hp-card__go .pm-icon{transform:translateX(3px)}
+
+  /* 底部 */
+  .hp-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    margin-top:22px;padding:16px 20px;border-radius:var(--pm-radius-xl);background:var(--pm-bg-container);
+    font-size:12px;color:var(--pm-text-sub)}
+  .hp-foot__left{display:flex;align-items:center;gap:8px}
+  .hp-foot__left .pm-icon{width:15px;height:15px;color:var(--pm-color-primary)}
+  .hp-foot__links{display:flex;align-items:center;gap:6px}
+
+  @media(max-width:1280px){
+    .hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hp-hero{grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:28px}
+  }
+  @media(max-width:992px){
+    .hp-hero{grid-template-columns:minmax(0,1fr)}
+    .hp-course{display:flex;gap:12px;align-items:center}
+    .hp-course__thumb{width:180px;flex:none}
+    .hp-course__body{padding:0 4px}
+    .hp-hero__title{font-size:30px;line-height:40px}
+  }
+  @media(max-width:768px){
+    .hp-grid{grid-template-columns:minmax(0,1fr)}
+    .hp-hero__title{font-size:26px;line-height:36px}
+    .hp-course{flex-direction:column;align-items:stretch}
+    .hp-course__thumb{width:100%}
+    .hp-foot{flex-direction:column;align-items:flex-start}
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1 class="title">网站集合导航</h1>
-    <div class="grid">
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.2.9-1.2 1.8"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 3.5 8l8.5 4.5L20.5 8z"/><path d="m3.5 12.2 8.5 4.5 8.5-4.5"/><path d="m3.5 16.4 8.5 4.5 8.5-4.5"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.6"/><circle cx="6.5" cy="17.5" r="2.6"/><path d="M8.7 8.3 20 19M8.7 15.7 20 5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/><path d="m9 13 1.6 1.6L14 11.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 5.8v5.4c0 4.2 2.8 7.6 7 9.6 4.2-2 7-5.4 7-9.6V5.8z"/><path d="m9 11.8 2 2 4-4.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16.5v-4M12.5 16.5V8M17 16.5v-6.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="12.5" height="13" rx="2"/><path d="m16 10 4.5-2.4v8.8L16 14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+</svg>
 
-      <a href="./website-demo/topindex.html" class="card">
-        <h3>智慧知识图谱演示站</h3>
-        <p>原演示项目，包含能力图谱、AI课程、虚拟实验等</p>
+<main class="pm-page">
+  <!-- 主视觉 -->
+  <header class="hp-hero">
+    <div class="hp-hero__main">
+      <span class="hp-hero__tag">北海卫生学校 · 智慧课程中心</span>
+      <h1 class="hp-hero__title">教学功能演示总览</h1>
+      <p class="hp-hero__desc">围绕「阻塞性肺疾病（COPD）」课程视频，拆分为 6 个单功能页面，覆盖视频学习、考试组卷、身份认证与门户统计的完整教学流程。</p>
+      <div class="hp-hero__meta">
+        <span class="hp-hero__chip"><svg class="pm-icon"><use href="#i-layers"/></svg><b>6</b> 个功能页面</span>
+        <span class="hp-hero__chip"><svg class="pm-icon"><use href="#i-video"/></svg><b>4</b> 个页面联动视频</span>
+        <span class="hp-hero__chip"><svg class="pm-icon"><use href="#i-quiz"/></svg><b>4</b> 个断点测验</span>
+      </div>
+    </div>
+    <aside class="hp-course">
+      <div class="hp-course__thumb">
+        <img src="./videoPoster.jpg" alt="阻塞性肺疾病课程封面">
+        <span class="hp-course__dur">30:13</span>
+      </div>
+      <div class="hp-course__body">
+        <p class="hp-course__name">阻塞性肺疾病（COPD）</p>
+        <p class="hp-course__meta">第 3 讲 · 内科学 · 隋准<br>北京大学人民医院 · 640×360</p>
+        <span class="hp-course__live"><i class="pm-dot"></i>课程视频已接入 4 个功能页</span>
+      </div>
+    </aside>
+  </header>
+
+  <!-- 功能入口 -->
+  <section class="hp-section">
+    <div class="hp-section__head">
+      <div>
+        <h2 class="hp-section__title">功能页面</h2>
+        <p class="hp-section__desc">点击任意卡片进入对应功能演示页，页面以 100% 缩放全屏呈现。</p>
+      </div>
+    </div>
+
+    <div class="hp-grid">
+      <a class="hp-card" href="./videoInteractiveQuiz/videoInteractiveQuiz.html" target="_blank" rel="noopener">
+        <span class="hp-card__no">01</span>
+        <div class="hp-card__top">
+          <span class="hp-card__icon"><svg class="pm-icon"><use href="#i-quiz"/></svg></span>
+          <div>
+            <h3 class="hp-card__title">视频互动测验</h3>
+            <p class="hp-card__sub">视频 · 断点弹题 · 回看策略</p>
+          </div>
+        </div>
+        <p class="hp-card__desc">在视频任意时间点插入单选、多选与对错题，支持答错回看、重复作答与答案解析查看。</p>
+        <div class="hp-card__tags">
+          <span class="pm-tag pm-tag--primary pm-tag--sm">视频联动</span>
+          <span class="pm-tag pm-tag--sm">断点测验</span>
+        </div>
+        <div class="hp-card__foot">
+          <span class="hp-card__stat"><b>4</b> 个测验点</span>
+          <span class="hp-card__go">进入演示 <svg class="pm-icon"><use href="#i-arrow"/></svg></span>
+        </div>
       </a>
 
-      <a href="./website-LG/wenxyuan.html" class="card">
-        <h3>广西民族大学文学院课程中心</h3>
-        <p>原演示项目，包含能力图谱、AI课程、虚拟实验等</p>
+      <a class="hp-card" href="./videoEnhancementDanmaku/videoEnhancementDanmaku.html" target="_blank" rel="noopener">
+        <span class="hp-card__no">02</span>
+        <div class="hp-card__top">
+          <span class="hp-card__icon"><svg class="pm-icon"><use href="#i-layers"/></svg></span>
+          <div>
+            <h3 class="hp-card__title">视频增强与弹幕</h3>
+            <p class="hp-card__sub">PPT 浮层 · 知识点 · 弹幕互动</p>
+          </div>
+        </div>
+        <p class="hp-card__desc">在视频上叠加图片、PPT、知识点、批注与字幕，PPT 浮层可拖动并与视频窗口切换，支持学生弹幕。</p>
+        <div class="hp-card__tags">
+          <span class="pm-tag pm-tag--primary pm-tag--sm">视频联动</span>
+          <span class="pm-tag pm-tag--success pm-tag--sm">弹幕</span>
+        </div>
+        <div class="hp-card__foot">
+          <span class="hp-card__stat"><b>6</b> 项嵌入素材</span>
+          <span class="hp-card__go">进入演示 <svg class="pm-icon"><use href="#i-arrow"/></svg></span>
+        </div>
       </a>
 
-      <a href="./website-demoHHH/yanshiindex.html" class="card">
-        <h3>智慧知识图谱演示站（红灰黄）</h3>
-        <p>第二个独立完整网站</p>
+      <a class="hp-card" href="./videoVirtualEditing/videoVirtualEditing.html" target="_blank" rel="noopener">
+        <span class="hp-card__no">03</span>
+        <div class="hp-card__top">
+          <span class="hp-card__icon"><svg class="pm-icon"><use href="#i-scissors"/></svg></span>
+          <div>
+            <h3 class="hp-card__title">视频虚拟剪辑</h3>
+            <p class="hp-card__sub">时间轴 · 双滑块 · 片段生成</p>
+          </div>
+        </div>
+        <p class="hp-card__desc">拖动起止点或手动输入时间完成在线剪辑，不改动原始视频，同一视频可反复生成不同教学片段。</p>
+        <div class="hp-card__tags">
+          <span class="pm-tag pm-tag--primary pm-tag--sm">视频联动</span>
+          <span class="pm-tag pm-tag--sm">在线剪辑</span>
+        </div>
+        <div class="hp-card__foot">
+          <span class="hp-card__stat"><b>3</b> 个已生成片段</span>
+          <span class="hp-card__go">进入演示 <svg class="pm-icon"><use href="#i-arrow"/></svg></span>
+        </div>
       </a>
 
-      <a href="./websit-xinzhihuibao/xinzhihuibao.html" class="card">
-        <h3>信职汇报</h3>
-        <p>第三个独立完整网站</p>
+      <a class="hp-card" href="./examRandomPaper/examRandomPaper.html" target="_blank" rel="noopener">
+        <span class="hp-card__no">04</span>
+        <div class="hp-card__top">
+          <span class="hp-card__icon"><svg class="pm-icon"><use href="#i-file"/></svg></span>
+          <div>
+            <h3 class="hp-card__title">考试随机组卷</h3>
+            <p class="hp-card__sub">多套试卷 · 重复率 · 达标检测</p>
+          </div>
+        </div>
+        <p class="hp-card__desc">发布考试时自动随机组卷，一次生成多套试卷，可设置试题重复率上限并实时检测是否达标。</p>
+        <div class="hp-card__tags">
+          <span class="pm-tag pm-tag--purple pm-tag--sm">考试</span>
+          <span class="pm-tag pm-tag--sm">随机组卷</span>
+        </div>
+        <div class="hp-card__foot">
+          <span class="hp-card__stat"><b>3</b> 套试卷配置</span>
+          <span class="hp-card__go">进入演示 <svg class="pm-icon"><use href="#i-arrow"/></svg></span>
+        </div>
       </a>
 
-      <a href="./websit-dongbu/dongbu.html" class="card">
-        <h3>视评智能AI测评系统 </h3>
+      <a class="hp-card" href="./faceRecognitionAuth/faceRecognitionAuth.html" target="_blank" rel="noopener">
+        <span class="hp-card__no">05</span>
+        <div class="hp-card__top">
+          <span class="hp-card__icon"><svg class="pm-icon"><use href="#i-shield"/></svg></span>
+          <div>
+            <h3 class="hp-card__title">课程学习身份认证</h3>
+            <p class="hp-card__sub">人脸识别 · 解锁播放 · 随机复检</p>
+          </div>
+        </div>
+        <p class="hp-card__desc">进入课程前需完成人脸识别，认证通过后解锁并播放课程视频，学习过程中按规则随机复检。</p>
+        <div class="hp-card__tags">
+          <span class="pm-tag pm-tag--primary pm-tag--sm">视频联动</span>
+          <span class="pm-tag pm-tag--success pm-tag--sm">人脸认证</span>
+        </div>
+        <div class="hp-card__foot">
+          <span class="hp-card__stat"><b>1</b> 人已认证</span>
+          <span class="hp-card__go">进入演示 <svg class="pm-icon"><use href="#i-arrow"/></svg></span>
+        </div>
       </a>
-      <a href="./ai-edu-sharing-report/ai-edu-sharing-report.html" class="card">
-        <h3>智能体课程 </h3>
-      </a>
-      <a href="./smart-course-competitive-analysis/smart-course-competitive-analysis.html" class="card">
-        <h3>竞品分析 </h3>
-      </a>
-      <a href="./websit-YSzc/index.html" class="card">
-        <h3>中医药【专创】 </h3>
-      </a>
-      <a href="./websit-YSxuek/index.html" class="card">
-        <h3>中医药【学科】 </h3>
-      </a>
-      <a href="./web-ndge/ndgeKJT.html" class="card">
-        <h3>南丁格尔π智能体-四层架构图 </h3>
-      </a>
-      <a href="./web-xnfz/a001index.html" class="card">
-        <h3>南丁格尔π智能体-虚拟仿真 </h3>
-      </a>
-      <a href="./web-xzAIjxzx/index.html" class="card">
-        <h3>【pb1】智慧教学中心 </h3>
-      </a>
-      <a href="./web-yans2/index.html" class="card">
-        <h3>【pb2】智慧教学中心 </h3>
-      </a>
-      <a href="./web-zyydxznt/intro.html" class="card">
-        <h3>广西中医药大学智能体项目 </h3>
+
+      <a class="hp-card" href="./portalAccessStatistics/portalAccessStatistics.html" target="_blank" rel="noopener">
+        <span class="hp-card__no">06</span>
+        <div class="hp-card__top">
+          <span class="hp-card__icon"><svg class="pm-icon"><use href="#i-chart"/></svg></span>
+          <div>
+            <h3 class="hp-card__title">门户访问统计</h3>
+            <p class="hp-card__sub">PV / UV · 设备占比 · 资源排行</p>
+          </div>
+        </div>
+        <p class="hp-card__desc">统计门户访问量、访问明细、设备占比、模块访问与资源访问排行，支持时间段筛选与 IP 检索。</p>
+        <div class="hp-card__tags">
+          <span class="pm-tag pm-tag--warning pm-tag--sm">数据分析</span>
+          <span class="pm-tag pm-tag--sm">访问统计</span>
+        </div>
+        <div class="hp-card__foot">
+          <span class="hp-card__stat"><b>30</b> 天统计周期</span>
+          <span class="hp-card__go">进入演示 <svg class="pm-icon"><use href="#i-arrow"/></svg></span>
+        </div>
       </a>
     </div>
-  </div>
+  </section>
+
+  <!-- 底部说明 -->
+  <footer class="hp-foot">
+    <div class="hp-foot__left">
+      <svg class="pm-icon"><use href="#i-info"/></svg>
+      <span>全部页面基于 UI 模板库 pm-ui.css 构建，无顶部导航与左侧栏，100% 缩放即可完整查看。</span>
+    </div>
+    <div class="hp-foot__links">
+      <span>北海卫生学校 · 智慧课程中心 · 2026</span>
+    </div>
+  </footer>
+</main>
 </body>
 </html>

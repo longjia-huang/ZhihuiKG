@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polymas UI 模板库 · 智慧课程设计规范</title>
+<style id="pm-tokens">
+/* =========================================================
+   Polymas UI · Design Tokens
+   来源：AI 教学中心（教师端）V2.10.16 线上样式
+   ========================================================= */
+:root{
+  /* 品牌色 */
+  --pm-color-primary:#1546f2;
+  --pm-color-primary-hover:#4080ff;
+  --pm-color-primary-active:#0055cc;
+  --pm-color-primary-disabled:#bfdaff;
+  --pm-color-primary-bg:#f2f7ff;
+  --pm-color-primary-border:#8cbcff;
+  --pm-color-primary-deep:#004099;
+  --pm-color-primary-dark:#002b66;
+
+  /* 功能色 */
+  --pm-color-success:#00c261;
+  --pm-color-success-hover:#1fcc75;
+  --pm-color-success-bg:#edfaf4;
+  --pm-color-success-border:#7be0ae;
+  --pm-color-warning:#ffa200;
+  --pm-color-warning-hover:#ffc359;
+  --pm-color-warning-bg:#fffaf2;
+  --pm-color-warning-border:#ffd58c;
+  --pm-color-danger:#ff2626;
+  --pm-color-danger-hover:#ff5959;
+  --pm-color-danger-bg:#fff2f2;
+  --pm-color-danger-border:#ffbfbf;
+  --pm-color-purple:#8321ff;
+  --pm-color-purple-bg:#fdf5ff;
+  --pm-color-pink:#ff009a;
+  --pm-color-pink-bg:#fff5f9;
+
+  /* 文字色 */
+  --pm-text-title:#1d2129;
+  --pm-text-content:#4e5969;
+  --pm-text-sub:#86909c;
+  --pm-text-tip:#c9cdd4;
+  --pm-text-inverse:#ffffff;
+
+  /* 背景色 */
+  --pm-bg-page:#f5f5f5;
+  --pm-bg-container:#ffffff;
+  --pm-bg-sub:#f2f3f5;
+  --pm-bg-shallow:#f7f8fa;
+  --pm-bg-profound:#e5e6eb;
+  --pm-bg-weighty:#c9cdd4;
+
+  /* 描边色 */
+  --pm-border-default:#e5e6eb;
+  --pm-border-shallow:#f2f3f5;
+  --pm-border-profound:#c9cdd4;
+  --pm-border-emphasize:#86909c;
+
+  /* 字体 */
+  --pm-font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;
+  --pm-font-display:"DingTalk JinBuTi","PingFang SC","Microsoft YaHei",sans-serif;
+
+  /* 字号 */
+  --pm-fs-10:10px;
+  --pm-fs-12:12px;
+  --pm-fs-14:14px;
+  --pm-fs-16:16px;
+  --pm-fs-18:18px;
+  --pm-fs-20:20px;
+  --pm-fs-24:24px;
+  --pm-fs-30:30px;
+  --pm-fs-32:32px;
+  --pm-fs-40:40px;
+
+  /* 行高 */
+  --pm-lh-14:14px;
+  --pm-lh-20:20px;
+  --pm-lh-22:22px;
+  --pm-lh-24:24px;
+  --pm-lh-32:32px;
+  --pm-lh-40:40px;
+
+  /* 间距（4px 栅格） */
+  --pm-space-1:4px;
+  --pm-space-2:8px;
+  --pm-space-3:12px;
+  --pm-space-4:16px;
+  --pm-space-5:20px;
+  --pm-space-6:24px;
+  --pm-space-8:32px;
+  --pm-space-10:40px;
+  --pm-space-12:48px;
+  --pm-space-16:64px;
+  --pm-space-18:72px;
+
+  /* 圆角 */
+  --pm-radius-xs:2px;
+  --pm-radius-sm:4px;
+  --pm-radius-md:6px;
+  --pm-radius-lg:8px;
+  --pm-radius-xl:12px;
+  --pm-radius-2xl:16px;
+  --pm-radius-3xl:24px;
+  --pm-radius-pill:100px;
+
+  /* 阴影 */
+  --pm-shadow-none:none;
+  --pm-shadow-sm:0 2px 8px rgba(29,33,41,.06);
+  --pm-shadow-md:0 6px 20px rgba(29,33,41,.08);
+  --pm-shadow-lg:0 6px 36px rgba(0,0,0,.12);
+
+  /* 动效 */
+  --pm-transition:.2s ease;
+
+  /* 布局 */
+  --pm-nav-width:80px;
+  --pm-gutter:16px;
+  --pm-page-padding:32px 16px 16px;
+  --pm-content-max:1440px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--pm-font-family);
+  font-size:var(--pm-fs-14);
+  line-height:var(--pm-lh-22);
+  color:var(--pm-text-title);
+  background:var(--pm-bg-page);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+a{color:var(--pm-color-primary)}
+img{max-width:100%;display:block}
+</style>
+
+<style id="pm-components">
+/* =========================================================
+   Polymas UI · Components
+   命名：pm- 前缀 BEM 风格（块__元素--修饰）
+   ========================================================= */
+
+/* ---------- 按钮 ---------- */
+.pm-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:38px;padding:0 16px;border:1px solid transparent;border-radius:var(--pm-radius-lg);
+  background:var(--pm-bg-container);color:var(--pm-text-content);
+  font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);font-weight:500;
+  cursor:pointer;white-space:nowrap;user-select:none;outline:none;
+  transition:background-color var(--pm-transition),color var(--pm-transition),border-color var(--pm-transition),box-shadow var(--pm-transition);
+}
+.pm-btn:hover{background:var(--pm-bg-sub)}
+.pm-btn:active{background:var(--pm-bg-profound)}
+.pm-btn:focus-visible{box-shadow:0 0 0 3px rgba(21,70,242,.18)}
+.pm-btn .pm-icon{width:16px;height:16px;flex:none}
+.pm-btn--primary{background:var(--pm-color-primary);color:#fff}
+.pm-btn--primary:hover{background:var(--pm-color-primary-hover)}
+.pm-btn--primary:active{background:var(--pm-color-primary-active)}
+.pm-btn--secondary{background:#fff;border-color:var(--pm-border-default);color:var(--pm-text-title)}
+.pm-btn--secondary:hover{background:#fff;border-color:var(--pm-color-primary-border);color:var(--pm-color-primary)}
+.pm-btn--ghost{background:transparent;color:var(--pm-text-content)}
+.pm-btn--ghost:hover{background:var(--pm-bg-sub)}
+.pm-btn--text{padding:0 4px;background:transparent;color:var(--pm-color-primary)}
+.pm-btn--text:hover{background:transparent;color:var(--pm-color-primary-hover)}
+.pm-btn--danger{background:var(--pm-color-danger);color:#fff}
+.pm-btn--danger:hover{background:var(--pm-color-danger-hover)}
+.pm-btn--success{background:var(--pm-color-success);color:#fff}
+.pm-btn--success:hover{background:var(--pm-color-success-hover)}
+.pm-btn--lg{height:40px;padding:0 24px;font-size:var(--pm-fs-16);line-height:var(--pm-lh-24)}
+.pm-btn--sm{height:34px;padding:0 12px;border-radius:var(--pm-radius-md)}
+.pm-btn--xs{height:24px;padding:0 8px;border-radius:var(--pm-radius-md);font-size:var(--pm-fs-12)}
+.pm-btn--pill{border-radius:var(--pm-radius-pill)}
+.pm-btn:disabled,.pm-btn.is-disabled{background:var(--pm-color-primary-disabled);border-color:transparent;color:#fff;cursor:not-allowed}
+.pm-btn--secondary:disabled{background:#fff;border-color:var(--pm-border-default);color:var(--pm-text-tip)}
+.pm-btn--ghost:disabled,.pm-btn--text:disabled{background:transparent;color:var(--pm-text-tip)}
+
+/* 图标按钮 */
+.pm-icon-btn{
+  width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:var(--pm-radius-md);background:transparent;color:var(--pm-text-content);
+  cursor:pointer;transition:background-color var(--pm-transition),color var(--pm-transition);
+}
+.pm-icon-btn:hover{background:var(--pm-bg-sub);color:var(--pm-text-title)}
+.pm-icon-btn .pm-icon{width:16px;height:16px}
+
+/* ---------- 图标 ---------- */
+.pm-icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pm-icon--sm{width:14px;height:14px}
+.pm-icon--lg{width:22px;height:22px}
+
+/* ---------- 输入框 ---------- */
+.pm-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pm-label{font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);color:var(--pm-text-content)}
+.pm-label--required::before{content:"*";color:var(--pm-color-danger);margin-right:4px}
+.pm-input{
+  width:100%;height:38px;padding:0 12px;border:1px solid var(--pm-border-default);
+  border-radius:var(--pm-radius-lg);background:#fff;color:var(--pm-text-title);
+  font-size:var(--pm-fs-14);outline:none;transition:border-color var(--pm-transition),box-shadow var(--pm-transition);
+}
+.pm-input::placeholder{color:var(--pm-text-tip)}
+.pm-input:hover{border-color:var(--pm-border-emphasize)}
+.pm-input:focus{border-color:var(--pm-color-primary);box-shadow:0 0 0 3px rgba(21,70,242,.1)}
+.pm-textarea{
+  width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--pm-border-default);
+  border-radius:var(--pm-radius-lg);background:#fff;color:var(--pm-text-title);
+  font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);resize:vertical;outline:none;
+  transition:border-color var(--pm-transition),box-shadow var(--pm-transition);
+}
+.pm-textarea::placeholder{color:var(--pm-text-tip)}
+.pm-textarea:focus{border-color:var(--pm-color-primary);box-shadow:0 0 0 3px rgba(21,70,242,.1)}
+.pm-select-wrap{position:relative;display:flex;align-items:center}
+.pm-select{
+  width:100%;height:38px;padding:0 36px 0 12px;border:1px solid var(--pm-border-default);
+  border-radius:var(--pm-radius-lg);background:#fff;color:var(--pm-text-title);
+  font-size:var(--pm-fs-14);outline:none;appearance:none;cursor:pointer;
+  transition:border-color var(--pm-transition),box-shadow var(--pm-transition);
+}
+.pm-select:hover{border-color:var(--pm-border-emphasize)}
+.pm-select:focus{border-color:var(--pm-color-primary);box-shadow:0 0 0 3px rgba(21,70,242,.1)}
+.pm-select-wrap .pm-icon{position:absolute;right:12px;pointer-events:none;color:var(--pm-text-sub)}
+.pm-help{font-size:var(--pm-fs-12);line-height:var(--pm-lh-20);color:var(--pm-text-sub)}
+
+/* 搜索框（胶囊） */
+.pm-search{
+  display:flex;align-items:center;gap:8px;height:38px;padding:0 8px 0 14px;
+  border:1px solid transparent;border-radius:var(--pm-radius-pill);background:var(--pm-bg-shallow);
+  transition:background-color var(--pm-transition),border-color var(--pm-transition);
+}
+.pm-search:hover{background:var(--pm-bg-sub)}
+.pm-search:focus-within{background:#fff;border-color:var(--pm-color-primary)}
+.pm-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;color:var(--pm-text-title);font-size:var(--pm-fs-14)}
+.pm-search input::placeholder{color:var(--pm-text-tip)}
+.pm-search .pm-icon{color:var(--pm-text-sub);flex:none}
+.pm-search__btn{
+  width:26px;height:26px;flex:none;display:grid;place-items:center;
+  border:0;border-radius:50%;background:var(--pm-color-primary);color:#fff;cursor:pointer;
+  transition:background-color var(--pm-transition);
+}
+.pm-search__btn:hover{background:var(--pm-color-primary-hover)}
+.pm-search__btn .pm-icon{width:14px;height:14px;color:#fff}
+
+/* ---------- 标签 ---------- */
+.pm-tag{
+  display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;
+  border-radius:var(--pm-radius-sm);background:var(--pm-bg-sub);color:var(--pm-text-sub);
+  font-size:var(--pm-fs-12);line-height:var(--pm-lh-14);font-weight:500;white-space:nowrap;
+}
+.pm-tag--primary{background:var(--pm-color-primary-bg);color:var(--pm-color-primary)}
+.pm-tag--success{background:var(--pm-color-success-bg);color:var(--pm-color-success)}
+.pm-tag--warning{background:var(--pm-color-warning-bg);color:var(--pm-color-warning)}
+.pm-tag--danger{background:var(--pm-color-danger-bg);color:var(--pm-color-danger)}
+.pm-tag--purple{background:var(--pm-color-purple-bg);color:var(--pm-color-purple)}
+.pm-tag--pink{background:var(--pm-color-pink-bg);color:var(--pm-color-pink)}
+.pm-tag--dark{background:var(--pm-text-content);color:#fff}
+.pm-tag--pill{border-radius:var(--pm-radius-pill)}
+.pm-tag--sm{height:20px;padding:0 8px}
+.pm-tag--full{background:var(--pm-color-primary);color:#fff}
+
+/* 状态点 */
+.pm-dot{width:6px;height:6px;border-radius:50%;background:var(--pm-color-success);display:inline-block}
+.pm-dot--warning{background:var(--pm-color-warning)}
+.pm-dot--danger{background:var(--pm-color-danger)}
+.pm-dot--muted{background:var(--pm-text-tip)}
+
+/* ---------- 卡片 ---------- */
+.pm-card{
+  background:var(--pm-bg-container);border-radius:var(--pm-radius-lg);
+  padding:var(--pm-space-4);transition:box-shadow var(--pm-transition),transform var(--pm-transition);
+}
+.pm-card--hover{cursor:pointer}
+.pm-card--hover:hover{box-shadow:var(--pm-shadow-md);transform:translate(0,-2px)}
+.pm-card__title{font-size:var(--pm-fs-16);line-height:var(--pm-lh-24);font-weight:500;margin:0 0 8px}
+.pm-card__desc{font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);color:var(--pm-text-sub);margin:0}
+
+/* 课程卡片（首页核心组件） */
+.pm-course-card{
+  height:216px;display:flex;flex-direction:column;position:relative;
+  background:var(--pm-bg-container);border-radius:var(--pm-radius-lg);padding-top:8px;
+  cursor:pointer;transition:transform .3s,box-shadow .3s;
+}
+.pm-course-card:hover{transform:translate(1px,-2px);box-shadow:var(--pm-shadow-md)}
+.pm-course-card__cover{
+  position:relative;height:130px;margin:0 8px 8px;border-radius:var(--pm-radius-md);
+  overflow:hidden;background:linear-gradient(135deg,#12306e,#3f6fd8 55%,#b9d2ff);
+}
+.pm-course-card__cover::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(255,255,255,.45),transparent 45%);
+}
+.pm-course-card__cover img{width:100%;height:100%;object-fit:cover}
+.pm-course-card__term{
+  position:absolute;left:8px;right:8px;bottom:0;height:28px;padding:0 8px;
+  display:flex;align-items:center;background:rgba(0,0,0,.2);color:#fff;
+  font-size:var(--pm-fs-12);line-height:var(--pm-lh-20);
+  border-radius:0 0 var(--pm-radius-md) var(--pm-radius-md);
+}
+.pm-course-card__title{
+  margin:0 0 8px;padding:0 8px 0 16px;font-size:var(--pm-fs-16);line-height:var(--pm-lh-24);
+  font-weight:500;color:var(--pm-text-title);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pm-course-card__footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 0 16px}
+.pm-course-card__teacher{
+  flex:1;min-width:0;font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);color:var(--pm-text-content);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pm-course-card__foot{display:flex;align-items:center;gap:8px;flex:none}
+
+/* 数据卡 */
+.pm-stat-card{background:#fff;border-radius:var(--pm-radius-lg);padding:20px}
+.pm-stat-card__label{font-size:var(--pm-fs-12);line-height:var(--pm-lh-20);color:var(--pm-text-sub);margin:0 0 8px}
+.pm-stat-card__value{font-size:var(--pm-fs-30);line-height:1.2;font-weight:700;color:var(--pm-text-title);letter-spacing:-.5px}
+.pm-stat-card__value small{font-size:var(--pm-fs-14);font-weight:400;color:var(--pm-text-sub);margin-left:4px}
+.pm-stat-card__trend{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:var(--pm-fs-12);color:var(--pm-color-success)}
+.pm-stat-card__trend.is-down{color:var(--pm-color-danger)}
+
+/* ---------- 导航 ---------- */
+.pm-shell{display:flex;height:100%;min-height:0;background:var(--pm-bg-page)}
+.pm-sidebar{
+  width:var(--pm-nav-width);flex:none;height:100%;display:flex;flex-direction:column;align-items:center;
+  gap:2px;padding:16px 0;background:#fff;border-right:1px solid var(--pm-border-shallow);
+}
+.pm-sidebar__logo{width:40px;height:40px;margin-bottom:20px;display:grid;place-items:center}
+.pm-sidebar__logo img{width:100%;height:100%;object-fit:contain}
+.pm-nav-item{
+  width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;
+  border-radius:var(--pm-radius-xl);color:var(--pm-text-content);font-size:var(--pm-fs-12);
+  line-height:var(--pm-lh-20);cursor:pointer;text-decoration:none;
+  transition:color var(--pm-transition);
+}
+.pm-nav-item__icon{
+  width:34px;height:34px;display:grid;place-items:center;border-radius:var(--pm-radius-xl);
+  background:var(--pm-bg-shallow);color:var(--pm-text-content);
+  transition:background-color var(--pm-transition),color var(--pm-transition);
+}
+.pm-nav-item__icon .pm-icon{width:18px;height:18px}
+.pm-nav-item:hover{color:var(--pm-text-title)}
+.pm-nav-item:hover .pm-nav-item__icon{background:var(--pm-bg-sub)}
+.pm-nav-item.is-active{color:var(--pm-color-primary);font-weight:500}
+.pm-nav-item.is-active .pm-nav-item__icon{background:var(--pm-color-primary-bg);color:var(--pm-color-primary)}
+.pm-sidebar__bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:8px}
+.pm-avatar{border-radius:50%;object-fit:cover;width:32px;height:32px;background:var(--pm-bg-profound);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:500}
+.pm-avatar--lg{width:40px;height:40px;font-size:14px}
+.pm-avatar--sm{width:24px;height:24px;font-size:10px}
+
+.pm-shell__main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.pm-topbar{
+  height:56px;flex:none;display:flex;align-items:center;gap:16px;padding:0 24px;
+  background:#fff;border-bottom:1px solid var(--pm-border-default);
+}
+.pm-breadcrumb{display:flex;align-items:center;gap:8px;font-size:var(--pm-fs-14);color:var(--pm-text-sub)}
+.pm-breadcrumb a{color:var(--pm-text-sub);text-decoration:none}
+.pm-breadcrumb a:hover{color:var(--pm-color-primary)}
+.pm-breadcrumb__sep{color:var(--pm-text-tip)}
+.pm-breadcrumb__current{color:var(--pm-text-title)}
+
+/* 子导航 */
+.pm-subnav{width:220px;flex:none;background:#fff;border-radius:var(--pm-radius-xl);padding:12px;display:flex;flex-direction:column;gap:2px}
+.pm-subnav__item{
+  display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:var(--pm-radius-lg);
+  color:var(--pm-text-content);font-size:var(--pm-fs-14);text-decoration:none;cursor:pointer;
+  transition:background-color var(--pm-transition),color var(--pm-transition);
+}
+.pm-subnav__item:hover{background:var(--pm-bg-shallow);color:var(--pm-text-title)}
+.pm-subnav__item.is-active{background:var(--pm-color-primary-bg);color:var(--pm-color-primary);font-weight:500}
+
+/* ---------- 选项卡 ---------- */
+.pm-tabs{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pm-tab{
+  height:38px;padding:0 20px;border:1px solid var(--pm-border-default);border-radius:var(--pm-radius-pill);
+  background:#fff;color:var(--pm-text-content);font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);
+  cursor:pointer;transition:all var(--pm-transition);
+}
+.pm-tab:hover{border-color:var(--pm-color-primary-border);color:var(--pm-color-primary)}
+.pm-tab.is-active{background:var(--pm-color-primary);border-color:var(--pm-color-primary);color:#fff;font-weight:500}
+.pm-tabs--line{gap:0;border-bottom:1px solid var(--pm-border-default);width:100%}
+.pm-tabs--line .pm-tab{height:44px;padding:0 16px;border:0;border-radius:0;background:transparent;position:relative}
+.pm-tabs--line .pm-tab.is-active{background:transparent;color:var(--pm-color-primary)}
+.pm-tabs--line .pm-tab.is-active::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:var(--pm-color-primary);border-radius:2px}
+
+/* ---------- 弹窗 ---------- */
+.pm-mask{
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  background:rgba(29,33,41,.45);padding:16px;
+  opacity:0;visibility:hidden;transition:opacity var(--pm-transition),visibility var(--pm-transition);
+}
+.pm-mask.is-open{opacity:1;visibility:visible}
+.pm-dialog{
+  width:480px;max-width:100%;max-height:calc(100vh - 48px);overflow:auto;
+  background:#fff;border-radius:var(--pm-radius-xl);padding:24px;
+  box-shadow:var(--pm-shadow-lg);transform:translateY(8px) scale(.98);
+  transition:transform var(--pm-transition);
+}
+.pm-mask.is-open .pm-dialog{transform:none}
+.pm-dialog__head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--pm-border-default)}
+.pm-dialog__title{font-size:var(--pm-fs-16);line-height:var(--pm-lh-24);font-weight:500;color:var(--pm-text-title)}
+.pm-dialog__body{padding:20px 0;font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);color:var(--pm-text-content)}
+.pm-dialog__foot{display:flex;justify-content:flex-end;gap:12px}
+
+/* ---------- 轻提示 ---------- */
+.pm-toast{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#fff;
+  border-radius:var(--pm-radius-lg);box-shadow:var(--pm-shadow-lg);
+  font-size:var(--pm-fs-14);color:var(--pm-text-title);
+}
+.pm-toast .pm-icon{color:var(--pm-color-success)}
+
+/* ---------- 表格 & 分页 ---------- */
+.pm-table{width:100%;border-collapse:collapse;font-size:var(--pm-fs-14);background:#fff}
+.pm-table th{
+  padding:12px 16px;text-align:left;font-weight:500;color:var(--pm-text-content);
+  background:var(--pm-bg-shallow);border-bottom:1px solid var(--pm-border-default);white-space:nowrap;
+}
+.pm-table td{padding:14px 16px;border-bottom:1px solid var(--pm-border-shallow);color:var(--pm-text-title)}
+.pm-table tbody tr:hover td{background:#fafbfc}
+.pm-table__empty{text-align:center;color:var(--pm-text-sub);padding:40px 16px}
+
+.pm-pagination{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:16px;font-size:var(--pm-fs-14)}
+.pm-page{
+  min-width:32px;height:32px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--pm-radius-md);border:0;background:transparent;color:var(--pm-text-content);
+  font-size:var(--pm-fs-14);cursor:pointer;transition:all var(--pm-transition);
+}
+.pm-page:hover{background:var(--pm-bg-sub);color:var(--pm-text-title)}
+.pm-page.is-active{background:var(--pm-color-primary);color:#fff;font-weight:500}
+.pm-page:disabled{color:var(--pm-text-tip);cursor:not-allowed;background:transparent}
+.pm-pagination__total{color:var(--pm-text-sub);font-size:var(--pm-fs-12);margin-right:auto}
+
+/* ---------- 表单控件 ---------- */
+.pm-switch{position:relative;width:40px;height:22px;border-radius:var(--pm-radius-pill);background:var(--pm-bg-weighty);cursor:pointer;transition:background-color var(--pm-transition);border:0;padding:0;flex:none}
+.pm-switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform var(--pm-transition)}
+.pm-switch.is-on{background:var(--pm-color-primary)}
+.pm-switch.is-on::after{transform:translateX(18px)}
+.pm-check{display:inline-flex;align-items:center;gap:8px;font-size:var(--pm-fs-14);color:var(--pm-text-content);cursor:pointer}
+.pm-check input{width:16px;height:16px;accent-color:var(--pm-color-primary);cursor:pointer;margin:0}
+
+/* ---------- 提示 / 空状态 / 骨架 ---------- */
+.pm-alert{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:var(--pm-radius-lg);border:1px solid transparent;font-size:var(--pm-fs-14);line-height:var(--pm-lh-22)}
+.pm-alert .pm-icon{flex:none;margin-top:2px}
+.pm-alert--info{background:var(--pm-color-primary-bg);border-color:var(--pm-color-primary-border);color:var(--pm-color-primary-deep)}
+.pm-alert--success{background:var(--pm-color-success-bg);border-color:var(--pm-color-success-border);color:#007a3d}
+.pm-alert--warning{background:var(--pm-color-warning-bg);border-color:var(--pm-color-warning-border);color:#a86b00}
+.pm-alert--danger{background:var(--pm-color-danger-bg);border-color:var(--pm-color-danger-border);color:#b31212}
+
+.pm-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px}
+.pm-empty__icon{width:72px;height:72px;border-radius:50%;background:var(--pm-bg-shallow);display:grid;place-items:center;color:var(--pm-text-tip);margin-bottom:16px}
+.pm-empty__icon .pm-icon{width:32px;height:32px}
+.pm-empty__title{margin:0 0 6px;font-size:var(--pm-fs-16);font-weight:500;color:var(--pm-text-content)}
+.pm-empty__desc{margin:0 0 20px;font-size:var(--pm-fs-14);color:var(--pm-text-sub)}
+
+.pm-skeleton{background:linear-gradient(90deg,var(--pm-bg-shallow) 25%,var(--pm-bg-profound) 37%,var(--pm-bg-shallow) 63%);background-size:400% 100%;animation:pm-skeleton 1.4s ease infinite;border-radius:var(--pm-radius-md)}
+@keyframes pm-skeleton{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.pm-skeleton--text{height:14px;margin-bottom:8px}
+.pm-skeleton--title{height:24px;width:40%;margin-bottom:16px}
+
+/* ---------- 进度 ---------- */
+.pm-progress{height:6px;border-radius:var(--pm-radius-pill);background:var(--pm-bg-profound);overflow:hidden}
+.pm-progress__bar{height:100%;border-radius:inherit;background:var(--pm-color-primary);transition:width .4s ease}
+.pm-progress--success .pm-progress__bar{background:var(--pm-color-success)}
+.pm-progress--warning .pm-progress__bar{background:var(--pm-color-warning)}
+
+/* ---------- 列表行 ---------- */
+.pm-list{display:flex;flex-direction:column}
+.pm-list-row{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--pm-radius-lg);
+  transition:background-color var(--pm-transition);cursor:pointer;
+}
+.pm-list-row:hover{background:var(--pm-bg-shallow)}
+.pm-list-row__icon{
+  width:36px;height:36px;flex:none;border-radius:var(--pm-radius-lg);background:var(--pm-color-primary-bg);
+  color:var(--pm-color-primary);display:grid;place-items:center;
+}
+.pm-list-row__main{flex:1;min-width:0}
+.pm-list-row__title{font-size:var(--pm-fs-14);line-height:var(--pm-lh-22);color:var(--pm-text-title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-list-row__meta{font-size:var(--pm-fs-12);line-height:var(--pm-lh-20);color:var(--pm-text-sub);margin-top:2px}
+
+/* ---------- 页面骨架 ---------- */
+.pm-page{flex:1;min-height:0;display:flex;flex-direction:column;padding:var(--pm-page-padding);overflow:auto}
+.pm-page__title{
+  margin:0;font-family:var(--pm-font-display);font-size:var(--pm-fs-40);line-height:1;
+  font-weight:700;color:var(--pm-text-title);letter-spacing:.5px;
+}
+.pm-page__sub{margin:10px 0 0;font-size:var(--pm-fs-14);color:var(--pm-text-sub)}
+.pm-page__head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
+.pm-page__actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pm-toolbar__left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pm-toolbar__right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+.pm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:var(--pm-gutter);margin-top:16px}
+
+.pm-panel{background:#fff;border-radius:var(--pm-radius-xl);padding:24px}
+.pm-panel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.pm-panel__title{font-size:var(--pm-fs-18);line-height:var(--pm-lh-24);font-weight:500;margin:0}
+
+.pm-split{display:flex;gap:16px;flex:1;min-height:0}
+.pm-split__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+
+/* 详情页 Hero */
+.pm-hero{
+  position:relative;overflow:hidden;border-radius:var(--pm-radius-xl);padding:32px;
+  background:linear-gradient(120deg,#0b2570 0%,#1546f2 52%,#4a8cff 100%);color:#fff;
+}
+.pm-hero::after{content:"";position:absolute;right:-60px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12)}
+.pm-hero__title{position:relative;z-index:1;margin:0;font-family:var(--pm-font-display);font-size:var(--pm-fs-32);line-height:1.2;font-weight:700}
+.pm-hero__meta{position:relative;z-index:1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:var(--pm-fs-14);color:rgba(255,255,255,.86)}
+.pm-hero__meta span{display:inline-flex;align-items:center;gap:6px}
+.pm-hero__meta .pm-icon{width:16px;height:16px;opacity:.9}
+
+/* 统计看板 */
+.pm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pm-dash{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.pm-chart{
+  height:240px;border-radius:var(--pm-radius-lg);
+  background:linear-gradient(180deg,var(--pm-color-primary-bg),#fff);border:1px solid var(--pm-border-shallow);
+  display:flex;align-items:flex-end;gap:12px;padding:20px;
+}
+.pm-chart__bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#8cbcff,#1546f2);opacity:.85}
+
+/* 配置页 */
+.pm-config{display:flex;gap:16px;flex:1;min-height:0}
+.pm-steps{width:200px;flex:none;display:flex;flex-direction:column;gap:4px;padding-top:8px}
+.pm-step{display:flex;gap:10px;padding:10px 12px;border-radius:var(--pm-radius-lg);font-size:var(--pm-fs-14);color:var(--pm-text-sub);cursor:pointer}
+.pm-step__num{width:22px;height:22px;flex:none;border-radius:50%;background:var(--pm-bg-profound);color:var(--pm-text-sub);display:grid;place-items:center;font-size:var(--pm-fs-12);font-weight:500}
+.pm-step.is-active{background:var(--pm-color-primary-bg);color:var(--pm-color-primary);font-weight:500}
+.pm-step.is-active .pm-step__num{background:var(--pm-color-primary);color:#fff}
+.pm-actionbar{
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px;padding:12px 24px;
+  background:#fff;border-radius:var(--pm-radius-xl);
+}
+
+/* ---------- 工具类 ---------- */
+.pm-line1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-muted{color:var(--pm-text-sub)}
+.pm-flex{display:flex;align-items:center}
+.pm-gap-8{gap:8px}
+.pm-gap-12{gap:12px}
+</style>
+
+<style>
+/* =========================================================
+   Documentation chrome（仅本页面使用，不属于组件库）
+   ========================================================= */
+body{background:var(--pm-bg-page)}
+.doc-topbar{
+  position:sticky;top:0;z-index:60;height:60px;display:flex;align-items:center;gap:14px;
+  padding:0 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--pm-border-default);
+}
+.doc-brand{display:flex;align-items:center;gap:10px}
+.doc-logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#1546f2,#5b9bff);display:grid;place-items:center;box-shadow:0 4px 12px rgba(21,70,242,.25)}
+.doc-logo svg{width:18px;height:18px;stroke:#fff}
+.doc-brand__name{font-size:15px;font-weight:600;letter-spacing:.2px}
+.doc-brand__ver{font-size:11px;color:var(--pm-color-primary);background:var(--pm-color-primary-bg);padding:2px 7px;border-radius:999px;margin-left:2px}
+.doc-topbar__meta{font-size:12px;color:var(--pm-text-sub);padding-left:14px;border-left:1px solid var(--pm-border-default)}
+.doc-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.doc-btn{
+  height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--pm-border-default);
+  background:#fff;color:var(--pm-text-content);font-size:12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s;
+}
+.doc-btn:hover{border-color:var(--pm-color-primary-border);color:var(--pm-color-primary)}
+.doc-btn--primary{background:var(--pm-color-primary);border-color:var(--pm-color-primary);color:#fff}
+.doc-btn--primary:hover{background:var(--pm-color-primary-hover);border-color:var(--pm-color-primary-hover);color:#fff}
+
+.doc-layout{max-width:1420px;margin:0 auto;padding:0 24px;display:flex;gap:38px;align-items:flex-start}
+.doc-nav{position:sticky;top:60px;width:208px;flex:none;max-height:calc(100vh - 60px);overflow:auto;padding:28px 0 48px;scrollbar-width:thin}
+.doc-nav__group{margin-bottom:18px}
+.doc-nav__label{font-size:10px;letter-spacing:.14em;color:var(--pm-text-tip);padding:0 10px;margin-bottom:6px;font-weight:600}
+.doc-nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--pm-text-content);text-decoration:none;font-size:13px;line-height:20px;transition:.15s}
+.doc-nav a:hover{background:var(--pm-bg-sub);color:var(--pm-text-title)}
+.doc-nav a.is-active{background:var(--pm-color-primary-bg);color:var(--pm-color-primary);font-weight:500}
+
+.doc-main{flex:1;min-width:0;max-width:1080px;padding:32px 0 120px}
+.doc-section{scroll-margin-top:80px;margin-bottom:64px}
+.doc-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--pm-color-primary);margin-bottom:8px}
+.doc-h2{font-family:var(--pm-font-display);font-size:28px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:.3px}
+.doc-h3{font-size:18px;line-height:26px;margin:32px 0 10px;font-weight:600}
+.doc-lead{color:var(--pm-text-content);font-size:14px;line-height:23px;max-width:840px;margin:0 0 24px}
+.doc-card{background:#fff;border:1px solid #ececf1;border-radius:12px;padding:24px}
+
+.doc-hero{position:relative;overflow:hidden;background:#fff;border:1px solid #ececf1;border-radius:16px;padding:42px 44px 34px;margin-bottom:56px}
+.doc-hero::after{content:"";position:absolute;right:-90px;top:-130px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(21,70,242,.16),rgba(21,70,242,0) 68%);pointer-events:none}
+.doc-hero__kicker{position:relative;z-index:1;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--pm-color-primary)}
+.doc-hero h1{position:relative;z-index:1;font-family:var(--pm-font-display);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:.5px;margin:14px 0 12px}
+.doc-hero__desc{position:relative;z-index:1;max-width:680px;color:var(--pm-text-content);font-size:14px;line-height:23px;margin:0}
+.doc-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.doc-hero__meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;padding-top:20px;border-top:1px dashed var(--pm-border-default);font-size:12px;color:var(--pm-text-sub)}
+.doc-hero__meta b{color:var(--pm-text-content);font-weight:500}
+
+.doc-overview{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.doc-overview__item{background:#fff;border:1px solid #ececf1;border-radius:12px;padding:22px}
+.doc-overview__icon{width:36px;height:36px;border-radius:10px;background:var(--pm-color-primary-bg);color:var(--pm-color-primary);display:grid;place-items:center;margin-bottom:14px}
+.doc-overview__icon svg{width:18px;height:18px}
+.doc-overview h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.doc-overview p,.doc-overview li{font-size:13px;line-height:21px;color:var(--pm-text-content);margin:0}
+.doc-overview ul{margin:0;padding-left:16px}
+.doc-overview li{margin-bottom:4px}
+
+/* 色板 */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:12px}
+.sw{border:1px solid #ececf1;border-radius:8px;overflow:hidden;background:#fff}
+.sw__chip{height:58px}
+.sw__meta{padding:8px 10px;font-size:11px;line-height:16px}
+.sw__name{color:var(--pm-text-title);font-weight:500}
+.sw__hex{color:var(--pm-text-sub);font-family:Consolas,monospace;font-size:10px;letter-spacing:.2px}
+.sw__token{color:var(--pm-text-tip);font-family:Consolas,monospace;font-size:9px;display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+
+.doc-table{width:100%;border-collapse:collapse;font-size:13px}
+.doc-table th{text-align:left;font-weight:500;color:var(--pm-text-sub);background:var(--pm-bg-shallow);padding:10px 14px;border-bottom:1px solid var(--pm-border-default);font-size:12px}
+.doc-table td{padding:12px 14px;border-bottom:1px solid var(--pm-border-shallow);color:var(--pm-text-content);vertical-align:middle}
+.doc-table tr:last-child td{border-bottom:0}
+.doc-table code{font-family:Consolas,monospace;font-size:11px;color:var(--pm-color-primary);background:var(--pm-color-primary-bg);padding:1px 5px;border-radius:4px}
+
+/* 间距 / 圆角 / 阴影 */
+.space-row{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.space-row__bar{height:14px;background:var(--pm-color-primary-bg);border:1px solid var(--pm-color-primary-border);border-radius:3px}
+.space-row__label{width:120px;flex:none;font-size:12px;color:var(--pm-text-content);font-family:Consolas,monospace}
+.space-row__val{font-size:11px;color:var(--pm-text-sub);width:52px;text-align:right}
+
+.radius-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.radius-tile{text-align:center}
+.radius-tile__box{height:64px;background:#fff;border:1px solid var(--pm-border-default);margin-bottom:6px}
+.radius-tile__label{font-size:11px;color:var(--pm-text-sub);font-family:Consolas,monospace}
+
+.shadow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shadow-tile{background:#fff;border-radius:8px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--pm-text-sub);border:1px solid #f0f1f4}
+
+/* 组件块 */
+.comp{background:#fff;border:1px solid #ececf1;border-radius:12px;padding:24px;margin-bottom:20px;scroll-margin-top:80px}
+.comp__head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.comp__index{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--pm-color-primary)}
+.comp h3{margin:0;font-size:18px;line-height:26px}
+.comp__desc{margin:6px 0 16px;color:var(--pm-text-sub);font-size:12px;line-height:20px}
+.preview{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--pm-bg-shallow);border:1px solid #eef0f3;border-radius:10px;padding:24px}
+.preview--grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.preview--grid4{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch}
+.preview--stack{display:flex;flex-direction:column;align-items:stretch}
+.preview--plain{background:#fff;border-style:dashed}
+.preview--shell{padding:0;overflow:hidden;display:block}
+.comp__note{margin-top:12px;font-size:12px;line-height:20px;color:var(--pm-text-sub)}
+.comp__note b{color:var(--pm-text-content);font-weight:500}
+
+/* 代码块 */
+details.code{border:1px solid #e6e9f0;border-radius:10px;margin-top:12px;background:#0f1420;overflow:hidden}
+details.code summary{
+  cursor:pointer;padding:9px 14px;background:#151b2a;color:#98a6c0;font-size:11px;
+  display:flex;align-items:center;gap:8px;list-style:none;user-select:none;
+}
+details.code summary::-webkit-details-marker{display:none}
+details.code summary .code-label::before{content:"</>";font-family:Consolas,monospace;color:#5f7bd8;margin-right:8px}
+.code-copy{
+  margin-left:auto;height:24px;padding:0 10px;border-radius:6px;border:1px solid #2c3854;
+  background:#1b2337;color:#aebbd4;font-size:11px;cursor:pointer;transition:.2s;
+}
+.code-copy:hover{background:#25304a;color:#fff}
+details.code pre{margin:0;padding:16px;overflow:auto;color:#cfd9ee;font:11.5px/19px Consolas,ui-monospace,monospace;white-space:pre;tab-size:2}
+details.code[open] summary{border-bottom:1px solid #222b3f}
+
+/* 线框 */
+.wf{display:flex;height:272px;border:1px solid #e8ebf2;border-radius:10px;overflow:hidden;background:var(--pm-bg-page);margin-bottom:16px}
+.wf__rail{width:52px;flex:none;background:#fff;border-right:1px solid #eef0f3;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.wf__rail i{width:26px;height:26px;border-radius:8px;background:#f1f3f6;display:block}
+.wf__rail i:nth-child(2){background:#e6efff;border:1px solid #b9ccff}
+.wf__main{flex:1;min-width:0;padding:14px;display:flex;flex-direction:column;gap:10px}
+.wf__title{width:180px;height:24px;border-radius:6px;background:#dfe4ec}
+.wf__row{display:flex;align-items:center;gap:8px}
+.wf__pill{height:28px;width:78px;border-radius:100px;background:#fff;border:1px solid #e3e7ef}
+.wf__pill.on{background:#1546f2;border-color:#1546f2}
+.wf__input{margin-left:auto;width:150px;height:28px;border-radius:100px;background:#fff;border:1px solid #e3e7ef}
+.wf__btn{width:82px;height:28px;border-radius:100px;background:#1546f2}
+.wf__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;min-height:0}
+.wf__grid--3{grid-template-columns:repeat(3,1fr)}
+.wf__card{background:#fff;border:1px solid #eceff5;border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.wf__cover{flex:1;border-radius:4px;background:linear-gradient(135deg,#e6eeff,#f7f9ff);min-height:30px}
+.wf__line{height:6px;border-radius:3px;background:#eef1f6}
+.wf__line--60{width:60%}
+.wf__line--40{width:40%}
+.wf__panel{background:#fff;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.wf__panel--grow{flex:1}
+.wf__subnav{width:26%;background:#fff;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.wf__hero{height:74px;border-radius:8px;background:linear-gradient(120deg,#1b3fa3,#4a7cff);padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.wf__hero .wf__line{background:rgba(255,255,255,.55)}
+.wf__stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wf__stats .wf__panel{height:52px;justify-content:center}
+.wf__chart{flex:1;border-radius:8px;background:linear-gradient(180deg,#eaf1ff,#fff);border:1px solid #eef1f6;display:flex;align-items:flex-end;gap:6px;padding:8px}
+.wf__chart span{flex:1;background:#9dc0ff;border-radius:3px 3px 0 0}
+.wf__steps{width:24%;display:flex;flex-direction:column;gap:6px}
+.wf__step{height:26px;border-radius:6px;background:#fff;border:1px solid #eceff5}
+.wf__step.on{background:#e9f0ff;border-color:#bcd0ff}
+.wf__actionbar{height:36px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 10px}
+.wf__actionbar i{width:60px;height:22px;border-radius:100px;background:#eef1f6;display:block}
+.wf__actionbar i:last-child{background:#1546f2}
+
+/* 使用说明 */
+.step-list{display:flex;flex-direction:column;gap:16px}
+.step-item{display:flex;gap:14px}
+.step-item__num{width:26px;height:26px;flex:none;border-radius:50%;background:var(--pm-color-primary);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.step-item h4{margin:2px 0 4px;font-size:14px;font-weight:600}
+.step-item p{margin:0;font-size:13px;line-height:21px;color:var(--pm-text-content)}
+
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin:0;padding:0;list-style:none}
+.checklist li{position:relative;padding-left:24px;font-size:13px;line-height:21px;color:var(--pm-text-content)}
+.checklist li::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;background:var(--pm-color-success-bg);border:1px solid var(--pm-color-success-border)}
+.checklist li::after{content:"";position:absolute;left:4.5px;top:7px;width:5px;height:4px;border-left:1.5px solid var(--pm-color-success);border-bottom:1.5px solid var(--pm-color-success);transform:rotate(-45deg)}
+
+.doc-footer{border-top:1px solid var(--pm-border-default);margin-top:24px;padding-top:24px;font-size:12px;color:var(--pm-text-sub);line-height:20px}
+
+/* 演示弹窗 / toast */
+#liveToast{
+  position:fixed;left:50%;top:76px;transform:translate(-50%,-10px);opacity:0;pointer-events:none;
+  transition:.25s;z-index:1200;
+}
+#liveToast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1100px){
+  .doc-nav{display:none}
+  .doc-layout{padding:0 16px}
+  .doc-main{max-width:none}
+  .preview--grid,.preview--grid4{grid-template-columns:repeat(2,1fr)}
+  .pm-stats{grid-template-columns:repeat(2,1fr)}
+  .pm-dash{grid-template-columns:1fr}
+  .doc-overview{grid-template-columns:1fr}
+  .shadow-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .doc-topbar{padding:0 14px;gap:8px}
+  .doc-topbar__meta{display:none}
+  .doc-brand__ver{display:none}
+  .doc-hero{padding:28px 22px}
+  .doc-hero h1{font-size:32px}
+  .preview--grid,.preview--grid4{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+  .pm-page__title{font-size:32px}
+  .pm-split{flex-direction:column}
+  .pm-subnav{width:100%}
+  .pm-config{flex-direction:column}
+  .pm-steps{width:100%;flex-direction:row;overflow:auto}
+  .wf{height:240px}
+  details.code pre{font-size:11px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5M16 5.4a3.2 3.2 0 0 1 0 6.2M21 19.5c0-2.4-1.7-4.4-4-5.1"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3.5" y="12.5" width="3.5" height="6" rx="1.6"/><rect x="17" y="12.5" width="3.5" height="6" rx="1.6"/><path d="M20 18.5v.5a3 3 0 0 1-3 3h-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5M8 8l4-4 4 4"/><path d="M4.5 15v4a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5z"/><path d="M10 18a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13 3.5v5h5M9 13h6M9 16.5h4"/></symbol>
+</svg>
+
+<header class="doc-topbar">
+  <div class="doc-brand">
+    <span class="doc-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V8l5 4 3-6 3 6 5-4v10"/></svg>
+    </span>
+    <span class="doc-brand__name">Polymas UI</span>
+    <span class="doc-brand__ver">v1.0</span>
+  </div>
+  <span class="doc-topbar__meta">北海卫生学校 · 智能体课程 Demo</span>
+  <div class="doc-actions">
+    <button class="doc-btn" data-copy-el="pm-tokens">复制 Token CSS</button>
+    <button class="doc-btn" data-copy-el="pm-components">复制组件 CSS</button>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-nav" aria-label="目录">
+    <div class="doc-nav__group">
+      <div class="doc-nav__label">开始</div>
+      <a href="#overview">01 · 概览与风格</a>
+    </div>
+    <div class="doc-nav__group">
+      <div class="doc-nav__label">基础规范</div>
+      <a href="#colors">02 · 色彩系统</a>
+      <a href="#type">03 · 字体与排版</a>
+      <a href="#space">04 · 间距 / 圆角 / 阴影</a>
+    </div>
+    <div class="doc-nav__group">
+      <div class="doc-nav__label">通用组件</div>
+      <a href="#c-button">按钮 Button</a>
+      <a href="#c-input">输入框 Input</a>
+      <a href="#c-tag">标签 Tag</a>
+      <a href="#c-card">卡片 Card</a>
+      <a href="#c-nav">导航 Navigation</a>
+      <a href="#c-tabs">选项卡 Tabs</a>
+      <a href="#c-dialog">弹窗 Dialog</a>
+      <a href="#c-table">表格与分页</a>
+      <a href="#c-form">表单控件</a>
+      <a href="#c-feedback">提示 / 空状态</a>
+      <a href="#c-avatar">头像与进度</a>
+      <a href="#c-list">列表行 List</a>
+    </div>
+    <div class="doc-nav__group">
+      <div class="doc-nav__label">布局模板</div>
+      <a href="#l-shell">应用框架</a>
+      <a href="#l-home">首页 / 课程中心</a>
+      <a href="#l-list">列表 / 资源管理</a>
+      <a href="#l-detail">详情 / 课程主页</a>
+      <a href="#l-dash">控制面板</a>
+      <a href="#l-form">配置 / 表单页</a>
+    </div>
+    <div class="doc-nav__group">
+      <div class="doc-nav__label">使用说明</div>
+      <a href="#usage">拼装方式</a>
+      <a href="#prompt">AI 生成提示词</a>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <section class="doc-hero" id="overview">
+      <div class="doc-hero__kicker">UI TEMPLATE LIBRARY · 2026</div>
+      <h1>智慧课程 UI 模板库</h1>
+      <p class="doc-hero__desc">从「AI 教学中心（教师端）」四个真实页面与操作手册中提炼的设计规范与组件库。统一 Token、组件与页面骨架，可直接复用于课程中心、资源管理、课程主页、数据看板等 Demo 页面。</p>
+      <div class="doc-chips">
+        <span class="pm-tag pm-tag--primary pm-tag--pill">品牌蓝 #1546f2</span>
+        <span class="pm-tag pm-tag--pill">4px 栅格</span>
+        <span class="pm-tag pm-tag--pill">24 栏布局</span>
+        <span class="pm-tag pm-tag--pill">12 类组件</span>
+        <span class="pm-tag pm-tag--pill">6 套页面骨架</span>
+      </div>
+      <div class="doc-hero__meta">
+        <span>分析来源：<b>AI教学中心 / 学习资源 / 课程主页 / 日历</b></span>
+        <span>设计令牌：<b>polymas-color-* / polymas-hike-*</b></span>
+        <span>字体：<b>PingFang SC · DingTalk JinBuTi</b></span>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-eyebrow">01 / OVERVIEW</div>
+      <h2 class="doc-h2">风格说明与适用场景</h2>
+      <p class="doc-lead">整体是「轻量教育科技风」：浅灰画布 + 纯白面板，用明度而不是阴影来建立层级；高饱和品牌蓝只出现在主操作与选中态；大圆角、胶囊控件与线性图标共同弱化后台工具感。</p>
+      <div class="doc-overview">
+        <div class="doc-overview__item">
+          <div class="doc-overview__icon"><svg class="pm-icon"><use href="#i-spark"></use></svg></div>
+          <h3>视觉调性</h3>
+          <ul>
+            <li>扁平优先：卡片默认无阴影，hover 才轻微上移</li>
+            <li>高对比标题 + 低对比辅助信息，信息层级清晰</li>
+            <li>圆角 8px（卡片/按钮）与 12px（面板/弹窗）为主</li>
+            <li>线性图标 1.8px 描边，放在浅灰圆角底板上</li>
+          </ul>
+        </div>
+        <div class="doc-overview__item">
+          <div class="doc-overview__icon"><svg class="pm-icon"><use href="#i-book"></use></svg></div>
+          <h3>适用场景</h3>
+          <ul>
+            <li>教育 SaaS 后台、AI 教学中心、课程管理平台</li>
+            <li>课程列表、资源库、题库/试卷库、教研协作</li>
+            <li>运行数据、学情分析等中等密度数据看板</li>
+            <li>需要长时间使用、强调效率与可读性的生产力工具</li>
+          </ul>
+        </div>
+        <div class="doc-overview__item">
+          <div class="doc-overview__icon"><svg class="pm-icon"><use href="#i-doc"></use></svg></div>
+          <h3>排版规则</h3>
+          <ul>
+            <li>单页仅一个 40px 主标题，使用 DingTalk JinBuTi</li>
+            <li>正文 14/22，辅助 12/20，卡片标题 16/24</li>
+            <li>字重只用 400 / 500 / 600，主标题 700</li>
+            <li>左对齐为主；卡片标题、教师名统一单行截断</li>
+          </ul>
+        </div>
+        <div class="doc-overview__item">
+          <div class="doc-overview__icon"><svg class="pm-icon"><use href="#i-play"></use></svg></div>
+          <h3>交互原则</h3>
+          <ul>
+            <li>过渡统一 200ms；卡片 hover 位移 2px</li>
+            <li>选中 = 主色填充白字，或浅蓝底 + 主色字</li>
+            <li>焦点 = 主色边框 + 3px 10% 蓝色光环</li>
+            <li>危险操作二次确认；操作结果用 Toast 反馈</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="colors">
+      <div class="doc-eyebrow">02 / COLOR</div>
+      <h2 class="doc-h2">色彩系统</h2>
+      <p class="doc-lead">品牌主色 <code>#1546f2</code> 来源于：AI 教学中心的按钮、选中 Tab、进度与链接。中性色构成 90% 的界面，功能色只用于状态反馈。</p>
+
+      <h3 class="doc-h3">品牌色</h3>
+      <div class="sw-grid">
+        <div class="sw"><div class="sw__chip" style="background:#1546f2"></div><div class="sw__meta"><div class="sw__name">品牌主色</div><div class="sw__hex">#1546F2</div><span class="sw__token">--pm-color-primary</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#4080ff"></div><div class="sw__meta"><div class="sw__name">悬停</div><div class="sw__hex">#4080FF</div><span class="sw__token">--pm-color-primary-hover</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#0055cc"></div><div class="sw__meta"><div class="sw__name">按下</div><div class="sw__hex">#0055CC</div><span class="sw__token">--pm-color-primary-active</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#bfdaff"></div><div class="sw__meta"><div class="sw__name">禁用</div><div class="sw__hex">#BFDAFF</div><span class="sw__token">--pm-color-primary-disabled</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#f2f7ff"></div><div class="sw__meta"><div class="sw__name">浅底</div><div class="sw__hex">#F2F7FF</div><span class="sw__token">--pm-color-primary-bg</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#8cbcff"></div><div class="sw__meta"><div class="sw__name">浅描边</div><div class="sw__hex">#8CBCFF</div><span class="sw__token">--pm-color-primary-border</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#004099"></div><div class="sw__meta"><div class="sw__name">深蓝文字</div><div class="sw__hex">#004099</div><span class="sw__token">--pm-color-primary-deep</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#002b66"></div><div class="sw__meta"><div class="sw__name">深蓝背景</div><div class="sw__hex">#002B66</div><span class="sw__token">--pm-color-primary-dark</span></div></div>
+      </div>
+
+      <h3 class="doc-h3">功能色</h3>
+      <div class="sw-grid">
+        <div class="sw"><div class="sw__chip" style="background:#00c261"></div><div class="sw__meta"><div class="sw__name">成功</div><div class="sw__hex">#00C261</div><span class="sw__token">--pm-color-success</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#edfaf4"></div><div class="sw__meta"><div class="sw__name">成功浅底</div><div class="sw__hex">#EDFAF4</div><span class="sw__token">--pm-color-success-bg</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#ffa200"></div><div class="sw__meta"><div class="sw__name">警告</div><div class="sw__hex">#FFA200</div><span class="sw__token">--pm-color-warning</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#fffaf2"></div><div class="sw__meta"><div class="sw__name">警告浅底</div><div class="sw__hex">#FFFAF2</div><span class="sw__token">--pm-color-warning-bg</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#ff2626"></div><div class="sw__meta"><div class="sw__name">危险</div><div class="sw__hex">#FF2626</div><span class="sw__token">--pm-color-danger</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#fff2f2"></div><div class="sw__meta"><div class="sw__name">危险浅底</div><div class="sw__hex">#FFF2F2</div><span class="sw__token">--pm-color-danger-bg</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#8321ff"></div><div class="sw__meta"><div class="sw__name">图谱紫</div><div class="sw__hex">#8321FF</div><span class="sw__token">--pm-color-purple</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#ff009a"></div><div class="sw__meta"><div class="sw__name">强调粉</div><div class="sw__hex">#FF009A</div><span class="sw__token">--pm-color-pink</span></div></div>
+      </div>
+
+      <h3 class="doc-h3">文字 / 背景 / 描边</h3>
+      <div class="sw-grid">
+        <div class="sw"><div class="sw__chip" style="background:#1d2129"></div><div class="sw__meta"><div class="sw__name">标题文字</div><div class="sw__hex">#1D2129</div><span class="sw__token">--pm-text-title</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#4e5969"></div><div class="sw__meta"><div class="sw__name">正文文字</div><div class="sw__hex">#4E5969</div><span class="sw__token">--pm-text-content</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#86909c"></div><div class="sw__meta"><div class="sw__name">辅助文字</div><div class="sw__hex">#86909C</div><span class="sw__token">--pm-text-sub</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#c9cdd4"></div><div class="sw__meta"><div class="sw__name">占位/提示</div><div class="sw__hex">#C9CDD4</div><span class="sw__token">--pm-text-tip</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#f5f5f5;border-bottom:1px solid #eee"></div><div class="sw__meta"><div class="sw__name">页面底色</div><div class="sw__hex">#F5F5F5</div><span class="sw__token">--pm-bg-page</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#ffffff;border-bottom:1px solid #eee"></div><div class="sw__meta"><div class="sw__name">容器白</div><div class="sw__hex">#FFFFFF</div><span class="sw__token">--pm-bg-container</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#f7f8fa"></div><div class="sw__meta"><div class="sw__name">浅底</div><div class="sw__hex">#F7F8FA</div><span class="sw__token">--pm-bg-shallow</span></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#e5e6eb"></div><div class="sw__meta"><div class="sw__name">分隔/描边</div><div class="sw__hex">#E5E6EB</div><span class="sw__token">--pm-border-default</span></div></div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="type">
+      <div class="doc-eyebrow">03 / TYPOGRAPHY</div>
+      <h2 class="doc-h2">字体与排版</h2>
+      <p class="doc-lead">正文使用 PingFang SC / OPPOSans 系统字体栈，保证跨平台一致；页面主标题使用 DingTalk JinBuTi（钉钉进步体），形成「人文 + 科技」的识别度。若字体缺失，回退到 PingFang SC Bold。</p>
+      <div class="doc-card">
+        <table class="doc-table">
+          <thead><tr><th>层级</th><th>字号</th><th>行高</th><th>字重</th><th>典型用途</th><th>示例</th></tr></thead>
+          <tbody>
+            <tr><td>Display</td><td>40px</td><td>40px</td><td>700</td><td>页面唯一主标题</td><td style="font-family:var(--pm-font-display);font-size:24px;font-weight:700">AI智慧课程中心</td></tr>
+            <tr><td>H1</td><td>24px</td><td>32px</td><td>600</td><td>区块大标题</td><td style="font-size:20px;font-weight:600">教学运行数据</td></tr>
+            <tr><td>H2</td><td>20px</td><td>28px</td><td>600</td><td>面板标题</td><td style="font-size:17px;font-weight:600">课程资源库</td></tr>
+            <tr><td>H3</td><td>16px</td><td>24px</td><td>500</td><td>卡片 / 弹窗标题</td><td style="font-size:15px;font-weight:500">数字图像处理</td></tr>
+            <tr><td>Body</td><td>14px</td><td>22px</td><td>400</td><td>默认正文、表单、表格</td><td style="font-size:13px">卢振坤、赖晓、廖智睿</td></tr>
+            <tr><td>Caption</td><td>12px</td><td>20px</td><td>400</td><td>辅助说明、时间、标签</td><td style="font-size:11px;color:#86909c">2026年秋冬学期</td></tr>
+            <tr><td>Micro</td><td>10px</td><td>14px</td><td>400</td><td>角标、计数</td><td style="font-size:10px;color:#86909c">NEW</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="comp__note" style="margin-top:14px">
+        <b>规则：</b>页面主标题只出现一次；标题不使用纯黑；同一屏内字重不超过 3 种；卡片标题与列表主文案统一单行截断（.pm-line1），完整内容通过 Tooltip 呈现；数字指标使用 30px / 700 并允许负字距。
+      </div>
+    </section>
+
+    <section class="doc-section" id="space">
+      <div class="doc-eyebrow">04 / SPACING · RADIUS · SHADOW</div>
+      <h2 class="doc-h2">间距、圆角与阴影</h2>
+      <p class="doc-lead">所有尺寸落在 4px 栅格上。页面内边距 32 / 16 / 16，卡片网格 gutter 16，面板内边距 24。圆角按「元素越小、圆角越小」取值，胶囊只用于搜索、Tab 与主行动按钮。</p>
+
+      <div class="doc-card">
+        <h3 class="doc-h3" style="margin-top:0">间距阶梯</h3>
+        <div class="space-row"><span class="space-row__label">--pm-space-1</span><span class="space-row__bar" style="width:4px"></span><span class="space-row__val">4px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-2</span><span class="space-row__bar" style="width:8px"></span><span class="space-row__val">8px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-3</span><span class="space-row__bar" style="width:12px"></span><span class="space-row__val">12px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-4</span><span class="space-row__bar" style="width:16px"></span><span class="space-row__val">16px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-5</span><span class="space-row__bar" style="width:20px"></span><span class="space-row__val">20px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-6</span><span class="space-row__bar" style="width:24px"></span><span class="space-row__val">24px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-8</span><span class="space-row__bar" style="width:32px"></span><span class="space-row__val">32px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-10</span><span class="space-row__bar" style="width:40px"></span><span class="space-row__val">40px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-12</span><span class="space-row__bar" style="width:48px"></span><span class="space-row__val">48px</span></div>
+        <div class="space-row"><span class="space-row__label">--pm-space-16</span><span class="space-row__bar" style="width:64px"></span><span class="space-row__val">64px</span></div>
+        <div class="space-row" style="margin-bottom:0"><span class="space-row__label">--pm-space-18</span><span class="space-row__bar" style="width:72px"></span><span class="space-row__val">72px</span></div>
+      </div>
+
+      <h3 class="doc-h3">圆角</h3>
+      <div class="radius-grid">
+        <div class="radius-tile"><div class="radius-tile__box" style="border-radius:2px"></div><div class="radius-tile__label">2px · 角标</div></div>
+        <div class="radius-tile"><div class="radius-tile__box" style="border-radius:4px"></div><div class="radius-tile__label">4px · 标签</div></div>
+        <div class="radius-tile"><div class="radius-tile__box" style="border-radius:6px"></div><div class="radius-tile__label">6px · 封面</div></div>
+        <div class="radius-tile"><div class="radius-tile__box" style="border-radius:8px"></div><div class="radius-tile__label">8px · 卡片/按钮</div></div>
+        <div class="radius-tile"><div class="radius-tile__box" style="border-radius:12px"></div><div class="radius-tile__label">12px · 面板/弹窗</div></div>
+        <div class="radius-tile"><div class="radius-tile__box" style="border-radius:16px"></div><div class="radius-tile__label">16px · 大容器</div></div>
+        <div class="radius-tile"><div class="radius-tile__box" style="border-radius:100px"></div><div class="radius-tile__label">100px · 胶囊</div></div>
+      </div>
+
+      <h3 class="doc-h3">阴影</h3>
+      <div class="shadow-grid">
+        <div class="shadow-tile" style="box-shadow:none"><strong>none</strong><span>默认卡片</span></div>
+        <div class="shadow-tile" style="box-shadow:0 2px 8px rgba(29,33,41,.06)"><strong>sm</strong><span>悬浮/下拉</span></div>
+        <div class="shadow-tile" style="box-shadow:0 6px 20px rgba(29,33,41,.08)"><strong>md</strong><span>卡片 hover</span></div>
+        <div class="shadow-tile" style="box-shadow:0 6px 36px rgba(0,0,0,.12)"><strong>lg</strong><span>弹窗/Toast</span></div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="components">
+      <div class="doc-eyebrow">05 / COMPONENTS</div>
+      <h2 class="doc-h2">通用组件模板</h2>
+      <p class="doc-lead">所有组件只依赖 <code>--pm-*</code> 变量，复制 HTML 结构即可复用。完整组件 CSS（含全部尺寸、状态与修饰类）已集中在顶部「复制组件 CSS」按钮中，下方代码块给出结构与类名组合。默认尺寸取自线上：按钮 38px、输入框 38px、标签 24px、课程卡片 216px、导航栏 80px。</p>
+
+      <article class="comp" id="c-button">
+        <div class="comp__head"><span class="comp__index">C-01</span><h3>按钮 Button</h3></div>
+        <p class="comp__desc">主按钮用于页面唯一主行动（创建课程、保存、发布）；次按钮用于并列操作；文本按钮用于低优先级跳转。高度 38px，圆角 8px，胶囊用于首页工具栏与营销场景。</p>
+        <div class="preview">
+          <button class="pm-btn pm-btn--primary"><svg class="pm-icon"><use href="#i-plus"></use></svg>创建课程</button>
+          <button class="pm-btn pm-btn--secondary"><svg class="pm-icon"><use href="#i-archive"></use></svg>归档课程</button>
+          <button class="pm-btn pm-btn--primary pm-btn--pill">开始学习</button>
+          <button class="pm-btn pm-btn--ghost">取消</button>
+          <button class="pm-btn pm-btn--text">查看全部</button>
+          <button class="pm-btn pm-btn--danger pm-btn--sm">删除</button>
+          <button class="pm-btn pm-btn--primary" disabled>不可用</button>
+        </div>
+        <div class="preview" style="margin-top:12px">
+          <button class="pm-btn pm-btn--primary pm-btn--lg">大按钮 40</button>
+          <button class="pm-btn pm-btn--primary">默认 38</button>
+          <button class="pm-btn pm-btn--primary pm-btn--sm">小按钮 34</button>
+          <button class="pm-btn pm-btn--primary pm-btn--xs">极小 24</button>
+          <button class="pm-btn pm-btn--secondary pm-btn--pill pm-btn--sm"><svg class="pm-icon"><use href="#i-search"></use></svg>筛选</button>
+          <button class="pm-icon-btn" aria-label="更多"><svg class="pm-icon"><use href="#i-more"></use></svg></button>
+        </div>
+        <div class="comp__note"><b>规范：</b>一屏只保留一个主按钮；图标 16px、与文字间距 4px；hover 变亮 200ms；禁用态使用 <code>#bfdaff</code>；危险操作需二次确认。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;!-- 主按钮 / 次按钮 / 胶囊 --&gt;
+&lt;button class="pm-btn pm-btn--primary"&gt;
+  &lt;svg class="pm-icon"&gt;&lt;use href="#i-plus"&gt;&lt;/use&gt;&lt;/svg&gt;创建课程
+&lt;/button&gt;
+&lt;button class="pm-btn pm-btn--secondary"&gt;
+  &lt;svg class="pm-icon"&gt;&lt;use href="#i-archive"&gt;&lt;/use&gt;&lt;/svg&gt;归档课程
+&lt;/button&gt;
+&lt;button class="pm-btn pm-btn--primary pm-btn--pill"&gt;开始学习&lt;/button&gt;
+
+&lt;!-- 尺寸：lg 40 / 默认 38 / sm 34 / xs 24 --&gt;
+&lt;button class="pm-btn pm-btn--primary pm-btn--lg"&gt;大按钮&lt;/button&gt;
+&lt;button class="pm-btn pm-btn--primary pm-btn--sm"&gt;小按钮&lt;/button&gt;
+&lt;button class="pm-btn pm-btn--primary pm-btn--xs"&gt;极小&lt;/button&gt;
+
+&lt;!-- 其他状态 --&gt;
+&lt;button class="pm-btn pm-btn--ghost"&gt;取消&lt;/button&gt;
+&lt;button class="pm-btn pm-btn--text"&gt;查看全部&lt;/button&gt;
+&lt;button class="pm-btn pm-btn--danger"&gt;删除&lt;/button&gt;
+&lt;button class="pm-btn pm-btn--primary" disabled&gt;不可用&lt;/button&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-input">
+        <div class="comp__head"><span class="comp__index">C-02</span><h3>输入框 Input / Search</h3></div>
+        <p class="comp__desc">普通输入框用于表单；搜索框为胶囊形、浅灰底，聚焦时转白底 + 主色描边。高度统一 38px，与按钮同高，便于工具栏内并排。</p>
+        <div class="preview preview--grid">
+          <div class="pm-field">
+            <label class="pm-label pm-label--required">课程名称</label>
+            <input class="pm-input" placeholder="请输入课程名称">
+          </div>
+          <div class="pm-field">
+            <label class="pm-label">所属学期</label>
+            <div class="pm-select-wrap">
+              <select class="pm-select"><option>2026年秋冬学期</option><option>2027年春夏学期</option></select>
+              <svg class="pm-icon"><use href="#i-chevron"></use></svg>
+            </div>
+          </div>
+          <div class="pm-field">
+            <label class="pm-label">课程简介</label>
+            <input class="pm-input" placeholder="一句话介绍课程" value="AI 赋能课程教学全流程">
+            <span class="pm-help">最多 50 个字</span>
+          </div>
+          <div style="grid-column:1/-1">
+            <div class="pm-search" style="max-width:360px">
+              <svg class="pm-icon"><use href="#i-search"></use></svg>
+              <input placeholder="请输入课程名称">
+              <button class="pm-search__btn" aria-label="搜索"><svg class="pm-icon"><use href="#i-search"></use></svg></button>
+            </div>
+          </div>
+          <div class="pm-field" style="grid-column:1/-1">
+            <label class="pm-label">备注</label>
+            <textarea class="pm-textarea" placeholder="补充说明…"></textarea>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>placeholder 使用 <code>#c9cdd4</code>；聚焦光环 <code>0 0 0 3px rgba(21,70,242,.1)</code>；错误态边框 <code>#ff2626</code> + 下方 12px 红色说明。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;!-- 基础输入 --&gt;
+&lt;div class="pm-field"&gt;
+  &lt;label class="pm-label pm-label--required"&gt;课程名称&lt;/label&gt;
+  &lt;input class="pm-input" placeholder="请输入课程名称"&gt;
+  &lt;span class="pm-help"&gt;最多 50 个字&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- 下拉选择 --&gt;
+&lt;div class="pm-field"&gt;
+  &lt;label class="pm-label"&gt;所属学期&lt;/label&gt;
+  &lt;div class="pm-select-wrap"&gt;
+    &lt;select class="pm-select"&gt;
+      &lt;option&gt;2026年秋冬学期&lt;/option&gt;
+      &lt;option&gt;2027年春夏学期&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;svg class="pm-icon"&gt;&lt;use href="#i-chevron"&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 多行文本 --&gt;
+&lt;textarea class="pm-textarea" placeholder="补充说明…"&gt;&lt;/textarea&gt;
+
+&lt;!-- 胶囊搜索框 --&gt;
+&lt;div class="pm-search"&gt;
+  &lt;svg class="pm-icon"&gt;&lt;use href="#i-search"&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;input placeholder="请输入课程名称"&gt;
+  &lt;button class="pm-search__btn"&gt;
+    &lt;svg class="pm-icon"&gt;&lt;use href="#i-search"&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-tag">
+        <div class="comp__head"><span class="comp__index">C-03</span><h3>标签 Tag / 状态点</h3></div>
+        <p class="comp__desc">标签用于标注课程类型（图谱 / 智能体 / AI智课）与状态；圆角 4px，高 24px，字号 12/500。状态点用于在线、告警等极简提示。</p>
+        <div class="preview">
+          <span class="pm-tag pm-tag--primary">智能体</span>
+          <span class="pm-tag pm-tag--purple">图谱</span>
+          <span class="pm-tag pm-tag--success">已完成</span>
+          <span class="pm-tag pm-tag--warning">待发布</span>
+          <span class="pm-tag pm-tag--danger">已过期</span>
+          <span class="pm-tag pm-tag--pink">直播</span>
+          <span class="pm-tag">草稿</span>
+          <span class="pm-tag pm-tag--dark">AI 智课</span>
+          <span class="pm-tag pm-tag--primary pm-tag--pill">已选</span>
+          <span class="pm-tag pm-tag--success pm-tag--sm">运行中</span>
+          <span class="pm-tag pm-tag--primary pm-tag--full">NEW</span>
+        </div>
+        <div class="preview" style="margin-top:12px">
+          <span class="pm-flex pm-gap-8" style="font-size:14px;color:var(--pm-text-content)"><i class="pm-dot"></i>进行中</span>
+          <span class="pm-flex pm-gap-8" style="font-size:14px;color:var(--pm-text-content)"><i class="pm-dot pm-dot--warning"></i>待处理</span>
+          <span class="pm-flex pm-gap-8" style="font-size:14px;color:var(--pm-text-content)"><i class="pm-dot pm-dot--danger"></i>异常</span>
+          <span class="pm-flex pm-gap-8" style="font-size:14px;color:var(--pm-text-content)"><i class="pm-dot pm-dot--muted"></i>已结束</span>
+        </div>
+        <div class="comp__note"><b>规范：</b>标签文字不超过 6 个字；语义固定，禁止用主色同时表示多种状态；课程卡片中标签使用 small 尺寸（20px）。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;span class="pm-tag pm-tag--primary"&gt;智能体&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--purple"&gt;图谱&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--success"&gt;已完成&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--warning"&gt;待发布&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--danger"&gt;已过期&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--pink"&gt;直播&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--dark"&gt;AI 智课&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--primary pm-tag--pill"&gt;已选&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--success pm-tag--sm"&gt;运行中&lt;/span&gt;
+&lt;span class="pm-tag pm-tag--primary pm-tag--full"&gt;NEW&lt;/span&gt;
+
+&lt;!-- 状态点 --&gt;
+&lt;span class="pm-flex pm-gap-8"&gt;&lt;i class="pm-dot"&gt;&lt;/i&gt;进行中&lt;/span&gt;
+&lt;i class="pm-dot pm-dot--warning"&gt;&lt;/i&gt;
+&lt;i class="pm-dot pm-dot--danger"&gt;&lt;/i&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-card">
+        <div class="comp__head"><span class="comp__index">C-04</span><h3>卡片 Card</h3></div>
+        <p class="comp__desc">三类卡片：基础信息卡（次要内容）、课程卡（首页核心）、数据卡（看板指标）。卡片默认扁平无阴影，白色容器 + 8px 圆角，通过背景灰阶区分层级。</p>
+        <div class="preview" style="align-items:stretch">
+          <div class="pm-card" style="width:250px;background:#fff;box-shadow:inset 0 0 0 1px #eef0f3">
+            <div class="pm-card__title">课程公告</div>
+            <p class="pm-card__desc">本周三 19:00 开启直播授课，请提前进入课堂完成签到。</p>
+            <div class="pm-flex pm-gap-8" style="margin-top:16px">
+              <span class="pm-tag pm-tag--primary pm-tag--sm">置顶</span>
+              <span style="font-size:12px;color:var(--pm-text-sub)">2 小时前</span>
+            </div>
+          </div>
+          <div class="pm-stat-card" style="width:220px;box-shadow:inset 0 0 0 1px #eef0f3">
+            <p class="pm-stat-card__label">课程总数</p>
+            <div class="pm-stat-card__value">12<small>门</small></div>
+            <div class="pm-stat-card__trend">↑ 2 较上学期</div>
+          </div>
+          <article class="pm-course-card" style="width:260px;box-shadow:inset 0 0 0 1px #eef0f3">
+            <div class="pm-course-card__cover">
+              <div class="pm-course-card__term">2026年秋冬季学期</div>
+            </div>
+            <h4 class="pm-course-card__title">数字图像处理</h4>
+            <div class="pm-course-card__footer">
+              <div class="pm-course-card__teacher">卢振坤、赖晓、廖智睿</div>
+              <div class="pm-course-card__foot">
+                <span class="pm-tag pm-tag--purple pm-tag--sm">图谱</span>
+                <button class="pm-icon-btn" aria-label="更多"><svg class="pm-icon"><use href="#i-more"></use></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="comp__note"><b>规范：</b>课程卡固定高 216px：封面 130px + 标题 24px + 底部 22px；封面 16:9、圆角 6px、object-fit: cover；学期条高 28px 位于封面底部；标题与教师名均单行截断。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;!-- 基础信息卡 --&gt;
+&lt;div class="pm-card"&gt;
+  &lt;div class="pm-card__title"&gt;课程公告&lt;/div&gt;
+  &lt;p class="pm-card__desc"&gt;本周三 19:00 开启直播授课…&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- 数据卡 --&gt;
+&lt;div class="pm-stat-card"&gt;
+  &lt;p class="pm-stat-card__label"&gt;课程总数&lt;/p&gt;
+  &lt;div class="pm-stat-card__value"&gt;12&lt;small&gt;门&lt;/small&gt;&lt;/div&gt;
+  &lt;div class="pm-stat-card__trend"&gt;↑ 2 较上学期&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 课程卡（首页核心） --&gt;
+&lt;article class="pm-course-card"&gt;
+  &lt;div class="pm-course-card__cover"&gt;
+    &lt;img src="cover.jpg" alt=""&gt;
+    &lt;div class="pm-course-card__term"&gt;2026年秋冬季学期&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;h4 class="pm-course-card__title"&gt;数字图像处理&lt;/h4&gt;
+  &lt;div class="pm-course-card__footer"&gt;
+    &lt;div class="pm-course-card__teacher"&gt;卢振坤、赖晓、廖智睿&lt;/div&gt;
+    &lt;div class="pm-course-card__foot"&gt;
+      &lt;span class="pm-tag pm-tag--purple pm-tag--sm"&gt;图谱&lt;/span&gt;
+      &lt;button class="pm-icon-btn"&gt;
+        &lt;svg class="pm-icon"&gt;&lt;use href="#i-more"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-nav">
+        <div class="comp__head"><span class="comp__index">C-05</span><h3>导航 Navigation</h3></div>
+        <p class="comp__desc">主导航为 80px 宽的图标侧栏：图标置于 34px 浅灰圆角底板，选中时变浅蓝底 + 主色图标；底部固定身份切换、服务中心与头像。内容区顶部可放 56px 面包屑栏。</p>
+        <div class="preview preview--shell">
+          <div class="pm-shell" style="height:330px">
+            <aside class="pm-sidebar">
+              <div class="pm-sidebar__logo"><span class="doc-logo" style="width:34px;height:34px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V8l5 4 3-6 3 6 5-4v10"/></svg></span></div>
+              <a class="pm-nav-item"><span class="pm-nav-item__icon"><svg class="pm-icon"><use href="#i-home"></use></svg></span>首页</a>
+              <a class="pm-nav-item"><span class="pm-nav-item__icon"><svg class="pm-icon"><use href="#i-calendar"></use></svg></span>日历</a>
+              <a class="pm-nav-item is-active"><span class="pm-nav-item__icon"><svg class="pm-icon"><use href="#i-book"></use></svg></span>课程</a>
+              <a class="pm-nav-item"><span class="pm-nav-item__icon"><svg class="pm-icon"><use href="#i-spark"></use></svg></span>AI教研</a>
+              <a class="pm-nav-item"><span class="pm-nav-item__icon"><svg class="pm-icon"><use href="#i-chat"></use></svg></span>对话</a>
+              <div class="pm-sidebar__bottom">
+                <a class="pm-nav-item"><span class="pm-nav-item__icon"><svg class="pm-icon"><use href="#i-users"></use></svg></span>切换身份</a>
+                <a class="pm-nav-item"><span class="pm-nav-item__icon"><svg class="pm-icon"><use href="#i-headset"></use></svg></span>服务中心</a>
+                <span class="pm-avatar">黄</span>
+              </div>
+            </aside>
+            <div class="pm-shell__main">
+              <div class="pm-topbar">
+                <div class="pm-breadcrumb"><a>课程</a><span class="pm-breadcrumb__sep">/</span><span class="pm-breadcrumb__current">AI智慧课程中心</span></div>
+                <div style="margin-left:auto" class="pm-flex pm-gap-8">
+                  <button class="pm-icon-btn"><svg class="pm-icon"><use href="#i-bell"></use></svg></button>
+                  <button class="pm-icon-btn"><svg class="pm-icon"><use href="#i-settings"></use></svg></button>
+                </div>
+              </div>
+              <div class="pm-page" style="padding:24px 20px">
+                <h1 class="pm-page__title" style="font-size:28px">AI智慧课程中心</h1>
+                <div class="pm-grid" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+                  <div class="pm-course-card" style="height:150px"><div class="pm-course-card__cover" style="height:86px"></div><h4 class="pm-course-card__title" style="font-size:14px">数字图像处理</h4></div>
+                  <div class="pm-course-card" style="height:150px"><div class="pm-course-card__cover" style="height:86px;background:linear-gradient(135deg,#233f8a,#6f9bff)"></div><h4 class="pm-course-card__title" style="font-size:14px">电子政务_演示1</h4></div>
+                  <div class="pm-course-card" style="height:150px"><div class="pm-course-card__cover" style="height:86px;background:linear-gradient(135deg,#0d3b2e,#6ec7a2)"></div><h4 class="pm-course-card__title" style="font-size:14px">设施果树栽培技术</h4></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>侧栏宽度固定 80px，菜单项 64×60，图标底板 34px / 圆角 12px；选中态 <code>#f2f7ff</code> 底 + <code>#1546f2</code> 图标；侧栏不出现二级菜单，二级导航使用子导航面板。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;div class="pm-shell"&gt;
+  &lt;aside class="pm-sidebar"&gt;
+    &lt;div class="pm-sidebar__logo"&gt;&lt;img src="logo.png" alt=""&gt;&lt;/div&gt;
+    &lt;a class="pm-nav-item"&gt;
+      &lt;span class="pm-nav-item__icon"&gt;&lt;svg class="pm-icon"&gt;&lt;use href="#i-home"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;首页
+    &lt;/a&gt;
+    &lt;a class="pm-nav-item is-active"&gt;
+      &lt;span class="pm-nav-item__icon"&gt;&lt;svg class="pm-icon"&gt;&lt;use href="#i-book"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;课程
+    &lt;/a&gt;
+    &lt;div class="pm-sidebar__bottom"&gt;
+      &lt;span class="pm-avatar"&gt;黄&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/aside&gt;
+
+  &lt;div class="pm-shell__main"&gt;
+    &lt;header class="pm-topbar"&gt;
+      &lt;div class="pm-breadcrumb"&gt;
+        &lt;a&gt;课程&lt;/a&gt;&lt;span class="pm-breadcrumb__sep"&gt;/&lt;/span&gt;
+        &lt;span class="pm-breadcrumb__current"&gt;AI智慧课程中心&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;main class="pm-page"&gt;…&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-tabs">
+        <div class="comp__head"><span class="comp__index">C-06</span><h3>选项卡 Tabs</h3></div>
+        <p class="comp__desc">首页使用胶囊分段控件（校内课程 / 共享课程 / 我管的课 / 我学的课），选中项主色填充；表单页可使用下划线式 Tabs。两者间距均为 12px。</p>
+        <div class="preview" style="display:block">
+          <div class="pm-tabs" data-tabs>
+            <button class="pm-tab is-active">校内课程</button>
+            <button class="pm-tab">共享课程</button>
+            <button class="pm-tab">我管的课</button>
+            <button class="pm-tab">我学的课</button>
+          </div>
+          <div class="pm-tabs pm-tabs--line" data-tabs style="margin-top:24px">
+            <button class="pm-tab is-active">全部资源</button>
+            <button class="pm-tab">视频</button>
+            <button class="pm-tab">文档</button>
+            <button class="pm-tab">习题</button>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>Tab 高度 38px、内边距 20px、胶囊圆角；一行最多 5 个，超出横向滚动；切换后内容区不重排页面宽度。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;!-- 胶囊 Tabs --&gt;
+&lt;div class="pm-tabs" data-tabs&gt;
+  &lt;button class="pm-tab is-active"&gt;校内课程&lt;/button&gt;
+  &lt;button class="pm-tab"&gt;共享课程&lt;/button&gt;
+  &lt;button class="pm-tab"&gt;我管的课&lt;/button&gt;
+  &lt;button class="pm-tab"&gt;我学的课&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- 下划线 Tabs --&gt;
+&lt;div class="pm-tabs pm-tabs--line" data-tabs&gt;
+  &lt;button class="pm-tab is-active"&gt;全部资源&lt;/button&gt;
+  &lt;button class="pm-tab"&gt;视频&lt;/button&gt;
+  &lt;button class="pm-tab"&gt;文档&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+document.querySelectorAll('[data-tabs]').forEach(function(group){
+  group.querySelectorAll('.pm-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      group.querySelectorAll('.pm-tab').forEach(function(t){ t.classList.remove('is-active') });
+      tab.classList.add('is-active');
+    });
+  });
+});
+&lt;/script&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-dialog">
+        <div class="comp__head"><span class="comp__index">C-07</span><h3>弹窗 Dialog / 轻提示 Toast</h3></div>
+        <p class="comp__desc">弹窗用于创建课程、删除确认等中断式任务：宽 480px、圆角 12px、内边距 24px，头部有分隔线，底部右对齐按钮组。Toast 用于操作结果轻反馈，1.8s 自动消失。</p>
+        <div class="preview" style="display:block">
+          <div class="pm-dialog" style="box-shadow:0 6px 36px rgba(0,0,0,.12);max-width:440px;margin:0 auto">
+            <div class="pm-dialog__head">
+              <div class="pm-dialog__title">删除课程</div>
+              <button class="pm-icon-btn"><svg class="pm-icon"><use href="#i-close"></use></svg></button>
+            </div>
+            <div class="pm-dialog__body">删除后课程内的资源、作业与学情数据将无法恢复，确认删除「数字图像处理」吗？</div>
+            <div class="pm-dialog__foot">
+              <button class="pm-btn pm-btn--ghost">取消</button>
+              <button class="pm-btn pm-btn--danger">确认删除</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-top:20px">
+            <button class="pm-btn pm-btn--primary pm-btn--pill" data-open-dialog>打开创建课程弹窗</button>
+            <button class="pm-btn pm-btn--secondary pm-btn--pill" data-toast="保存成功">触发 Toast</button>
+          </div>
+        </div>
+        <div class="preview" style="margin-top:12px;justify-content:center">
+          <div class="pm-toast"><svg class="pm-icon"><use href="#i-check"></use></svg><span>课程已创建</span></div>
+          <div class="pm-toast"><svg class="pm-icon" style="color:#ff2626"><use href="#i-close"></use></svg><span>操作失败，请重试</span></div>
+        </div>
+        <div class="comp__note"><b>规范：</b>遮罩 <code>rgba(29,33,41,.45)</code>；打开动画 fade + 8px 上移 + 0.98 缩放；ESC 与点击遮罩关闭；按钮顺序「取消在左、确认在右」。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;!-- 弹窗 --&gt;
+&lt;div class="pm-mask is-open"&gt;
+  &lt;div class="pm-dialog"&gt;
+    &lt;div class="pm-dialog__head"&gt;
+      &lt;div class="pm-dialog__title"&gt;创建课程&lt;/div&gt;
+      &lt;button class="pm-icon-btn" data-close-dialog&gt;
+        &lt;svg class="pm-icon"&gt;&lt;use href="#i-close"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="pm-dialog__body"&gt;…表单内容…&lt;/div&gt;
+    &lt;div class="pm-dialog__foot"&gt;
+      &lt;button class="pm-btn pm-btn--ghost" data-close-dialog&gt;取消&lt;/button&gt;
+      &lt;button class="pm-btn pm-btn--primary"&gt;确定&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Toast --&gt;
+&lt;div class="pm-toast"&gt;
+  &lt;svg class="pm-icon"&gt;&lt;use href="#i-check"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;span&gt;课程已创建&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+document.querySelectorAll('[data-open-dialog]').forEach(function(b){
+  b.addEventListener('click', function(){ document.querySelector('.pm-mask').classList.add('is-open') });
+});
+document.querySelectorAll('[data-close-dialog]').forEach(function(b){
+  b.addEventListener('click', function(){ document.querySelector('.pm-mask').classList.remove('is-open') });
+});
+&lt;/script&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-table">
+        <div class="comp__head"><span class="comp__index">C-08</span><h3>表格 Table 与分页</h3></div>
+        <p class="comp__desc">用于成绩管理、运行数据、题库等结构化信息。表头浅灰底、行高 48px、悬停整行浅灰；分页位于表格右下方，当前页主色填充。</p>
+        <div class="preview" style="display:block;padding:0;overflow:hidden;background:#fff">
+          <table class="pm-table">
+            <thead><tr><th>课程名称</th><th>教学班</th><th>学生数</th><th>状态</th><th style="text-align:right">操作</th></tr></thead>
+            <tbody>
+              <tr><td>数字图像处理</td><td>2026级计科1班</td><td>48</td><td><span class="pm-tag pm-tag--success pm-tag--sm">进行中</span></td><td style="text-align:right"><button class="pm-btn pm-btn--text pm-btn--sm">查看</button></td></tr>
+              <tr><td>电子政务_演示1</td><td>2026级公管2班</td><td>36</td><td><span class="pm-tag pm-tag--warning pm-tag--sm">待发布</span></td><td style="text-align:right"><button class="pm-btn pm-btn--text pm-btn--sm">编辑</button></td></tr>
+              <tr><td>大学生心理健康教育</td><td>2025级护理3班</td><td>52</td><td><span class="pm-tag pm-tag--sm">已归档</span></td><td style="text-align:right"><button class="pm-btn pm-btn--text pm-btn--sm">查看</button></td></tr>
+            </tbody>
+          </table>
+          <div style="padding:0 16px 16px">
+            <div class="pm-pagination">
+              <span class="pm-pagination__total">共 169 条</span>
+              <button class="pm-page" disabled>‹</button>
+              <button class="pm-page is-active">1</button>
+              <button class="pm-page">2</button>
+              <button class="pm-page">3</button>
+              <button class="pm-page">…</button>
+              <button class="pm-page">17</button>
+              <button class="pm-page">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>首列左对齐、数值右对齐、操作列右对齐；行高 48–56px；空数据使用 <code>.pm-table__empty</code> 或整块 Empty 状态。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;table class="pm-table"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;课程名称&lt;/th&gt;&lt;th&gt;教学班&lt;/th&gt;&lt;th&gt;学生数&lt;/th&gt;&lt;th&gt;状态&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;数字图像处理&lt;/td&gt;
+      &lt;td&gt;2026级计科1班&lt;/td&gt;
+      &lt;td&gt;48&lt;/td&gt;
+      &lt;td&gt;&lt;span class="pm-tag pm-tag--success pm-tag--sm"&gt;进行中&lt;/span&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;button class="pm-btn pm-btn--text pm-btn--sm"&gt;查看&lt;/button&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;div class="pm-pagination"&gt;
+  &lt;span class="pm-pagination__total"&gt;共 169 条&lt;/span&gt;
+  &lt;button class="pm-page" disabled&gt;‹&lt;/button&gt;
+  &lt;button class="pm-page is-active"&gt;1&lt;/button&gt;
+  &lt;button class="pm-page"&gt;2&lt;/button&gt;
+  &lt;button class="pm-page"&gt;›&lt;/button&gt;
+&lt;/div&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-form">
+        <div class="comp__head"><span class="comp__index">C-09</span><h3>表单控件 Form</h3></div>
+        <p class="comp__desc">表单采用「标签在上、控件在下」的纵向结构，标签与控件间距 8px，表单项之间 20px。开关用于即时生效的设置项，复选项用于批量选择。</p>
+        <div class="preview preview--grid">
+          <div class="pm-field">
+            <label class="pm-label pm-label--required">课程名称</label>
+            <input class="pm-input" value="智能体课程演示">
+          </div>
+          <div class="pm-field">
+            <label class="pm-label">课程类型</label>
+            <div class="pm-select-wrap">
+              <select class="pm-select"><option>智能体课程</option><option>普通课程</option></select>
+              <svg class="pm-icon"><use href="#i-chevron"></use></svg>
+            </div>
+          </div>
+          <div class="pm-field">
+            <label class="pm-label">开课学期</label>
+            <input class="pm-input" value="2026年秋冬学期">
+          </div>
+          <div class="pm-field" style="grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:var(--pm-bg-shallow);padding:14px 16px;border-radius:8px">
+            <div>
+              <div style="font-size:14px;color:var(--pm-text-title)">允许学生加入课程</div>
+              <div class="pm-help">关闭后，学生需通过邀请码加入</div>
+            </div>
+            <button class="pm-switch is-on" data-demo aria-label="允许学生加入课程"></button>
+          </div>
+          <div class="pm-field" style="grid-column:1/-1;gap:12px">
+            <label class="pm-label">学习模式</label>
+            <div style="display:flex;gap:24px;flex-wrap:wrap">
+              <label class="pm-check"><input type="radio" name="mode" checked>自主学习</label>
+              <label class="pm-check"><input type="radio" name="mode">教师引导</label>
+              <label class="pm-check"><input type="checkbox" checked>启用 AI 助教</label>
+            </div>
+          </div>
+          <div class="pm-field" style="grid-column:1/-1">
+            <label class="pm-label">课程封面</label>
+            <button class="pm-btn pm-btn--secondary" style="width:fit-content"><svg class="pm-icon"><use href="#i-upload"></use></svg>上传封面（16:9）</button>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>必填项在标签前加红色 *；错误提示紧贴控件下方 6px；同一表单列宽不超过 3 列；保存按钮固定在底部操作栏。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;div class="pm-field"&gt;
+  &lt;label class="pm-label pm-label--required"&gt;课程名称&lt;/label&gt;
+  &lt;input class="pm-input" value="智能体课程演示"&gt;
+&lt;/div&gt;
+
+&lt;!-- 开关 --&gt;
+&lt;div class="pm-flex" style="justify-content:space-between;background:var(--pm-bg-shallow);padding:14px 16px;border-radius:8px"&gt;
+  &lt;div&gt;
+    &lt;div&gt;允许学生加入课程&lt;/div&gt;
+    &lt;div class="pm-help"&gt;关闭后，学生需通过邀请码加入&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="pm-switch is-on" data-demo&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- 单选 / 复选 --&gt;
+&lt;label class="pm-check"&gt;&lt;input type="radio" name="mode" checked&gt;自主学习&lt;/label&gt;
+&lt;label class="pm-check"&gt;&lt;input type="checkbox"&gt;启用 AI 助教&lt;/label&gt;
+
+&lt;script&gt;
+document.querySelectorAll('.pm-switch[data-demo]').forEach(function(sw){
+  sw.addEventListener('click', function(){ sw.classList.toggle('is-on') });
+});
+&lt;/script&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-feedback">
+        <div class="comp__head"><span class="comp__index">C-10</span><h3>提示 Alert / 空状态 / 骨架屏</h3></div>
+        <p class="comp__desc">提示条用于页面级说明；空状态用于无数据；骨架屏用于首屏加载，避免布局跳动。三者共同保证页面在各状态下仍保持结构稳定。</p>
+        <div class="preview preview--stack">
+          <div class="pm-alert pm-alert--info"><svg class="pm-icon"><use href="#i-spark"></use></svg><div><b>AI 提示：</b>可根据教学计划自动生成课程单元与知识点。</div></div>
+          <div class="pm-alert pm-alert--success"><svg class="pm-icon"><use href="#i-check"></use></svg><div>课程已发布，学生端将在 5 分钟内可见。</div></div>
+          <div class="pm-alert pm-alert--warning"><svg class="pm-icon"><use href="#i-bell"></use></svg><div>本周有 3 个教学任务待处理，请及时完成。</div></div>
+          <div class="pm-alert pm-alert--danger"><svg class="pm-icon"><use href="#i-close"></use></svg><div>资源解析失败，请重新上传或更换文件格式。</div></div>
+        </div>
+        <div class="preview" style="margin-top:12px;align-items:stretch">
+          <div style="flex:1;background:#fff;border-radius:10px;border:1px solid #eef0f3">
+            <div class="pm-empty" style="padding:32px 24px">
+              <div class="pm-empty__icon"><svg class="pm-icon"><use href="#i-folder"></use></svg></div>
+              <p class="pm-empty__title">还没有课程</p>
+              <p class="pm-empty__desc">创建第一门课程，开始你的智慧教学</p>
+              <button class="pm-btn pm-btn--primary pm-btn--pill"><svg class="pm-icon"><use href="#i-plus"></use></svg>创建课程</button>
+            </div>
+          </div>
+          <div style="flex:1;background:#fff;border-radius:10px;border:1px solid #eef0f3;padding:20px">
+            <div class="pm-skeleton pm-skeleton--title"></div>
+            <div class="pm-skeleton pm-skeleton--text"></div>
+            <div class="pm-skeleton pm-skeleton--text" style="width:86%"></div>
+            <div class="pm-skeleton pm-skeleton--text" style="width:64%;margin-bottom:16px"></div>
+            <div style="display:flex;gap:10px"><div class="pm-skeleton" style="width:88px;height:64px"></div><div class="pm-skeleton" style="flex:1;height:64px"></div></div>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>空状态包含「图标 + 一句标题 + 一句说明 + 主按钮」；骨架屏使用 1.4s 流光动画；提示条不自动消失，需用户处理或关闭。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;div class="pm-alert pm-alert--info"&gt;
+  &lt;svg class="pm-icon"&gt;&lt;use href="#i-spark"&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;div&gt;&lt;b&gt;AI 提示：&lt;/b&gt;可根据教学计划自动生成课程单元。&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pm-alert pm-alert--success"&gt;…&lt;/div&gt;
+&lt;div class="pm-alert pm-alert--warning"&gt;…&lt;/div&gt;
+&lt;div class="pm-alert pm-alert--danger"&gt;…&lt;/div&gt;
+
+&lt;div class="pm-empty"&gt;
+  &lt;div class="pm-empty__icon"&gt;&lt;svg class="pm-icon"&gt;&lt;use href="#i-folder"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;p class="pm-empty__title"&gt;还没有课程&lt;/p&gt;
+  &lt;p class="pm-empty__desc"&gt;创建第一门课程，开始你的智慧教学&lt;/p&gt;
+  &lt;button class="pm-btn pm-btn--primary pm-btn--pill"&gt;创建课程&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="pm-skeleton pm-skeleton--title"&gt;&lt;/div&gt;
+&lt;div class="pm-skeleton pm-skeleton--text"&gt;&lt;/div&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-avatar">
+        <div class="comp__head"><span class="comp__index">C-11</span><h3>头像 Avatar / 进度 Progress</h3></div>
+        <p class="comp__desc">头像用于教师团队、协作成员与当前用户，圆形、按尺寸 24 / 32 / 40px；进度条用于课程完成度、任务进度，6px 高、圆角胶囊。</p>
+        <div class="preview">
+          <span class="pm-avatar pm-avatar--sm">陈</span>
+          <span class="pm-avatar">黄</span>
+          <span class="pm-avatar pm-avatar--lg">李</span>
+          <div style="display:flex;align-items:center;margin-left:8px">
+            <span class="pm-avatar" style="border:2px solid #fff">黄</span>
+            <span class="pm-avatar" style="border:2px solid #fff;margin-left:-8px;background:#4080ff">王</span>
+            <span class="pm-avatar" style="border:2px solid #fff;margin-left:-8px;background:#00c261">李</span>
+            <span class="pm-avatar" style="border:2px solid #fff;margin-left:-8px;background:#ffa200">+5</span>
+          </div>
+        </div>
+        <div class="preview preview--stack" style="margin-top:12px">
+          <div>
+            <div class="pm-flex" style="justify-content:space-between;font-size:12px;color:var(--pm-text-sub);margin-bottom:6px"><span>课程完成度</span><span style="color:var(--pm-text-content)">72%</span></div>
+            <div class="pm-progress"><div class="pm-progress__bar" style="width:72%"></div></div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="pm-flex" style="justify-content:space-between;font-size:12px;color:var(--pm-text-sub);margin-bottom:6px"><span>资源解析</span><span style="color:var(--pm-text-content)">100%</span></div>
+            <div class="pm-progress pm-progress--success"><div class="pm-progress__bar" style="width:100%"></div></div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="pm-flex" style="justify-content:space-between;font-size:12px;color:var(--pm-text-sub);margin-bottom:6px"><span>任务进度</span><span style="color:var(--pm-text-content)">38%</span></div>
+            <div class="pm-progress pm-progress--warning"><div class="pm-progress__bar" style="width:38%"></div></div>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>头像组最多展示 4 个，超出用「+N」；头像叠加间距 -8px 并加 2px 白描边；进度条只使用主色、成功、警告三种。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;span class="pm-avatar pm-avatar--sm"&gt;陈&lt;/span&gt;
+&lt;span class="pm-avatar"&gt;黄&lt;/span&gt;
+&lt;span class="pm-avatar pm-avatar--lg"&gt;李&lt;/span&gt;
+
+&lt;div class="pm-flex"&gt;
+  &lt;span class="pm-avatar" style="border:2px solid #fff"&gt;黄&lt;/span&gt;
+  &lt;span class="pm-avatar" style="border:2px solid #fff;margin-left:-8px"&gt;王&lt;/span&gt;
+  &lt;span class="pm-avatar" style="border:2px solid #fff;margin-left:-8px"&gt;+5&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="pm-progress"&gt;
+  &lt;div class="pm-progress__bar" style="width:72%"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="c-list">
+        <div class="comp__head"><span class="comp__index">C-12</span><h3>列表行 List Row</h3></div>
+        <p class="comp__desc">用于资源库、消息、任务、成员等中等密度列表。单行高 64px：左侧 36px 图标底板，中间标题 + 辅助信息，右侧状态与操作；悬停整行浅灰。</p>
+        <div class="preview preview--stack" style="padding:12px;background:#fff">
+          <div class="pm-list">
+            <div class="pm-list-row">
+              <div class="pm-list-row__icon"><svg class="pm-icon"><use href="#i-doc"></use></svg></div>
+              <div class="pm-list-row__main">
+                <div class="pm-list-row__title">1.1 创业计划撰写与演示</div>
+                <div class="pm-list-row__meta">视频 · 12:36 · 2026-09-12 更新</div>
+              </div>
+              <span class="pm-tag pm-tag--success pm-tag--sm">已发布</span>
+              <button class="pm-icon-btn"><svg class="pm-icon"><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="pm-list-row">
+              <div class="pm-list-row__icon" style="background:var(--pm-color-purple-bg);color:var(--pm-color-purple)"><svg class="pm-icon"><use href="#i-folder"></use></svg></div>
+              <div class="pm-list-row__main">
+                <div class="pm-list-row__title">1.2 创业计划演示的逻辑</div>
+                <div class="pm-list-row__meta">文件夹 · 6 个资源</div>
+              </div>
+              <span class="pm-tag pm-tag--warning pm-tag--sm">待发布</span>
+              <button class="pm-icon-btn"><svg class="pm-icon"><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="pm-list-row">
+              <div class="pm-list-row__icon" style="background:var(--pm-color-success-bg);color:var(--pm-color-success)"><svg class="pm-icon"><use href="#i-play"></use></svg></div>
+              <div class="pm-list-row__main">
+                <div class="pm-list-row__title">课堂回放：智能体授课演示</div>
+                <div class="pm-list-row__meta">直播 · 45:10 · 2026-09-18</div>
+              </div>
+              <span class="pm-tag pm-tag--sm">已结束</span>
+              <button class="pm-icon-btn"><svg class="pm-icon"><use href="#i-more"></use></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="comp__note"><b>规范：</b>标题单行截断，辅助信息最多一行；右侧最多 2 个操作，其余收进「更多」；整行可点击时鼠标样式为 pointer。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;div class="pm-list"&gt;
+  &lt;div class="pm-list-row"&gt;
+    &lt;div class="pm-list-row__icon"&gt;
+      &lt;svg class="pm-icon"&gt;&lt;use href="#i-doc"&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class="pm-list-row__main"&gt;
+      &lt;div class="pm-list-row__title"&gt;1.1 创业计划撰写与演示&lt;/div&gt;
+      &lt;div class="pm-list-row__meta"&gt;视频 · 12:36 · 2026-09-12 更新&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;span class="pm-tag pm-tag--success pm-tag--sm"&gt;已发布&lt;/span&gt;
+    &lt;button class="pm-icon-btn"&gt;
+      &lt;svg class="pm-icon"&gt;&lt;use href="#i-more"&gt;&lt;/use&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></details>
+      </article>
+    </section>
+
+    <section class="doc-section" id="layouts">
+      <div class="doc-eyebrow">06 / LAYOUTS</div>
+      <h2 class="doc-h2">页面布局模板</h2>
+      <p class="doc-lead">所有页面共享同一套「80px 图标侧栏 + 右侧内容区」框架。差异只在于内容区：首页用卡片网格，列表页用子导航 + 列表，详情页用 Hero + 双栏，看板用统计卡 + 图表。直接复制骨架并在标注处填充组件即可。</p>
+
+      <article class="comp" id="l-shell">
+        <div class="comp__head"><span class="comp__index">L-01</span><h3>应用框架 App Shell</h3></div>
+        <p class="comp__desc">全站基础骨架：左侧 80px 图标导航固定，右侧为「面包屑顶栏 + 可滚动内容区」。内容区顶部 32px、左右 16px，底部 16px。</p>
+        <div class="wf">
+          <div class="wf__rail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="wf__main">
+            <div class="wf__row" style="height:32px;background:#fff;border-radius:6px;padding:0 8px"><div class="wf__line wf__line--40" style="width:40%"></div><div class="wf__input" style="width:110px;height:22px"></div></div>
+            <div class="wf__title"></div>
+            <div class="wf__row"><div class="wf__pill on"></div><div class="wf__pill"></div><div class="wf__pill"></div><div class="wf__input" style="width:150px"></div><div class="wf__btn" style="width:70px"></div></div>
+            <div class="wf__grid"><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div></div>
+          </div>
+        </div>
+        <div class="comp__note"><b>结构：</b>固定侧栏（80px）→ 主列（flex:1）→ 顶栏（56px）→ 内容区（.pm-page，flex:1 + overflow:auto）。移动端（&lt;992px）侧栏收起为顶部入口。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;div class="pm-shell"&gt;
+  &lt;aside class="pm-sidebar"&gt;
+    &lt;div class="pm-sidebar__logo"&gt;&lt;img src="logo.png" alt=""&gt;&lt;/div&gt;
+    &lt;a class="pm-nav-item is-active" href="#"&gt;
+      &lt;span class="pm-nav-item__icon"&gt;&lt;svg class="pm-icon"&gt;&lt;use href="#i-book"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;课程
+    &lt;/a&gt;
+    &lt;div class="pm-sidebar__bottom"&gt;
+      &lt;span class="pm-avatar"&gt;黄&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/aside&gt;
+
+  &lt;div class="pm-shell__main"&gt;
+    &lt;header class="pm-topbar"&gt;
+      &lt;div class="pm-breadcrumb"&gt;
+        &lt;a&gt;课程&lt;/a&gt;&lt;span class="pm-breadcrumb__sep"&gt;/&lt;/span&gt;
+        &lt;span class="pm-breadcrumb__current"&gt;AI智慧课程中心&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;main class="pm-page"&gt;
+      &lt;!-- 页面内容 --&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="l-home">
+        <div class="comp__head"><span class="comp__index">L-02</span><h3>首页 / 课程中心</h3></div>
+        <p class="comp__desc">对应「AI智慧课程中心」。结构：40px 大标题 → 左侧胶囊 Tabs + 右侧工具栏 → 自适应卡片网格（1920 宽下 6 列，1280 下 4 列）。</p>
+        <div class="wf">
+          <div class="wf__rail"><i></i><i></i><i class="on" style="background:#e6efff;border:1px solid #b9ccff"></i><i></i><i></i></div>
+          <div class="wf__main">
+            <div class="wf__title" style="width:230px;height:30px"></div>
+            <div class="wf__row"><div class="wf__pill on"></div><div class="wf__pill"></div><div class="wf__pill"></div><div class="wf__pill"></div><div class="wf__input" style="width:120px"></div><div class="wf__btn" style="width:64px"></div></div>
+            <div class="wf__grid"><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div></div>
+            <div class="wf__grid"><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div><div class="wf__card"><div class="wf__cover"></div><div class="wf__line"></div><div class="wf__line wf__line--60"></div></div></div>
+          </div>
+        </div>
+        <div class="comp__note"><b>结构：</b>标题区与筛选区固定不滚动，卡片区独立滚动。工具栏顺序：学期下拉 → 搜索 → 归档课程 → 创建课程（主按钮）。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;main class="pm-page"&gt;
+  &lt;h1 class="pm-page__title"&gt;AI智慧课程中心&lt;/h1&gt;
+
+  &lt;div class="pm-page__head"&gt;
+    &lt;div class="pm-tabs"&gt;
+      &lt;button class="pm-tab is-active"&gt;校内课程&lt;/button&gt;
+      &lt;button class="pm-tab"&gt;共享课程&lt;/button&gt;
+      &lt;button class="pm-tab"&gt;我管的课&lt;/button&gt;
+      &lt;button class="pm-tab"&gt;我学的课&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="pm-page__actions"&gt;
+      &lt;div class="pm-select-wrap" style="width:132px"&gt;
+        &lt;select class="pm-select"&gt;&lt;option&gt;全部学期&lt;/option&gt;&lt;/select&gt;
+        &lt;svg class="pm-icon"&gt;&lt;use href="#i-chevron"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div class="pm-search" style="width:220px"&gt;
+        &lt;input placeholder="请输入课程名称"&gt;
+        &lt;button class="pm-search__btn"&gt;&lt;svg class="pm-icon"&gt;&lt;use href="#i-search"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;button class="pm-btn pm-btn--secondary pm-btn--pill"&gt;
+        &lt;svg class="pm-icon"&gt;&lt;use href="#i-archive"&gt;&lt;/use&gt;&lt;/svg&gt;归档课程
+      &lt;/button&gt;
+      &lt;button class="pm-btn pm-btn--primary pm-btn--pill"&gt;
+        &lt;svg class="pm-icon"&gt;&lt;use href="#i-plus"&gt;&lt;/use&gt;&lt;/svg&gt;创建课程
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="pm-grid"&gt;
+    &lt;article class="pm-course-card"&gt;…&lt;/article&gt;
+    &lt;article class="pm-course-card"&gt;…&lt;/article&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="l-list">
+        <div class="comp__head"><span class="comp__index">L-03</span><h3>列表 / 资源管理页</h3></div>
+        <p class="comp__desc">对应「学习资源」「题库 / 试卷库」。左侧为 220px 子导航（教学设计、教学研讨、知识图谱…），右侧为白色面板：工具栏 + 列表/树 + 分页。</p>
+        <div class="wf">
+          <div class="wf__rail"><i></i><i></i><i></i><i class="on" style="background:#e6efff;border:1px solid #b9ccff"></i></div>
+          <div class="wf__main" style="flex-direction:row;gap:10px">
+            <div class="wf__subnav"><div class="wf__line" style="background:#e6efff"></div><div class="wf__line"></div><div class="wf__line"></div><div class="wf__line"></div><div class="wf__line"></div><div class="wf__line"></div></div>
+            <div class="wf__panel wf__panel--grow">
+              <div class="wf__row"><div class="wf__line" style="width:70px;height:24px"></div><div class="wf__input" style="width:120px;height:24px;margin-left:auto"></div></div>
+              <div class="wf__line" style="height:30px;background:#f5f7fb"></div>
+              <div class="wf__line" style="height:30px"></div>
+              <div class="wf__line" style="height:30px;background:#f5f7fb"></div>
+              <div class="wf__line" style="height:30px"></div>
+              <div class="wf__row" style="margin-top:auto;justify-content:flex-end"><div class="wf__line" style="width:20px;height:20px"></div><div class="wf__line" style="width:20px;height:20px;background:#1546f2"></div><div class="wf__line" style="width:20px;height:20px"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp__note"><b>结构：</b>子导航（220px，白底圆角 12）→ 主面板（flex:1）→ 工具栏（左标题/右搜索与按钮）→ 列表（行高 56–64px）→ 分页。列表区独立滚动。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;main class="pm-page"&gt;
+  &lt;div class="pm-split"&gt;
+    &lt;aside class="pm-subnav"&gt;
+      &lt;a class="pm-subnav__item is-active"&gt;教学设计&lt;/a&gt;
+      &lt;a class="pm-subnav__item"&gt;教学研讨&lt;/a&gt;
+      &lt;a class="pm-subnav__item"&gt;知识图谱&lt;/a&gt;
+      &lt;a class="pm-subnav__item"&gt;智能体&lt;/a&gt;
+      &lt;a class="pm-subnav__item"&gt;题库&lt;/a&gt;
+    &lt;/aside&gt;
+
+    &lt;section class="pm-split__main"&gt;
+      &lt;div class="pm-panel"&gt;
+        &lt;div class="pm-toolbar"&gt;
+          &lt;div class="pm-toolbar__left"&gt;
+            &lt;h2 class="pm-panel__title"&gt;我的全部教学班级&lt;/h2&gt;
+          &lt;/div&gt;
+          &lt;div class="pm-toolbar__right"&gt;
+            &lt;button class="pm-btn pm-btn--secondary pm-btn--sm"&gt;新建分组&lt;/button&gt;
+            &lt;div class="pm-search" style="width:268px"&gt;
+              &lt;svg class="pm-icon"&gt;&lt;use href="#i-search"&gt;&lt;/use&gt;&lt;/svg&gt;
+              &lt;input placeholder="输入资源名称"&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="pm-list"&gt;
+          &lt;div class="pm-list-row"&gt;…&lt;/div&gt;
+          &lt;div class="pm-list-row"&gt;…&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="pm-pagination"&gt;…&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="l-detail">
+        <div class="comp__head"><span class="comp__index">L-04</span><h3>详情 / 课程主页</h3></div>
+        <p class="comp__desc">对应「课程主页」。顶部为品牌蓝渐变 Hero：课程名 32px 白字 + 学期/教师/学分/学时信息；下方左右双栏：左侧功能卡片（课程管理、课前、课中、课后），右侧教学计划与学情摘要。</p>
+        <div class="wf">
+          <div class="wf__rail"><i></i><i></i><i></i><i class="on" style="background:#e6efff;border:1px solid #b9ccff"></i></div>
+          <div class="wf__main">
+            <div class="wf__hero"><div class="wf__line" style="width:46%;height:12px"></div><div class="wf__line" style="width:28%;height:6px"></div><div class="wf__line" style="width:62%;height:6px"></div></div>
+            <div class="wf__row" style="align-items:stretch;flex:1">
+              <div class="wf__panel" style="flex:1.6"><div class="wf__line" style="width:30%"></div><div class="wf__row"><div class="wf__line" style="flex:1;height:26px"></div><div class="wf__line" style="flex:1;height:26px"></div><div class="wf__line" style="flex:1;height:26px"></div></div><div class="wf__line" style="height:26px"></div><div class="wf__line" style="height:26px"></div></div>
+              <div class="wf__panel" style="flex:1"><div class="wf__line" style="width:50%"></div><div class="wf__line" style="height:40px"></div><div class="wf__line" style="height:40px"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp__note"><b>结构：</b>Hero（圆角 12、内边距 32）→ 双栏（左 1.6fr / 右 1fr，gap 16）。Hero 内信息使用 14px、白色 86% 透明度；功能入口以 3–4 列小卡片呈现。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;main class="pm-page"&gt;
+  &lt;section class="pm-hero"&gt;
+    &lt;h1 class="pm-hero__title"&gt;验收演示&lt;/h1&gt;
+    &lt;div class="pm-hero__meta"&gt;
+      &lt;span&gt;&lt;svg class="pm-icon"&gt;&lt;use href="#i-calendar"&gt;&lt;/use&gt;&lt;/svg&gt;2026年秋冬学期&lt;/span&gt;
+      &lt;span&gt;&lt;svg class="pm-icon"&gt;&lt;use href="#i-users"&gt;&lt;/use&gt;&lt;/svg&gt;北海教师、黄常杰&lt;/span&gt;
+      &lt;span&gt;0 学分 · 0 学时&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px"&gt;
+    &lt;section class="pm-panel"&gt;
+      &lt;div class="pm-panel__head"&gt;&lt;h2 class="pm-panel__title"&gt;课程管理&lt;/h2&gt;&lt;/div&gt;
+      &lt;div class="pm-grid" style="grid-template-columns:repeat(4,1fr);margin-top:0"&gt;
+        &lt;button class="pm-btn pm-btn--secondary"&gt;课程管理&lt;/button&gt;
+        &lt;button class="pm-btn pm-btn--secondary"&gt;课程资源库&lt;/button&gt;
+        &lt;button class="pm-btn pm-btn--secondary"&gt;成绩设置&lt;/button&gt;
+        &lt;button class="pm-btn pm-btn--secondary"&gt;AI管理中心&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;aside class="pm-panel"&gt;
+      &lt;div class="pm-panel__title"&gt;教学计划&lt;/div&gt;
+      &lt;p class="pm-stat-card__value" style="font-size:24px"&gt;7&lt;small&gt;个教学单元</small&gt;&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="l-dash">
+        <div class="comp__head"><span class="comp__index">L-05</span><h3>控制面板 Dashboard</h3></div>
+        <p class="comp__desc">用于「运行数据 / 学情分析」。顶部 4 张指标卡，下方 1.6 : 1 双栏：左侧趋势图或表格，右侧待办、提醒或排行。所有面板统一 12px 圆角、24px 内边距。</p>
+        <div class="wf">
+          <div class="wf__rail"><i></i><i></i><i></i><i class="on" style="background:#e6efff;border:1px solid #b9ccff"></i></div>
+          <div class="wf__main">
+            <div class="wf__row"><div class="wf__title" style="width:150px"></div><div class="wf__input" style="width:110px;height:24px"></div></div>
+            <div class="wf__stats"><div class="wf__panel"></div><div class="wf__panel"></div><div class="wf__panel"></div><div class="wf__panel"></div></div>
+            <div class="wf__row" style="flex:1;align-items:stretch">
+              <div class="wf__chart" style="flex:1.6"><span style="height:40%"></span><span style="height:65%"></span><span style="height:52%"></span><span style="height:80%"></span><span style="height:58%"></span><span style="height:92%"></span></div>
+              <div class="wf__panel" style="flex:1"><div class="wf__line" style="width:50%"></div><div class="wf__line"></div><div class="wf__line"></div><div class="wf__line"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp__note"><b>结构：</b>指标区（4 列，gap 16）→ 内容区（1.6fr + 1fr）。指标值 30px/700，标签 12px；图表区最小高 240px；右栏列表行高 48px。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;main class="pm-page"&gt;
+  &lt;div class="pm-page__head" style="margin-top:0;margin-bottom:16px"&gt;
+    &lt;h1 class="pm-page__title" style="font-size:28px"&gt;课程运行数据&lt;/h1&gt;
+    &lt;div class="pm-page__actions"&gt;
+      &lt;div class="pm-select-wrap" style="width:140px"&gt;
+        &lt;select class="pm-select"&gt;&lt;option&gt;近 7 天&lt;/option&gt;&lt;/select&gt;
+        &lt;svg class="pm-icon"&gt;&lt;use href="#i-chevron"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="pm-stats"&gt;
+    &lt;div class="pm-stat-card"&gt;
+      &lt;p class="pm-stat-card__label"&gt;学习人数&lt;/p&gt;
+      &lt;div class="pm-stat-card__value"&gt;1,286&lt;small&gt;人&lt;/small&gt;&lt;/div&gt;
+      &lt;div class="pm-stat-card__trend"&gt;↑ 12.4%&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="pm-stat-card"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="pm-dash"&gt;
+    &lt;section class="pm-panel"&gt;
+      &lt;div class="pm-panel__head"&gt;&lt;h2 class="pm-panel__title"&gt;学习趋势&lt;/h2&gt;&lt;/div&gt;
+      &lt;div class="pm-chart"&gt;…&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;aside class="pm-panel"&gt;
+      &lt;div class="pm-panel__title"&gt;待处理事项&lt;/div&gt;
+      &lt;div class="pm-list"&gt;…&lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></details>
+      </article>
+
+      <article class="comp" id="l-form">
+        <div class="comp__head"><span class="comp__index">L-06</span><h3>配置 / 表单页</h3></div>
+        <p class="comp__desc">用于「创建作业 / 考试 / 智能体」等多步骤配置。左侧 200px 步骤导航（当前步浅蓝底 + 主色序号），右侧白色表单面板，底部固定操作栏。</p>
+        <div class="wf">
+          <div class="wf__rail"><i></i><i></i><i></i><i class="on" style="background:#e6efff;border:1px solid #b9ccff"></i></div>
+          <div class="wf__main">
+            <div class="wf__title" style="width:190px"></div>
+            <div class="wf__row" style="flex:1;align-items:stretch;gap:10px">
+              <div class="wf__steps"><div class="wf__step on"></div><div class="wf__step"></div><div class="wf__step"></div><div class="wf__step"></div></div>
+              <div class="wf__panel wf__panel--grow">
+                <div class="wf__line" style="width:32%"></div>
+                <div class="wf__line" style="height:26px;background:#f5f7fb"></div>
+                <div class="wf__line" style="width:32%"></div>
+                <div class="wf__line" style="height:26px;background:#f5f7fb"></div>
+                <div class="wf__row" style="margin-top:auto;justify-content:flex-end;gap:6px"><div class="wf__line" style="width:54px;height:22px;border-radius:100px"></div><div class="wf__line" style="width:54px;height:22px;border-radius:100px;background:#1546f2"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comp__note"><b>结构：</b>步骤栏（200px）→ 表单面板（flex:1）→ 底部操作栏（白底、右对齐、取消 + 主按钮）。表单每行最多 2–3 列，长文本整行。</div>
+        <details class="code"><summary><span class="code-label">HTML</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;main class="pm-page"&gt;
+  &lt;h1 class="pm-page__title"&gt;创建作业&lt;/h1&gt;
+
+  &lt;div class="pm-config" style="margin-top:24px"&gt;
+    &lt;aside class="pm-steps"&gt;
+      &lt;div class="pm-step is-active"&gt;&lt;span class="pm-step__num"&gt;1&lt;/span&gt;基本信息&lt;/div&gt;
+      &lt;div class="pm-step"&gt;&lt;span class="pm-step__num"&gt;2&lt;/span&gt;选择题目&lt;/div&gt;
+      &lt;div class="pm-step"&gt;&lt;span class="pm-step__num"&gt;3&lt;/span&gt;智能辅导&lt;/div&gt;
+      &lt;div class="pm-step"&gt;&lt;span class="pm-step__num"&gt;4&lt;/span&gt;发布设置&lt;/div&gt;
+    &lt;/aside&gt;
+
+    &lt;section class="pm-panel" style="flex:1"&gt;
+      &lt;div class="pm-panel__head"&gt;&lt;h2 class="pm-panel__title"&gt;作业基本信息&lt;/h2&gt;&lt;/div&gt;
+      &lt;div class="pm-field" style="margin-bottom:20px"&gt;
+        &lt;label class="pm-label pm-label--required"&gt;作业名称&lt;/label&gt;
+        &lt;input class="pm-input" placeholder="请输入作业名称"&gt;
+      &lt;/div&gt;
+      &lt;div class="pm-field"&gt;
+        &lt;label class="pm-label"&gt;作业说明&lt;/label&gt;
+        &lt;textarea class="pm-textarea"&gt;&lt;/textarea&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+
+  &lt;div class="pm-actionbar"&gt;
+    &lt;button class="pm-btn pm-btn--ghost"&gt;取消&lt;/button&gt;
+    &lt;button class="pm-btn pm-btn--primary"&gt;保存并下一步&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></details>
+      </article>
+    </section>
+
+    <section class="doc-section" id="usage">
+      <div class="doc-eyebrow">07 / USAGE</div>
+      <h2 class="doc-h2">使用说明</h2>
+      <p class="doc-lead">模板库按「Token → 基础组件 → 布局骨架 → 页面」四层组织。生成新页面时，先复制两份 CSS，再选一套布局骨架，最后用组件填充，即可保持视觉一致。</p>
+
+      <div class="doc-card">
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-item__num">1</span>
+            <div>
+              <h4>复制样式</h4>
+              <p>点击顶栏「复制 Token CSS」与「复制组件 CSS」，粘贴进页面的 <code>&lt;style&gt;</code>；或保存为 <code>pm-ui.css</code> 后通过 <code>&lt;link&gt;</code> 引入。Token 必须在组件样式之前。</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-item__num">2</span>
+            <div>
+              <h4>选择骨架</h4>
+              <p>首页 / 课程中心 → L-02；资源库 / 题库 → L-03；课程主页 → L-04；运行数据 → L-05；创建作业、考试、智能体 → L-06。所有页面外层都套 L-01 应用框架。</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-item__num">3</span>
+            <div>
+              <h4>填充组件</h4>
+              <p>工具栏放按钮 + 搜索 + 下拉；内容区按页型放课程卡片网格、列表行或表格；页面状态补齐 Empty、Skeleton 与 Toast。</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-item__num">4</span>
+            <div>
+              <h4>只使用变量</h4>
+              <p>颜色、圆角、间距、阴影一律引用 <code>--pm-*</code>，不要写死十六进制值。需要新色时先扩展 Token，再在组件中使用。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="doc-h3">页面拼装配方</h3>
+      <div class="doc-card" style="padding:0;overflow:hidden">
+        <table class="doc-table">
+          <thead><tr><th>页面类型</th><th>骨架</th><th>核心组合</th></tr></thead>
+          <tbody>
+            <tr><td>课程中心首页</td><td><code>L-01 + L-02</code></td><td>40px 标题 + 胶囊 Tabs + 学期筛选 + 搜索 + 主按钮 + 课程卡片网格</td></tr>
+            <tr><td>资源 / 题库管理</td><td><code>L-01 + L-03</code></td><td>220px 子导航 + 工具栏 + 列表行 / 树 + 批量操作 + 分页</td></tr>
+            <tr><td>课程主页</td><td><code>L-01 + L-04</code></td><td>品牌蓝 Hero + 课程信息 + 功能卡片组 + 教学计划侧栏</td></tr>
+            <tr><td>运行数据 / 学情</td><td><code>L-01 + L-05</code></td><td>4 张指标卡 + 趋势图 + 待办列表 + 数据表格</td></tr>
+            <tr><td>创建作业 / 考试</td><td><code>L-01 + L-06</code></td><td>步骤导航 + 表单面板 + 底部固定操作栏 + 二次确认弹窗</td></tr>
+            <tr><td>登录 / 引导页</td><td><code>独立布局</code></td><td>左右分栏：左侧品牌视觉，右侧 400px 登录卡片（白底、圆角 12、主按钮通栏）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="doc-h3">交互与响应式规则</h3>
+      <div class="doc-card" style="padding:0;overflow:hidden">
+        <table class="doc-table">
+          <thead><tr><th>项目</th><th>规则</th></tr></thead>
+          <tbody>
+            <tr><td>过渡</td><td>统一 <code>200ms ease</code>；卡片 hover 使用 <code>300ms</code>；骨架屏 1.4s 循环</td></tr>
+            <tr><td>悬浮</td><td>按钮变浅/加深；卡片 <code>translate(1px,-2px)</code> + <code>--pm-shadow-md</code></td></tr>
+            <tr><td>焦点</td><td>键盘可见焦点：主色边框 + <code>0 0 0 3px rgba(21,70,242,.18)</code></td></tr>
+            <tr><td>禁用</td><td>主按钮 <code>#bfdaff</code>，文字 <code>#c9cdd4</code>，光标 <code>not-allowed</code></td></tr>
+            <tr><td>断点</td><td>sm 768 / md 992 / lg 1200 / xl 1530 / xxl 1920 / xxxl 2560</td></tr>
+            <tr><td>栅格</td><td>24 栏，gutter 16；卡片使用 <code>repeat(auto-fill, minmax(258px, 1fr))</code></td></tr>
+            <tr><td>移动端</td><td>&lt;992px 侧栏收起；&lt;720px 双栏改单栏、弹窗宽度 <code>calc(100vw - 32px)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="doc-h3">图标与图片</h3>
+      <p class="doc-lead" style="margin-bottom:12px">本库使用内联 SVG symbol 图标（1.8px 描边、currentColor），避免引入图标字体。尺寸 16 / 18 / 22px；颜色继承文字色。课程封面统一 16:9，卡片内高 130px，<code>object-fit: cover</code>，圆角 6px。</p>
+      <details class="code"><summary><span class="code-label">HTML · 图标雪碧图（节选）</span><button class="code-copy" type="button">复制</button></summary><pre>&lt;svg width="0" height="0" style="position:absolute" aria-hidden="true"&gt;
+  &lt;symbol id="i-plus" viewBox="0 0 24 24"&gt;
+    &lt;path d="M12 5v14M5 12h14" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round"/&gt;
+  &lt;/symbol&gt;
+  &lt;symbol id="i-search" viewBox="0 0 24 24"&gt;
+    &lt;circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/&gt;
+    &lt;path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/&gt;
+  &lt;/symbol&gt;
+&lt;/svg&gt;
+
+&lt;!-- 使用 --&gt;
+&lt;svg class="pm-icon"&gt;&lt;use href="#i-plus"&gt;&lt;/use&gt;&lt;/svg&gt;</pre></details>
+    </section>
+
+    <section class="doc-section" id="prompt">
+      <div class="doc-eyebrow">08 / AI PROMPT</div>
+      <h2 class="doc-h2">AI 生成提示词</h2>
+      <p class="doc-lead">后续让 AI 生成新页面时，把下面的提示词连同本页 CSS 一起提供，可直接产出符合规范的 HTML。按需替换「页面类型」与「业务字段」。</p>
+      <details class="code" open>
+        <summary><span class="code-label">PROMPT</span><button class="code-copy" type="button">复制</button></summary>
+        <pre>你是一名资深前端工程师。请基于《Polymas UI 模板库》生成一个完整的中文 HTML 页面。
+
+【设计规范】
+1. 颜色、圆角、间距、阴影只允许使用 --pm-* CSS 变量，禁止写死色值。
+2. 页面框架使用 .pm-shell：左侧 80px .pm-sidebar 图标导航 + 右侧 .pm-shell__main（56px 面包屑顶栏 + .pm-page 内容区）。
+3. 页面主标题使用 .pm-page__title（40px，DingTalk JinBuTi，700），全页仅一个。
+4. 筛选/切换使用 .pm-tabs 胶囊 Tab；工具栏按钮高度 38px，主按钮 .pm-btn--primary。
+5. 卡片网格使用 .pm-grid，间距 16px；课程卡使用 .pm-course-card（高 216px，封面 130px）。
+6. 图标使用内联 SVG symbol（1.8px 描边、currentColor），尺寸 16–18px。
+7. 交互：hover 过渡 200ms；卡片 hover translate(1px,-2px) + 阴影；焦点 3px 蓝色光环。
+8. 必须包含：空状态（.pm-empty）、加载骨架（.pm-skeleton）、操作反馈 Toast（.pm-toast）。
+9. 响应式：<992px 收起侧栏，<720px 卡片单列、弹窗自适应。
+10. 输出单文件 HTML，CSS 写在 &lt;style&gt; 中，不引入任何外部依赖。
+
+【页面类型】课程中心首页
+【业务内容】
+- 主标题：AI智慧课程中心
+- Tabs：校内课程 / 共享课程 / 我管的课 / 我学的课
+- 工具栏：全部学期下拉 + 课程名称搜索 + 归档课程 + 创建课程
+- 课程卡片 8 张：课程名、学期、教师、类型标签（图谱 / 智能体 / AI智课）
+- 交互：点击创建课程打开 .pm-dialog 弹窗</pre>
+      </details>
+
+      <h3 class="doc-h3">交付自检清单</h3>
+      <ul class="checklist">
+        <li>主色只用于主操作、选中态与关键数字</li>
+        <li>页面只有一个 40px 主标题，字重 ≤ 3 种</li>
+        <li>所有间距落在 4px 栅格上</li>
+        <li>卡片圆角 8px、面板/弹窗 12px，未混用</li>
+        <li>卡片默认无阴影，仅 hover 出现</li>
+        <li>输入框、按钮、搜索框高度均为 38px</li>
+        <li>课程封面 16:9，标题/教师名单行截断</li>
+        <li>空数据、加载中、操作结果三态齐全</li>
+        <li>危险操作有二次确认弹窗</li>
+        <li>992 / 720 两个断点下布局不破</li>
+      </ul>
+
+      <div class="doc-footer">
+        <b>分析来源：</b>首页UI设计.png（1920×879）；AI教学中心.html；学习资源-AI教学中心.html；课程主页-AI教学中心.html；日历AI教学中心.html；【PC端·教师版】智能体课程操作手册 V3.1（266 页）。<br>
+        <b>说明：</b>色值与尺寸均取自线上 CSS（polymas-color-* / polymas-hike-*）；DingTalk JinBuTi 为线上标题字体，本地缺失时回退 PingFang SC Bold。
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="pm-mask" id="demoDialog" role="dialog" aria-modal="true" aria-labelledby="demoDialogTitle">
+  <div class="pm-dialog">
+    <div class="pm-dialog__head">
+      <div class="pm-dialog__title" id="demoDialogTitle">创建课程</div>
+      <button class="pm-icon-btn" data-close-dialog aria-label="关闭"><svg class="pm-icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="pm-dialog__body">
+      <div class="pm-field" style="margin-bottom:16px">
+        <label class="pm-label pm-label--required" for="demoCourseName">课程名称</label>
+        <input class="pm-input" id="demoCourseName" placeholder="请输入课程名称" value="智能体课程演示">
+      </div>
+      <div class="pm-field">
+        <label class="pm-label" for="demoTerm">所属学期</label>
+        <div class="pm-select-wrap">
+          <select class="pm-select" id="demoTerm"><option>2026年秋冬学期</option><option>2027年春夏学期</option></select>
+          <svg class="pm-icon"><use href="#i-chevron"></use></svg>
+        </div>
+      </div>
+    </div>
+    <div class="pm-dialog__foot">
+      <button class="pm-btn pm-btn--ghost" data-close-dialog>取消</button>
+      <button class="pm-btn pm-btn--primary" data-close-dialog data-toast="课程已创建">确定</button>
+    </div>
+  </div>
+</div>
+
+<div id="liveToast" class="pm-toast"><svg class="pm-icon"><use href="#i-check"></use></svg><span>已复制到剪贴板</span></div>
+
+<script>
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  function toast(msg){
+    var t = $('#liveToast');
+    t.querySelector('span').textContent = msg || '已复制到剪贴板';
+    t.classList.add('is-show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove('is-show') }, 1800);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast()},function(){fallback(text)});
+    }else{ fallback(text) }
+  }
+  function fallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast(); }catch(e){ toast('复制失败，请手动选择'); }
+    document.body.removeChild(ta);
+  }
+
+  // 复制指定 <style> 内容
+  $$('[data-copy-el]').forEach(function(btn){
+    var label = btn.textContent;
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy-el'));
+      if(el){
+        copyText(el.textContent.trim());
+        btn.textContent = '已复制 ✓';
+        setTimeout(function(){ btn.textContent = label }, 1600);
+      }
+    });
+  });
+
+  // 代码块复制
+  $$('details.code').forEach(function(det){
+    var btn = det.querySelector('.code-copy');
+    if(!btn) return;
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var pre = det.querySelector('pre');
+      copyText(pre ? pre.innerText : '');
+    });
+  });
+
+  // Tabs 演示
+  $$('[data-tabs]').forEach(function(group){
+    $$('.pm-tab', group).forEach(function(tab){
+      tab.addEventListener('click', function(){
+        $$('.pm-tab', group).forEach(function(t){t.classList.remove('is-active')});
+        tab.classList.add('is-active');
+      });
+    });
+  });
+
+  // 开关演示
+  $$('.pm-switch[data-demo]').forEach(function(sw){
+    sw.addEventListener('click', function(){ sw.classList.toggle('is-on') });
+  });
+
+  // 弹窗
+  $$('[data-open-dialog]').forEach(function(b){ b.addEventListener('click', function(){ $('#demoDialog').classList.add('is-open') }) });
+  $$('[data-close-dialog]').forEach(function(b){ b.addEventListener('click', function(){ $('#demoDialog').classList.remove('is-open') }) });
+  $('#demoDialog').addEventListener('click', function(e){ if(e.target === this) this.classList.remove('is-open') });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') $('#demoDialog').classList.remove('is-open') });
+
+  // Toast 演示
+  $$('[data-toast]').forEach(function(b){
+    b.addEventListener('click', function(){ toast(b.getAttribute('data-toast')) });
+  });
+
+  // 目录高亮
+  var links = $$('.doc-nav a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a });
+  var targets = Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.remove('is-active')});
+          var a = map[en.target.id]; if(a){ a.classList.add('is-active') }
+        }
+      });
+    }, {rootMargin:'-80px 0px -70% 0px', threshold:0});
+    targets.forEach(function(t){ io.observe(t) });
+  }
+})();
+</script>
+</body>
+</html>
