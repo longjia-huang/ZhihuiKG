@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学生端 · 视频学习 · AI 教学中心</title>
+<link rel="stylesheet" href="../02.UI主题内容/skills/polymas-ui/assets/pm-ui.css">
+<style>
+  /* 页面级样式（仅使用 pm- 设计变量） */
+  main.pm-page{align-items:stretch;justify-content:flex-start;height:auto;min-width:0;width:100%;max-width:1680px;margin:0 auto;
+    padding:24px 28px 28px;background:var(--pm-bg-page);border-radius:0;cursor:default;color:var(--pm-text-title)}
+
+  .sq-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sq-head__title{display:flex;align-items:center;gap:10px;margin:0;font-size:26px;line-height:36px;font-weight:600}
+  .sq-head__sub{margin:6px 0 0;font-size:13px;color:var(--pm-text-sub)}
+  .sq-head__right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sq-sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--pm-text-sub)}
+  .sq-sync .pm-dot{background:var(--pm-color-success)}
+
+  .sq-player{margin-top:16px;background:var(--pm-bg-container);border-radius:var(--pm-radius-xl);padding:16px}
+  .sq-stage{position:relative;border-radius:var(--pm-radius-lg);overflow:hidden;background:#0b1220;color:#fff;
+    height:clamp(360px,calc(100vh - 330px),660px);cursor:pointer}
+  .sq-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:contain;background:#0b1220}
+  .sq-stage__shade{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(10,30,80,.9),rgba(21,70,242,.55));
+    transition:opacity .3s ease}
+  .sq-stage.has-started .sq-stage__shade{opacity:0}
+  .sq-stage.has-started .sq-stage__inner{opacity:0;pointer-events:none}
+  .sq-stage__inner{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:6% 8%;
+    transition:opacity .3s ease}
+  .sq-stage__tag{align-self:flex-start;height:24px;padding:0 10px;border-radius:var(--pm-radius-sm);
+    background:rgba(255,255,255,.18);font-size:12px;line-height:24px;margin-bottom:12px}
+  .sq-stage__title{margin:0;font-size:26px;line-height:36px;font-weight:600}
+  .sq-stage__desc{margin:8px 0 0;font-size:13px;color:rgba(255,255,255,.78)}
+  .sq-stage__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:64px;height:64px;
+    border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--pm-color-primary);display:grid;place-items:center;
+    cursor:pointer;box-shadow:var(--pm-shadow-md);transition:transform var(--pm-transition)}
+  .sq-stage__play:hover{transform:translate(-50%,-50%) scale(1.06)}
+  .sq-stage.has-started .sq-stage__play{opacity:0;pointer-events:none}
+
+  /* 视频内答题卡 */
+  .sq-overlay{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;
+    background:rgba(10,16,28,.62);backdrop-filter:blur(2px);padding:24px}
+  .sq-overlay.is-open{display:flex}
+  .sq-overlay__card{width:100%;max-width:520px;max-height:100%;overflow:auto;background:#fff;border-radius:var(--pm-radius-xl);
+    padding:22px 24px;box-shadow:var(--pm-shadow-lg);color:var(--pm-text-title)}
+  .sq-overlay__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .sq-overlay__q{margin:0 0 14px;font-size:16px;line-height:26px;font-weight:500}
+  .sq-opts{display:flex;flex-direction:column;gap:8px}
+  .sq-opt{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 12px;text-align:left;
+    background:var(--pm-bg-sub);border:1px solid transparent;border-radius:var(--pm-radius-lg);cursor:pointer;
+    font-size:13px;line-height:20px;color:var(--pm-text-content);transition:all var(--pm-transition)}
+  .sq-opt:hover{border-color:var(--pm-color-primary-border);background:var(--pm-color-primary-bg)}
+  .sq-opt.is-picked{border-color:var(--pm-color-primary);background:var(--pm-color-primary-bg);color:var(--pm-color-primary-deep)}
+  .sq-opt.is-right{border-color:var(--pm-color-success-border);background:var(--pm-color-success-bg);color:#007a3d}
+  .sq-opt.is-wrong{border-color:var(--pm-color-danger-border);background:var(--pm-color-danger-bg);color:var(--pm-color-danger)}
+  .sq-opt:disabled{cursor:default}
+  .sq-opt__key{width:20px;height:20px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;
+    font-size:11px;font-weight:600;color:var(--pm-text-sub)}
+  .sq-feedback{display:none;margin-top:14px}
+  .sq-feedback.is-open{display:block}
+  .sq-feedback__btns{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+  .sq-submit{display:flex;justify-content:flex-end;margin-top:14px}
+
+  .sq-controls{display:flex;align-items:center;gap:14px;margin-top:14px}
+  .sq-controls__play{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:var(--pm-color-primary);
+    color:#fff;display:grid;place-items:center;cursor:pointer}
+  .sq-controls__play .pm-icon{width:16px;height:16px}
+  .sq-track{position:relative;flex:1;height:6px;border-radius:var(--pm-radius-pill);background:var(--pm-bg-profound);cursor:pointer}
+  .sq-track__played{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:var(--pm-radius-pill);background:var(--pm-color-primary)}
+  .sq-mark{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid #fff;border-radius:50%;
+    background:var(--pm-color-warning);cursor:pointer;padding:0;transition:transform var(--pm-transition)}
+  .sq-mark:hover{transform:scale(1.2)}
+  .sq-mark.is-done{background:var(--pm-color-success)}
+  .sq-mark.is-wrong{background:var(--pm-color-danger)}
+  .sq-time{flex:none;font-size:12px;color:var(--pm-text-sub);font-variant-numeric:tabular-nums}
+
+  .sq-lower{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}
+  .sq-card{background:var(--pm-bg-container);border-radius:var(--pm-radius-xl);padding:18px 20px}
+  .sq-card__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .sq-card__title{margin:0;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .sq-card__title .pm-icon{width:15px;height:15px;color:var(--pm-color-primary)}
+  .sq-points{display:flex;flex-direction:column;gap:8px}
+  .sq-point{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--pm-radius-lg);
+    background:var(--pm-bg-shallow);font-size:12px}
+  .sq-point__time{flex:none;font-variant-numeric:tabular-nums;color:var(--pm-text-sub)}
+  .sq-point__q{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pm-text-content)}
+  .sq-point__state{flex:none;font-size:11px;color:var(--pm-text-sub)}
+  .sq-point.is-done .sq-point__state{color:var(--pm-color-success)}
+  .sq-point.is-wrong .sq-point__state{color:var(--pm-color-danger)}
+  .sq-records{display:flex;flex-direction:column;gap:8px}
+  .sq-record{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--pm-radius-lg);
+    background:var(--pm-bg-shallow);font-size:12px}
+  .sq-record__q{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sq-empty{padding:18px 0;text-align:center;font-size:12px;color:var(--pm-text-sub)}
+
+  .toast-wrap{position:fixed;left:50%;top:72px;z-index:2000;transform:translateX(-50%);opacity:0;transition:opacity .2s ease;pointer-events:none}
+  .toast-wrap.is-open{opacity:1}
+
+  @media(max-width:992px){.sq-lower{grid-template-columns:1fr}}
+  @media(max-width:768px){
+    .sq-head{align-items:flex-start;flex-direction:column}
+    .sq-overlay__q{font-size:14px;line-height:22px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.5l9 5.5-9 5.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="6" width="3.5" height="12" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="6" width="3.5" height="12" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6.5h11M8 12h11M8 17.5h11"/><circle cx="4.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13 3.5v5h5M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.6 5.7M4 12a8 8 0 0 1 13.6-5.7"/><path d="M17 3.5v3.2h-3.2M7 20.5v-3.2h3.2"/></symbol>
+</svg>
+
+<div class="pm-shell">
+  <div class="pm-shell__main">
+    <main class="pm-page">
+      <header class="sq-head">
+        <div>
+          <h1 class="sq-head__title">
+            <span class="pm-tag pm-tag--primary">学生端 · 视频学习</span>
+            阻塞性肺疾病（COPD）
+          </h1>
+          <p class="sq-head__sub">第 3 讲 · 内科学 · 北海卫生学校 · 视频时长 30:13</p>
+        </div>
+        <div class="sq-head__right">
+          <span class="sq-sync"><span class="pm-dot"></span><span id="syncText">已同步教师配置 · 4 个互动点</span></span>
+          <button class="pm-btn pm-btn--secondary pm-btn--sm" id="restartBtn">重新学习</button>
+          <a class="pm-btn pm-btn--ghost pm-btn--sm" href="../index.html">返回功能总览</a>
+        </div>
+      </header>
+
+      <section class="sq-player">
+        <div class="sq-stage" id="stage">
+          <video class="sq-video" id="lessonVideo" src="../copdLectureVideo.mp4" poster="../videoPoster.jpg" preload="metadata" playsinline></video>
+          <div class="sq-stage__shade"></div>
+          <div class="sq-stage__inner">
+            <span class="sq-stage__tag">第 3 讲 · 内科学</span>
+            <h2 class="sq-stage__title">阻塞性肺疾病（COPD）</h2>
+            <p class="sq-stage__desc">北海卫生学校 · 智慧课程中心 · 30:13</p>
+          </div>
+          <button class="sq-stage__play" id="bigPlay" title="开始学习">
+            <svg class="pm-icon" style="width:26px;height:26px"><use href="#i-play"></use></svg>
+          </button>
+
+          <div class="sq-overlay" id="overlay">
+            <div class="sq-overlay__card">
+              <div class="sq-overlay__top">
+                <span class="pm-tag pm-tag--primary" id="ovType">单选题</span>
+                <span class="pm-tag" id="ovTime">04:14</span>
+              </div>
+              <p class="sq-overlay__q" id="ovQuestion">题目加载中…</p>
+              <div class="sq-opts" id="ovOptions"></div>
+              <div class="sq-feedback" id="ovFeedback">
+                <div class="pm-alert pm-alert--success" id="ovFeedbackBox">
+                  <svg class="pm-icon"><use href="#i-check"></use></svg>
+                  <span id="ovFeedbackText">回答正确</span>
+                </div>
+                <div class="sq-feedback__btns">
+                  <button class="pm-btn pm-btn--secondary pm-btn--sm" id="ovReviewBtn" style="display:none">回看</button>
+                  <button class="pm-btn pm-btn--primary pm-btn--sm" id="ovContinueBtn">继续观看</button>
+                </div>
+              </div>
+              <div class="sq-submit" id="ovSubmitRow">
+                <button class="pm-btn pm-btn--primary pm-btn--sm" id="ovSubmitBtn">提交答案</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sq-controls">
+          <button class="sq-controls__play" id="playBtn" title="播放 / 暂停">
+            <svg class="pm-icon"><use href="#i-play"></use></svg>
+          </button>
+          <div class="sq-track" id="track" title="点击定位时间点">
+            <div class="sq-track__played" id="played"></div>
+          </div>
+          <span class="sq-time" id="timeLabel">00:00 / 30:13</span>
+        </div>
+      </section>
+
+      <div class="sq-lower">
+        <section class="sq-card">
+          <div class="sq-card__head">
+            <h2 class="sq-card__title"><svg class="pm-icon"><use href="#i-list"></use></svg>本节互动点</h2>
+            <span class="pm-tag pm-tag--sm" id="pointTag">共 4 个</span>
+          </div>
+          <div class="sq-points" id="pointsList"></div>
+        </section>
+        <section class="sq-card">
+          <div class="sq-card__head">
+            <h2 class="sq-card__title"><svg class="pm-icon"><use href="#i-doc"></use></svg>我的答题记录</h2>
+            <span class="pm-tag pm-tag--sm" id="recordTag">0 / 4</span>
+          </div>
+          <div class="sq-records" id="recordsList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"><span class="pm-tag pm-tag--dark" id="toastText">提示</span></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORAGE_KEY = 'pm_video_quiz_config_v1';
+  var video = document.getElementById('lessonVideo');
+  var DURATION = 1813;
+  var current = 0;
+  var playing = false;
+  var fired = {};
+  var activeQuiz = null;
+  var answerState = [];
+  var results = {};   // quizId -> true(答对) / false(答错)
+
+  var defaultQuizzes = [
+    { id: 1, time: 254, type: '单选题', question: '下列哪项属于上呼吸道感染最常见的病原体？',
+      options: ['肺炎链球菌', '鼻病毒', '腺病毒', '流感嗜血杆菌'], answer: [1], strategy: 'reviewMin', strategyText: '答错回看 2 分钟' },
+    { id: 2, time: 753, type: '多选题', question: '评估患者呼吸功能时，需要重点观察哪些指标？',
+      options: ['呼吸频率', '血氧饱和度', '瞳孔对光反射', '呼吸困难程度'], answer: [0, 1, 3], strategy: 'allow', strategyText: '允许继续观看' },
+    { id: 3, time: 1088, type: '对错题', question: '为成人进行吸痰操作时，每次吸引时间应控制在 15 秒以内。',
+      options: ['正确', '错误'], answer: [0], strategy: 'reviewRange', strategyText: '答错回看 00:40-02:40' },
+    { id: 4, time: 1505, type: '单选题', question: '气道异物梗阻患者尚能有效咳嗽时，首要处理是？',
+      options: ['立即海姆立克急救', '鼓励其用力咳嗽', '给予吸氧', '立即气管插管'], answer: [1], strategy: 'deny', strategyText: '答错结束本次学习' }
+  ];
+  var quizzes = defaultQuizzes;
+
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function fmt(sec){
+    sec = Math.max(0, Math.min(DURATION, Math.round(sec)));
+    return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60);
+  }
+
+  /* ---------- 教师配置同步 ---------- */
+  function applyConfig(cfg, silent){
+    if(!cfg || !Array.isArray(cfg.quizzes) || !cfg.quizzes.length) return false;
+    var valid = cfg.quizzes.filter(function(q){
+      return q && typeof q.question === 'string' && Array.isArray(q.options) &&
+             Array.isArray(q.answer) && q.answer.length && typeof q.time === 'number';
+    });
+    if(!valid.length) return false;
+    if(cfg.duration && !isNaN(cfg.duration)) DURATION = Math.round(cfg.duration);
+    quizzes = valid.slice().sort(function(a, b){ return a.time - b.time; });
+    fired = {};
+    quizzes.forEach(function(q){ if(q.time <= current) fired[q.id] = true; });
+    renderMarks();
+    renderPoints();
+    renderRecords();
+    $('#syncText').textContent = '已同步教师配置 · ' + quizzes.length + ' 个互动点';
+    $('#pointTag').textContent = '共 ' + quizzes.length + ' 个';
+    if(!silent) toast('教师已更新互动点，学生端已同步');
+    return true;
+  }
+
+  function loadConfig(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return false;
+      return applyConfig(JSON.parse(raw), true);
+    } catch(e) { return false; }
+  }
+
+  window.addEventListener('storage', function(e){
+    if(e.key !== STORAGE_KEY || !e.newValue) return;
+    try {
+      closeOverlay();
+      applyConfig(JSON.parse(e.newValue), false);
+    } catch(err) {}
+  });
+
+  /* ---------- 时间轴 ---------- */
+  function updateTimeUI(){
+    $('#played').style.width = (current / DURATION * 100) + '%';
+    $('#timeLabel').textContent = fmt(current) + ' / ' + fmt(DURATION);
+  }
+
+  function renderMarks(){
+    $$('.sq-mark').forEach(function(el){ el.remove(); });
+    var track = $('#track');
+    quizzes.forEach(function(q){
+      var b = document.createElement('button');
+      b.className = 'sq-mark' + (results[q.id] === true ? ' is-done' : results[q.id] === false ? ' is-wrong' : '');
+      b.style.left = (q.time / DURATION * 100) + '%';
+      b.title = fmt(q.time) + ' · ' + q.type;
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        seek(q.time - 1);
+      });
+      track.appendChild(b);
+    });
+  }
+
+  function seek(t){
+    current = Math.max(0, Math.min(DURATION, t));
+    if(video.readyState >= 1){
+      try { video.currentTime = current; } catch(e) {}
+    }
+    fired = {};
+    quizzes.forEach(function(q){ if(q.time <= current - 0.2) fired[q.id] = true; });
+    updateTimeUI();
+  }
+
+  function setPlaying(on){
+    if(on){
+      var p = video.play();
+      if(p && p.catch){ p.catch(function(){ toast('请点击视频画面开始播放'); }); }
+    } else {
+      video.pause();
+    }
+  }
+
+  function syncPlayIcon(){
+    $('#playBtn').innerHTML = '<svg class="pm-icon"><use href="' + (playing ? '#i-pause' : '#i-play') + '"></use></svg>';
+    $('#bigPlay').style.display = playing ? 'none' : 'grid';
+  }
+
+  video.addEventListener('play', function(){
+    playing = true;
+    $('#stage').classList.add('has-started');
+    syncPlayIcon();
+  });
+  video.addEventListener('pause', function(){
+    playing = false;
+    syncPlayIcon();
+  });
+  video.addEventListener('ended', function(){
+    playing = false;
+    syncPlayIcon();
+    toast('本节视频已播放完毕');
+  });
+  video.addEventListener('timeupdate', function(){
+    var prev = current;
+    current = video.currentTime;
+    updateTimeUI();
+    if(video.paused) return;
+    for(var i = 0; i < quizzes.length; i++){
+      var q = quizzes[i];
+      if(!fired[q.id] && prev < q.time && current >= q.time){
+        fired[q.id] = true;
+        video.pause();
+        openOverlay(q);
+        return;
+      }
+    }
+  });
+  video.addEventListener('loadedmetadata', function(){
+    if(video.duration && !isNaN(video.duration)) DURATION = Math.round(video.duration);
+    updateTimeUI();
+  });
+
+  $('#stage').addEventListener('click', function(e){
+    if(e.target.closest('.sq-overlay') || e.target.closest('.sq-stage__play')) return;
+    setPlaying(video.paused);
+  });
+  $('#playBtn').addEventListener('click', function(e){ e.stopPropagation(); setPlaying(video.paused); });
+  $('#bigPlay').addEventListener('click', function(e){ e.stopPropagation(); setPlaying(video.paused); });
+  $('#track').addEventListener('click', function(e){
+    var rect = this.getBoundingClientRect();
+    seek((e.clientX - rect.left) / rect.width * DURATION);
+  });
+
+  /* ---------- 答题卡 ---------- */
+  function openOverlay(q){
+    video.pause();
+    activeQuiz = q;
+    answerState = [];
+    $('#ovType').textContent = q.type;
+    $('#ovTime').textContent = fmt(q.time);
+    $('#ovQuestion').textContent = q.question;
+    $('#ovFeedback').classList.remove('is-open');
+    $('#ovFeedbackBox').className = 'pm-alert pm-alert--success';
+    $('#ovFeedbackBox').querySelector('.pm-icon use').setAttribute('href', '#i-check');
+    $('#ovSubmitRow').style.display = 'flex';
+    $('#ovReviewBtn').style.display = 'none';
+    var box = $('#ovOptions');
+    box.innerHTML = '';
+    q.options.forEach(function(text, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sq-opt';
+      b.dataset.index = i;
+      b.innerHTML = '<span class="sq-opt__key">' + String.fromCharCode(65 + i) + '</span><span>' + text + '</span>';
+      b.addEventListener('click', function(){ pickOption(i); });
+      box.appendChild(b);
+    });
+    $('#overlay').classList.add('is-open');
+  }
+
+  function closeOverlay(){
+    $('#overlay').classList.remove('is-open');
+    activeQuiz = null;
+  }
+
+  function pickOption(i){
+    if(!activeQuiz || $('#ovFeedback').classList.contains('is-open')) return;
+    if(activeQuiz.type === '多选题'){
+      var idx = answerState.indexOf(i);
+      if(idx > -1) answerState.splice(idx, 1); else answerState.push(i);
+    } else {
+      answerState = [i];
+    }
+    $$('#ovOptions .sq-opt').forEach(function(el){
+      el.classList.toggle('is-picked', answerState.indexOf(parseInt(el.dataset.index, 10)) > -1);
+    });
+  }
+
+  $('#ovSubmitBtn').addEventListener('click', function(){
+    if(!activeQuiz) return;
+    if(!answerState.length){ toast('请先选择答案'); return; }
+    var q = activeQuiz;
+    var ok = q.answer.slice().sort().join(',') === answerState.slice().sort().join(',');
+    results[q.id] = ok;
+
+    $$('#ovOptions .sq-opt').forEach(function(el){
+      var k = parseInt(el.dataset.index, 10);
+      el.disabled = true;
+      if(q.answer.indexOf(k) > -1) el.classList.add('is-right');
+      else if(answerState.indexOf(k) > -1) el.classList.add('is-wrong');
+    });
+
+    $('#ovSubmitRow').style.display = 'none';
+    $('#ovFeedback').classList.add('is-open');
+    $('#ovFeedbackBox').className = 'pm-alert ' + (ok ? 'pm-alert--success' : 'pm-alert--danger');
+    $('#ovFeedbackBox').querySelector('.pm-icon use').setAttribute('href', ok ? '#i-check' : '#i-close');
+    $('#ovFeedbackText').textContent = (ok ? '回答正确！' : '回答错误。') +
+      '正确答案：' + q.answer.map(function(i){ return String.fromCharCode(65 + i); }).join('、');
+
+    var reviewBtn = $('#ovReviewBtn');
+    var continueBtn = $('#ovContinueBtn');
+    reviewBtn.style.display = 'none';
+    reviewBtn.onclick = null;
+    continueBtn.style.display = 'inline-flex';
+    continueBtn.onclick = function(){ closeOverlay(); setPlaying(true); };
+
+    if(!ok){
+      if(q.strategy === 'reviewMin'){
+        reviewBtn.style.display = 'inline-flex';
+        reviewBtn.textContent = '回看 2 分钟';
+        reviewBtn.onclick = function(){ closeOverlay(); seek(Math.max(0, q.time - 120)); setPlaying(true); toast('已回到 ' + fmt(current) + '，请重新学习'); };
+        continueBtn.style.display = 'none';
+      } else if(q.strategy === 'reviewRange'){
+        reviewBtn.style.display = 'inline-flex';
+        reviewBtn.textContent = '回看 00:40 - 02:40';
+        reviewBtn.onclick = function(){ closeOverlay(); seek(40); setPlaying(true); toast('已定位到指定回看时间段'); };
+        continueBtn.style.display = 'none';
+      } else if(q.strategy === 'deny'){
+        continueBtn.textContent = '结束学习';
+        continueBtn.onclick = function(){ closeOverlay(); seek(0); toast('本次学习已结束，可稍后重新进入'); };
+      }
+    }
+    renderMarks();
+    renderPoints();
+    renderRecords();
+  });
+
+  /* ---------- 互动点 / 答题记录 ---------- */
+  function renderPoints(){
+    var box = $('#pointsList');
+    box.innerHTML = '';
+    quizzes.forEach(function(q){
+      var state = results[q.id] === true ? '已答对' : results[q.id] === false ? '已答错' : '待触发';
+      var div = document.createElement('div');
+      div.className = 'sq-point' + (results[q.id] === true ? ' is-done' : results[q.id] === false ? ' is-wrong' : '');
+      div.innerHTML = '<span class="sq-point__time">' + fmt(q.time) + '</span>' +
+        '<span class="pm-tag pm-tag--primary pm-tag--sm">' + q.type + '</span>' +
+        '<span class="sq-point__q" title="' + q.question + '">' + q.question + '</span>' +
+        '<span class="sq-point__state">' + state + '</span>';
+      box.appendChild(div);
+    });
+  }
+
+  function renderRecords(){
+    var box = $('#recordsList');
+    box.innerHTML = '';
+    var ids = Object.keys(results);
+    var answered = ids.length;
+    $('#recordTag').textContent = answered + ' / ' + quizzes.length;
+    if(!answered){
+      box.innerHTML = '<div class="sq-empty">观看视频并完成互动点后，这里会记录你的作答结果</div>';
+      return;
+    }
+    ids.forEach(function(id){
+      var q = quizzes.filter(function(x){ return String(x.id) === String(id); })[0];
+      if(!q) return;
+      var ok = results[id];
+      var div = document.createElement('div');
+      div.className = 'sq-record';
+      div.innerHTML = '<span class="pm-tag ' + (ok ? 'pm-tag--success' : 'pm-tag--danger') + ' pm-tag--sm">' +
+        (ok ? '答对' : '答错') + '</span>' +
+        '<span class="sq-record__q" title="' + q.question + '">' + q.question + '</span>' +
+        '<span class="sq-point__time">' + fmt(q.time) + '</span>';
+      box.appendChild(div);
+    });
+  }
+
+  /* ---------- Toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    $('#toastText').textContent = msg;
+    $('#toastWrap').classList.add('is-open');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $('#toastWrap').classList.remove('is-open'); }, 1800);
+  }
+
+  $('#restartBtn').addEventListener('click', function(){
+    results = {};
+    fired = {};
+    answerState = [];
+    closeOverlay();
+    seek(0);
+    renderMarks();
+    renderPoints();
+    renderRecords();
+    setPlaying(true);
+  });
+
+  /* ---------- 初始化 ---------- */
+  loadConfig();
+  renderMarks();
+  renderPoints();
+  renderRecords();
+  updateTimeUI();
+})();
+</script>
+</body>
+</html>

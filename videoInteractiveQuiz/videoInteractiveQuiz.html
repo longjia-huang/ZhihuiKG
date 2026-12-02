@@ -188,7 +188,7 @@
         <button class="pm-btn pm-btn--secondary pm-btn--sm" data-tip="导入字幕">
           <svg class="pm-icon"><use href="#i-upload"></use></svg>导入字幕
         </button>
-        <span class="pm-tag pm-tag--primary" style="margin-left:auto">已插入 4 个互动点</span>
+        <span class="pm-tag pm-tag--primary" id="quizCountTag" style="margin-left:auto">已插入 4 个互动点</span>
       </div>
 
       <div class="vd-work">
@@ -443,6 +443,8 @@
   var selectedId = 1;
   var activeQuiz = null;
   var answerState = []; // 用户选择
+  var STORAGE_KEY = 'pm_video_quiz_config_v1';
+  var useSavedTimes = false;
 
   var quizzes = [
     {
@@ -517,11 +519,44 @@
     updateTimeUI();
   }
 
+  function saveConfig(){
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        duration: DURATION,
+        quizzes: quizzes.map(function(q){
+          return { id: q.id, time: q.time, type: q.type, question: q.question,
+                   options: q.options, answer: q.answer, strategy: q.strategy, strategyText: q.strategyText };
+        })
+      }));
+      return true;
+    } catch(e) { return false; }
+  }
+
+  function loadConfig(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return false;
+      var cfg = JSON.parse(raw);
+      if(!cfg || !Array.isArray(cfg.quizzes) || !cfg.quizzes.length) return false;
+      var valid = cfg.quizzes.filter(function(q){
+        return q && typeof q.question === 'string' && Array.isArray(q.options) &&
+               Array.isArray(q.answer) && typeof q.time === 'number' && q.answer.length;
+      });
+      if(!valid.length) return false;
+      quizzes = valid;
+      if(cfg.duration && !isNaN(cfg.duration)) DURATION = Math.round(cfg.duration);
+      useSavedTimes = true;
+      return true;
+    } catch(e) { return false; }
+  }
+
   function setDuration(seconds){
     if(!seconds || isNaN(seconds)) return;
     DURATION = Math.round(seconds);
-    var fracs = [0.14, 0.415, 0.60, 0.83];
-    quizzes.forEach(function(q, i){ q.time = Math.round(DURATION * fracs[i]); });
+    if(!useSavedTimes){
+      var fracs = [0.14, 0.415, 0.60, 0.83];
+      quizzes.forEach(function(q, i){ q.time = Math.round(DURATION * fracs[i]); });
+    }
     renderMarks();
     renderTable();
     selectQuiz(selectedId);
@@ -713,6 +748,9 @@
   function renderTable(){
     var tbody = $('#quizTbody');
     tbody.innerHTML = '';
+    if($('#quizCountTag')){
+      $('#quizCountTag').textContent = '已插入 ' + quizzes.length + ' 个互动点';
+    }
     quizzes.slice().sort(function(a,b){ return a.time - b.time; }).forEach(function(q){
       var tr = document.createElement('tr');
       tr.innerHTML =
@@ -815,6 +853,8 @@
       id: id, time: t, type: dlgType, question: qText,
       options: options, answer: dlgCorrect.slice(), strategy: strategy, strategyText: strategyText
     });
+    useSavedTimes = true;
+    saveConfig();
     renderMarks();
     renderTable();
     selectQuiz(id);
@@ -833,20 +873,26 @@
   }
 
   /* ---------- 其他入口 ---------- */
-  $('#publishBtn').addEventListener('click', function(){ showToast('互动测验配置已保存并发布'); });
+  $('#publishBtn').addEventListener('click', function(){
+    var ok = saveConfig();
+    showToast(ok ? '互动测验配置已保存并发布，学生端将自动同步' : '当前环境无法写入本地存储，仅本次会话生效');
+  });
   $('#previewBtn').addEventListener('click', function(){
-    seek(0); setPlaying(false);
-    showToast('已切换到学生预览视角');
+    saveConfig();
+    setPlaying(false);
+    var w = window.open('studentVideoQuiz.html', '_blank');
+    showToast(w ? '已打开学生端预览' : '浏览器拦截了弹窗，请允许后重试');
   });
   $$('[data-tip]').forEach(function(b){
     b.addEventListener('click', function(){ showToast(b.getAttribute('data-tip') + '：已打开素材面板（演示）'); });
   });
 
   /* ---------- 初始化 ---------- */
+  loadConfig();
   buildDlgOptions();
   renderMarks();
   renderTable();
-  selectQuiz(1);
+  selectQuiz(quizzes[0].id);
   updateTimeUI();
   if(video.readyState >= 1){
     setDuration(video.duration);
