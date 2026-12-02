@@ -39,27 +39,40 @@
 
   /* 视频内答题卡 */
   .sq-overlay{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;
-    background:rgba(10,16,28,.62);backdrop-filter:blur(2px);padding:24px}
+    background:rgba(8,14,26,.66);backdrop-filter:blur(3px);padding:24px}
   .sq-overlay.is-open{display:flex}
-  .sq-overlay__card{width:100%;max-width:520px;max-height:100%;overflow:auto;background:#fff;border-radius:var(--pm-radius-xl);
-    padding:22px 24px;box-shadow:var(--pm-shadow-lg);color:var(--pm-text-title)}
-  .sq-overlay__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .sq-overlay__q{margin:0 0 14px;font-size:16px;line-height:26px;font-weight:500}
-  .sq-opts{display:flex;flex-direction:column;gap:8px}
-  .sq-opt{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 12px;text-align:left;
-    background:var(--pm-bg-sub);border:1px solid transparent;border-radius:var(--pm-radius-lg);cursor:pointer;
+  .sq-overlay__card{width:100%;max-width:540px;max-height:100%;overflow:auto;background:#fff;border-radius:20px;
+    padding:22px 24px 20px;box-shadow:0 24px 60px rgba(8,16,36,.3);color:var(--pm-text-title);animation:sq-pop .22s ease}
+  @keyframes sq-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .sq-overlay__head{display:flex;align-items:flex-start;gap:12px;padding-bottom:14px;margin-bottom:14px;
+    border-bottom:1px solid var(--pm-border-default)}
+  .sq-overlay__icon{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
+    background:var(--pm-color-primary-bg);color:var(--pm-color-primary)}
+  .sq-overlay__icon .pm-icon{width:18px;height:18px}
+  .sq-overlay__kicker{font-size:12px;color:var(--pm-text-sub);letter-spacing:.04em}
+  .sq-overlay__meta{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .sq-overlay__time{font-size:12px;color:var(--pm-text-sub);font-variant-numeric:tabular-nums}
+  .sq-overlay__q{margin:0 0 14px;font-size:16px;line-height:26px;font-weight:600}
+  .sq-opts{display:flex;flex-direction:column;gap:10px}
+  .sq-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:11px 14px;text-align:left;
+    background:#fff;border:1px solid var(--pm-border-default);border-radius:var(--pm-radius-lg);cursor:pointer;
     font-size:13px;line-height:20px;color:var(--pm-text-content);transition:all var(--pm-transition)}
-  .sq-opt:hover{border-color:var(--pm-color-primary-border);background:var(--pm-color-primary-bg)}
-  .sq-opt.is-picked{border-color:var(--pm-color-primary);background:var(--pm-color-primary-bg);color:var(--pm-color-primary-deep)}
+  .sq-opt:hover{border-color:var(--pm-color-primary-border);background:var(--pm-color-primary-bg);
+    box-shadow:0 2px 10px rgba(21,70,242,.08)}
+  .sq-opt.is-picked{border-color:var(--pm-color-primary);background:var(--pm-color-primary-bg);color:var(--pm-color-primary-deep);
+    box-shadow:inset 0 0 0 1px var(--pm-color-primary)}
   .sq-opt.is-right{border-color:var(--pm-color-success-border);background:var(--pm-color-success-bg);color:#007a3d}
   .sq-opt.is-wrong{border-color:var(--pm-color-danger-border);background:var(--pm-color-danger-bg);color:var(--pm-color-danger)}
   .sq-opt:disabled{cursor:default}
-  .sq-opt__key{width:20px;height:20px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;
-    font-size:11px;font-weight:600;color:var(--pm-text-sub)}
+  .sq-opt__key{width:24px;height:24px;flex:none;border-radius:50%;background:var(--pm-bg-sub);display:grid;place-items:center;
+    font-size:12px;font-weight:600;color:var(--pm-text-sub);transition:all var(--pm-transition)}
+  .sq-opt.is-picked .sq-opt__key{background:var(--pm-color-primary);color:#fff}
+  .sq-opt.is-right .sq-opt__key{background:var(--pm-color-success);color:#fff}
+  .sq-opt.is-wrong .sq-opt__key{background:var(--pm-color-danger);color:#fff}
   .sq-feedback{display:none;margin-top:14px}
   .sq-feedback.is-open{display:block}
   .sq-feedback__btns{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
-  .sq-submit{display:flex;justify-content:flex-end;margin-top:14px}
+  .sq-submit{display:flex;justify-content:flex-end;margin-top:18px}
 
   .sq-controls{display:flex;align-items:center;gap:14px;margin-top:14px}
   .sq-controls__play{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:var(--pm-color-primary);
@@ -112,6 +125,7 @@
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6.5h11M8 12h11M8 17.5h11"/><circle cx="4.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13 3.5v5h5M9 13h6M9 16.5h4"/></symbol>
   <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.6 5.7M4 12a8 8 0 0 1 13.6-5.7"/><path d="M17 3.5v3.2h-3.2M7 20.5v-3.2h3.2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
 </svg>
 
 <div class="pm-shell">
@@ -147,9 +161,15 @@
 
           <div class="sq-overlay" id="overlay">
             <div class="sq-overlay__card">
-              <div class="sq-overlay__top">
-                <span class="pm-tag pm-tag--primary" id="ovType">单选题</span>
-                <span class="pm-tag" id="ovTime">04:14</span>
+              <div class="sq-overlay__head">
+                <span class="sq-overlay__icon"><svg class="pm-icon"><use href="#i-spark"></use></svg></span>
+                <div>
+                  <span class="sq-overlay__kicker" id="ovIndex">课堂互动 · 第 1 题 / 共 4 题</span>
+                  <div class="sq-overlay__meta">
+                    <span class="pm-tag pm-tag--primary pm-tag--sm" id="ovType">单选题</span>
+                    <span class="sq-overlay__time" id="ovTime">04:14</span>
+                  </div>
+                </div>
               </div>
               <p class="sq-overlay__q" id="ovQuestion">题目加载中…</p>
               <div class="sq-opts" id="ovOptions"></div>
@@ -290,6 +310,7 @@
       b.title = fmt(q.time) + ' · ' + q.type;
       b.addEventListener('click', function(e){
         e.stopPropagation();
+        if(overlayOpen()){ toast('请先完成当前题目'); return; }
         seek(q.time - 1);
       });
       track.appendChild(b);
@@ -297,13 +318,29 @@
   }
 
   function seek(t){
-    current = Math.max(0, Math.min(DURATION, t));
+    t = Math.max(0, Math.min(DURATION, t));
+    if(t > current){
+      var block = null;
+      quizzes.forEach(function(q){
+        var answered = Object.prototype.hasOwnProperty.call(results, q.id);
+        if(!answered && q.time > current + 0.3 && q.time <= t && (!block || q.time < block.time)) block = q;
+      });
+      if(block){
+        t = Math.max(current, Math.min(t, block.time - 0.25));
+        toast('需先完成 ' + fmt(block.time) + ' 的互动题，暂时不能拖动到此处');
+      }
+    }
+    current = t;
     if(video.readyState >= 1){
       try { video.currentTime = current; } catch(e) {}
     }
     fired = {};
     quizzes.forEach(function(q){ if(q.time <= current - 0.2) fired[q.id] = true; });
     updateTimeUI();
+  }
+
+  function overlayOpen(){
+    return $('#overlay').classList.contains('is-open');
   }
 
   function setPlaying(on){
@@ -361,6 +398,7 @@
   $('#playBtn').addEventListener('click', function(e){ e.stopPropagation(); setPlaying(video.paused); });
   $('#bigPlay').addEventListener('click', function(e){ e.stopPropagation(); setPlaying(video.paused); });
   $('#track').addEventListener('click', function(e){
+    if(overlayOpen()){ toast('请先完成当前题目'); return; }
     var rect = this.getBoundingClientRect();
     seek((e.clientX - rect.left) / rect.width * DURATION);
   });
@@ -372,6 +410,8 @@
     answerState = [];
     $('#ovType').textContent = q.type;
     $('#ovTime').textContent = fmt(q.time);
+    var idx = quizzes.indexOf(q);
+    $('#ovIndex').textContent = '课堂互动 · 第 ' + (idx + 1) + ' 题 / 共 ' + quizzes.length + ' 题';
     $('#ovQuestion').textContent = q.question;
     $('#ovFeedback').classList.remove('is-open');
     $('#ovFeedbackBox').className = 'pm-alert pm-alert--success';

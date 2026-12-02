@@ -42,28 +42,41 @@
 
   /* 视频内测验浮层 */
   .vd-overlay{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;
-    background:rgba(29,33,41,.62);padding:24px}
+    background:rgba(12,20,38,.66);backdrop-filter:blur(3px);padding:24px}
   .vd-overlay.is-open{display:flex}
-  .vd-overlay__card{width:100%;max-width:460px;max-height:100%;overflow:auto;background:#fff;border-radius:var(--pm-radius-xl);
-    padding:20px;color:var(--pm-text-title);box-shadow:var(--pm-shadow-lg)}
-  .vd-overlay__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .vd-overlay__q{margin:0 0 12px;font-size:15px;line-height:24px;font-weight:500}
-  .vd-opts{display:flex;flex-direction:column;gap:8px}
-  .vd-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 12px;border:1px solid var(--pm-border-default);
+  .vd-overlay__card{width:100%;max-width:520px;max-height:100%;overflow:auto;background:#fff;border-radius:20px;
+    padding:22px 24px 20px;color:var(--pm-text-title);box-shadow:0 24px 60px rgba(10,20,50,.28);
+    animation:vd-pop .22s ease}
+  @keyframes vd-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .vd-overlay__head{display:flex;align-items:flex-start;gap:12px;padding-bottom:14px;margin-bottom:14px;
+    border-bottom:1px solid var(--pm-border-default)}
+  .vd-overlay__icon{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
+    background:var(--pm-color-primary-bg);color:var(--pm-color-primary)}
+  .vd-overlay__icon .pm-icon{width:18px;height:18px}
+  .vd-overlay__kicker{font-size:12px;color:var(--pm-text-sub);letter-spacing:.04em}
+  .vd-overlay__meta{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .vd-overlay__time{font-size:12px;color:var(--pm-text-sub);font-variant-numeric:tabular-nums}
+  .vd-overlay__q{margin:0 0 14px;font-size:16px;line-height:26px;font-weight:600}
+  .vd-opts{display:flex;flex-direction:column;gap:10px}
+  .vd-opt{display:flex;align-items:center;gap:12px;min-height:46px;padding:11px 14px;border:1px solid var(--pm-border-default);
     border-radius:var(--pm-radius-lg);background:#fff;color:var(--pm-text-content);font-size:13px;line-height:20px;
     text-align:left;cursor:pointer;transition:all var(--pm-transition)}
-  .vd-opt:hover{border-color:var(--pm-color-primary-border);background:var(--pm-color-primary-bg)}
-  .vd-opt__key{width:20px;height:20px;flex:none;border-radius:50%;background:var(--pm-bg-sub);color:var(--pm-text-sub);
-    display:grid;place-items:center;font-size:11px;font-weight:600}
-  .vd-opt.is-picked{border-color:var(--pm-color-primary);background:var(--pm-color-primary-bg);color:var(--pm-color-primary)}
+  .vd-opt:hover{border-color:var(--pm-color-primary-border);background:var(--pm-color-primary-bg);
+    box-shadow:0 2px 10px rgba(21,70,242,.08)}
+  .vd-opt__key{width:24px;height:24px;flex:none;border-radius:50%;background:var(--pm-bg-sub);color:var(--pm-text-sub);
+    display:grid;place-items:center;font-size:12px;font-weight:600;transition:all var(--pm-transition)}
+  .vd-opt.is-picked{border-color:var(--pm-color-primary);background:var(--pm-color-primary-bg);color:var(--pm-color-primary-deep);
+    box-shadow:inset 0 0 0 1px var(--pm-color-primary)}
   .vd-opt.is-picked .vd-opt__key{background:var(--pm-color-primary);color:#fff}
   .vd-opt.is-right{border-color:var(--pm-color-success-border);background:var(--pm-color-success-bg);color:#007a3d}
   .vd-opt.is-right .vd-opt__key{background:var(--pm-color-success);color:#fff}
   .vd-opt.is-wrong{border-color:var(--pm-color-danger-border);background:var(--pm-color-danger-bg);color:#b31212}
   .vd-opt.is-wrong .vd-opt__key{background:var(--pm-color-danger);color:#fff}
-  .vd-feedback{display:none;margin-top:12px}
+  .vd-opt:disabled{cursor:default}
+  .vd-feedback{display:none;margin-top:16px}
   .vd-feedback.is-open{display:block}
   .vd-feedback__btns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+  .vd-overlay__foot{display:flex;justify-content:flex-end;margin-top:18px}
 
   /* 播放控制 */
   .vd-controls{display:flex;align-items:center;gap:12px;margin-top:14px}
@@ -117,6 +130,7 @@
   .dlg-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .vd-del-text{margin:0;font-size:13px;line-height:22px;color:var(--pm-text-content)}
   .vd-del-text b{color:var(--pm-text-title)}
+  .vd-dirty{background:var(--pm-color-warning-bg);color:var(--pm-color-warning);white-space:nowrap}
 
   /* Toast 容器 */
   .toast-wrap{position:fixed;left:50%;top:72px;z-index:2000;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;
@@ -168,6 +182,7 @@
           <p class="pm-page__sub">在视频任意时间点插入单选题、多选题与对错题；配置答错后的回看策略，并允许学生作答后查看答案解析。</p>
         </div>
         <div class="vd-actions">
+          <span class="pm-tag pm-tag--sm vd-dirty" id="dirtyTag" style="display:none">有未发布的修改</span>
           <button class="pm-btn pm-btn--ghost pm-btn--pill" id="previewBtn">预览学生学习效果</button>
           <button class="pm-btn pm-btn--primary pm-btn--pill" id="publishBtn">
             <svg class="pm-icon"><use href="#i-check"></use></svg>保存并发布
@@ -211,9 +226,15 @@
             <!-- 视频内互动测验 -->
             <div class="vd-overlay" id="overlay">
               <div class="vd-overlay__card">
-                <div class="vd-overlay__top">
-                  <span class="pm-tag pm-tag--primary" id="ovType">单选题</span>
-                  <span class="pm-tag" id="ovTime">01:20</span>
+                <div class="vd-overlay__head">
+                  <span class="vd-overlay__icon"><svg class="pm-icon"><use href="#i-spark"></use></svg></span>
+                  <div>
+                    <div class="vd-overlay__kicker">课堂互动 · 完成本题后继续观看</div>
+                    <div class="vd-overlay__meta">
+                      <span class="pm-tag pm-tag--primary pm-tag--sm" id="ovType">单选题</span>
+                      <span class="vd-overlay__time" id="ovTime">04:14</span>
+                    </div>
+                  </div>
                 </div>
                 <p class="vd-overlay__q" id="ovQuestion">题目加载中…</p>
                 <div class="vd-opts" id="ovOptions"></div>
@@ -227,7 +248,7 @@
                     <button class="pm-btn pm-btn--primary pm-btn--sm" id="ovContinueBtn">继续观看</button>
                   </div>
                 </div>
-                <div style="display:flex;justify-content:flex-end;margin-top:14px" id="ovSubmitRow">
+                <div class="vd-overlay__foot" id="ovSubmitRow">
                   <button class="pm-btn pm-btn--primary pm-btn--sm" id="ovSubmitBtn">提交答案</button>
                 </div>
               </div>
@@ -548,6 +569,16 @@
       }));
       return true;
     } catch(e) { return false; }
+  }
+
+  var dirty = false;
+  function markDirty(){
+    dirty = true;
+    if($('#dirtyTag')) $('#dirtyTag').style.display = '';
+  }
+  function clearDirty(){
+    dirty = false;
+    if($('#dirtyTag')) $('#dirtyTag').style.display = 'none';
   }
 
   function loadConfig(){
@@ -879,7 +910,7 @@
       options: options, answer: dlgCorrect.slice(), strategy: strategy, strategyText: strategyText
     });
     useSavedTimes = true;
-    saveConfig();
+    markDirty();
     renderMarks();
     renderTable();
     selectQuiz(id);
@@ -928,7 +959,7 @@
     var delId = pendingDeleteId;
     quizzes = quizzes.filter(function(q){ return q.id !== delId; });
     closeDel();
-    saveConfig();
+    markDirty();
     if(!quizzes.length){
       clearDetail();
       renderMarks();
@@ -947,13 +978,17 @@
 
   $('#publishBtn').addEventListener('click', function(){
     var ok = saveConfig();
+    if(ok) clearDirty();
     showToast(ok ? '互动测验配置已保存并发布，学生端将自动同步' : '当前环境无法写入本地存储，仅本次会话生效');
   });
   $('#previewBtn').addEventListener('click', function(){
-    saveConfig();
     setPlaying(false);
     var w = window.open('studentVideoQuiz.html', '_blank');
-    showToast(w ? '已打开学生端预览' : '浏览器拦截了弹窗，请允许后重试');
+    if(dirty){
+      showToast('预览为已发布内容，当前修改需「保存并发布」后才会同步');
+    } else {
+      showToast(w ? '已打开学生端预览' : '浏览器拦截了弹窗，请允许后重试');
+    }
   });
   $$('[data-tip]').forEach(function(b){
     b.addEventListener('click', function(){ showToast(b.getAttribute('data-tip') + '：已打开素材面板（演示）'); });
