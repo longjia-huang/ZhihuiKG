@@ -94,6 +94,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
 - 页面级样式：写在 `videoInteractiveQuiz.html` 的 `<style>` 中，只使用 `--pm-*` 变量
 - 图标：`icons.svg` 雪碧图已内联至页面 `<body>` 顶部
 - 以下为页面完整可运行代码（与 `videoInteractiveQuiz.html` 一致）：
+
 ```html
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -212,6 +213,8 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   .dlg-opt__flag{display:flex;align-items:center;gap:4px;flex:none;font-size:12px;color:var(--pm-text-sub);cursor:pointer;white-space:nowrap}
   .dlg-opt__flag input{accent-color:var(--pm-color-primary);cursor:pointer}
   .dlg-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .vd-del-text{margin:0;font-size:13px;line-height:22px;color:var(--pm-text-content)}
+  .vd-del-text b{color:var(--pm-text-title)}
 
   /* Toast 容器 */
   .toast-wrap{position:fixed;left:50%;top:72px;z-index:2000;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;
@@ -525,6 +528,22 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   </div>
 </div>
 
+<div class="pm-mask" id="delDialog">
+  <div class="pm-dialog" role="dialog" aria-modal="true" aria-label="删除互动点">
+    <div class="pm-dialog__head">
+      <span class="pm-dialog__title">删除互动点</span>
+      <button class="pm-icon-btn" data-close-del><svg class="pm-icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="pm-dialog__body">
+      <p class="vd-del-text">确定删除 <b id="delTime">04:14</b> 处的互动点吗？删除后学生端将同步移除该题目，且不可恢复。</p>
+    </div>
+    <div class="pm-dialog__foot">
+      <button class="pm-btn pm-btn--ghost" data-close-del>取消</button>
+      <button class="pm-btn pm-btn--danger" id="delConfirm">确认删除</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toastWrap">
   <div class="pm-toast"><svg class="pm-icon"><use href="#i-check"></use></svg><span id="toastText">操作成功</span></div>
 </div>
@@ -634,12 +653,11 @@ pm-page（全屏，无顶部导航与左侧功能栏）
       var raw = localStorage.getItem(STORAGE_KEY);
       if(!raw) return false;
       var cfg = JSON.parse(raw);
-      if(!cfg || !Array.isArray(cfg.quizzes) || !cfg.quizzes.length) return false;
+      if(!cfg || !Array.isArray(cfg.quizzes)) return false;
       var valid = cfg.quizzes.filter(function(q){
         return q && typeof q.question === 'string' && Array.isArray(q.options) &&
                Array.isArray(q.answer) && typeof q.time === 'number' && q.answer.length;
       });
-      if(!valid.length) return false;
       quizzes = valid;
       if(cfg.duration && !isNaN(cfg.duration)) DURATION = Math.round(cfg.duration);
       useSavedTimes = true;
@@ -858,13 +876,21 @@ pm-page（全屏，无顶部导航与左侧功能栏）
         '<td><span class="pm-tag pm-tag--success pm-tag--sm"><span class="pm-dot"></span>已发布</span></td>' +
         '<td><div class="vd-row-actions">' +
           '<button class="pm-btn pm-btn--text pm-btn--sm" data-locate="' + q.id + '">定位</button>' +
-          '<button class="pm-icon-btn" title="更多"><svg class="pm-icon"><use href="#i-more"></use></svg></button>' +
+          '<button class="pm-btn pm-btn--text pm-btn--sm" data-delete="' + q.id + '">删除</button>' +
         '</div></td>';
       tr.querySelector('[data-locate]').addEventListener('click', function(){
         seek(q.time); selectQuiz(q.id); showToast('已定位到 ' + fmt(q.time));
       });
+      tr.querySelector('[data-delete]').addEventListener('click', function(e){
+        e.stopPropagation();
+        askDelete(q.id);
+      });
       tbody.appendChild(tr);
     });
+    if(!quizzes.length){
+      tbody.innerHTML = '<tr><td colspan="6" class="pm-muted" style="text-align:center;padding:28px 0">' +
+        '暂无互动点，点击右上角「添加互动点」创建</td></tr>';
+    }
   }
 
   /* ---------- 设置联动 ---------- */
@@ -970,6 +996,53 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   }
 
   /* ---------- 其他入口 ---------- */
+  /* ---------- 删除互动点 ---------- */
+  var pendingDeleteId = null;
+
+  function askDelete(id){
+    var q = quizzes.filter(function(x){ return x.id === id; })[0];
+    if(!q) return;
+    pendingDeleteId = id;
+    $('#delTime').textContent = fmt(q.time);
+    $('#delDialog').classList.add('is-open');
+  }
+
+  function closeDel(){
+    $('#delDialog').classList.remove('is-open');
+    pendingDeleteId = null;
+  }
+
+  function clearDetail(){
+    selectedId = null;
+    $('#dtType').textContent = '—';
+    $('#dtTime').textContent = '--:--';
+    $('#dtQuestion').textContent = '暂无互动点';
+    $('#dtOptions').innerHTML = '';
+    $('#dtStrategy').textContent = '—';
+  }
+
+  $('#delConfirm').addEventListener('click', function(){
+    if(pendingDeleteId === null) return;
+    var delId = pendingDeleteId;
+    quizzes = quizzes.filter(function(q){ return q.id !== delId; });
+    closeDel();
+    saveConfig();
+    if(!quizzes.length){
+      clearDetail();
+      renderMarks();
+      renderTable();
+    } else if(!quizzes.some(function(q){ return q.id === selectedId; })){
+      selectQuiz(quizzes[0].id);
+    } else {
+      selectQuiz(selectedId);
+    }
+    showToast('互动点已删除，学生端将同步更新');
+  });
+
+  $$('[data-close-del]').forEach(function(btn){
+    btn.addEventListener('click', closeDel);
+  });
+
   $('#publishBtn').addEventListener('click', function(){
     var ok = saveConfig();
     showToast(ok ? '互动测验配置已保存并发布，学生端将自动同步' : '当前环境无法写入本地存储，仅本次会话生效');
@@ -989,7 +1062,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   buildDlgOptions();
   renderMarks();
   renderTable();
-  selectQuiz(quizzes[0].id);
+  if(quizzes.length) selectQuiz(quizzes[0].id); else clearDetail();
   updateTimeUI();
   if(video.readyState >= 1){
     setDuration(video.duration);

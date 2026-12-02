@@ -239,12 +239,12 @@
 
   /* ---------- 教师配置同步 ---------- */
   function applyConfig(cfg, silent){
-    if(!cfg || !Array.isArray(cfg.quizzes) || !cfg.quizzes.length) return false;
+    if(!cfg || !Array.isArray(cfg.quizzes)) return false;
     var valid = cfg.quizzes.filter(function(q){
       return q && typeof q.question === 'string' && Array.isArray(q.options) &&
              Array.isArray(q.answer) && q.answer.length && typeof q.time === 'number';
     });
-    if(!valid.length) return false;
+    if(cfg.quizzes.length && !valid.length) return false;
     if(cfg.duration && !isNaN(cfg.duration)) DURATION = Math.round(cfg.duration);
     quizzes = valid.slice().sort(function(a, b){ return a.time - b.time; });
     fired = {};
@@ -463,6 +463,10 @@
   function renderPoints(){
     var box = $('#pointsList');
     box.innerHTML = '';
+    if(!quizzes.length){
+      box.innerHTML = '<div class="sq-empty">教师暂未配置互动点</div>';
+      return;
+    }
     quizzes.forEach(function(q){
       var state = results[q.id] === true ? '已答对' : results[q.id] === false ? '已答错' : '待触发';
       var div = document.createElement('div');
