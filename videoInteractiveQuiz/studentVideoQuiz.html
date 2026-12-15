@@ -74,6 +74,39 @@
   .sq-feedback__btns{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
   .sq-submit{display:flex;justify-content:flex-end;margin-top:18px}
 
+  /* 知识点卡片 */
+  .sq-kp__card{width:100%;max-width:480px;background:#fff;border-radius:20px;padding:20px 22px 18px;
+    box-shadow:0 24px 60px rgba(8,16,36,.3);color:var(--pm-text-title);border-top:3px solid var(--pm-color-purple);
+    animation:sq-pop .22s ease;max-height:100%;overflow:auto}
+  .sq-kp__head{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;margin-bottom:12px;
+    border-bottom:1px dashed var(--pm-border-default)}
+  .sq-kp__icon{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;
+    background:var(--pm-color-purple-bg);color:var(--pm-color-purple)}
+  .sq-kp__icon .pm-icon{width:18px;height:18px}
+  .sq-kp__kicker{font-size:12px;color:var(--pm-color-purple)}
+  .sq-kp__title{margin-top:4px;font-size:16px;line-height:24px;font-weight:600}
+  .sq-kp__content{margin:0;font-size:13px;line-height:22px;color:var(--pm-text-content)}
+  .sq-kp__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+  .sq-kp__hint{font-size:12px;color:var(--pm-text-sub)}
+
+  /* 知识点浮出提示 */
+  .sq-kptip{position:absolute;right:18px;top:18px;z-index:7;display:none;align-items:flex-start;gap:10px;max-width:320px;
+    padding:12px 14px;border-radius:var(--pm-radius-lg);background:rgba(255,255,255,.96);
+    border-left:3px solid var(--pm-color-purple);box-shadow:var(--pm-shadow-lg);color:var(--pm-text-title);
+    animation:sq-kptip-in .24s ease}
+  .sq-kptip.is-open{display:flex}
+  @keyframes sq-kptip-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+  .sq-kptip .pm-icon{width:16px;height:16px;flex:none;margin-top:2px;color:var(--pm-color-purple)}
+  .sq-kptip__title{font-size:13px;font-weight:600;line-height:20px}
+  .sq-kptip__desc{font-size:12px;line-height:18px;color:var(--pm-text-sub);margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* 知识点节点 */
+  .sq-mark--kp{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:2px;border-width:2px;
+    background:var(--pm-color-purple);box-shadow:0 0 0 1px var(--pm-color-purple);transform:rotate(45deg)}
+  .sq-mark--kp:hover{transform:rotate(45deg) scale(1.2)}
+  .sq-point--kp .sq-point__time{color:var(--pm-color-purple)}
+
   .sq-controls{display:flex;align-items:center;gap:14px;margin-top:14px}
   .sq-controls__play{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:var(--pm-color-primary);
     color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -142,6 +175,7 @@
         <div class="sq-head__right">
           <span class="sq-sync"><span class="pm-dot"></span><span id="syncText">已同步教师配置 · 4 个互动点</span></span>
           <button class="pm-btn pm-btn--secondary pm-btn--sm" id="restartBtn">重新学习</button>
+          <a class="pm-btn pm-btn--ghost pm-btn--sm" href="../index.html">返回功能总览</a>
         </div>
       </header>
 
@@ -185,6 +219,34 @@
               <div class="sq-submit" id="ovSubmitRow">
                 <button class="pm-btn pm-btn--primary pm-btn--sm" id="ovSubmitBtn">提交答案</button>
               </div>
+            </div>
+          </div>
+
+          <!-- 知识点卡片 -->
+          <div class="sq-overlay sq-kp" id="kpOverlay">
+            <div class="sq-kp__card">
+              <div class="sq-kp__head">
+                <span class="sq-kp__icon"><svg class="pm-icon"><use href="#i-spark"></use></svg></span>
+                <div style="flex:1;min-width:0">
+                  <div class="sq-kp__kicker">知识点 · <span id="kpOvTag">第三章 · 呼吸系统</span></div>
+                  <div class="sq-kp__title" id="kpOvTitle">知识点标题</div>
+                </div>
+                <span class="sq-overlay__time" id="kpOvTime">02:10</span>
+              </div>
+              <p class="sq-kp__content" id="kpOvContent">知识点内容</p>
+              <div class="sq-kp__foot">
+                <span class="sq-kp__hint">已暂停播放，阅读后可继续</span>
+                <button class="pm-btn pm-btn--primary pm-btn--sm" id="kpOvContinue">继续观看</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 知识点浮出提示 -->
+          <div class="sq-kptip" id="kpTip">
+            <svg class="pm-icon"><use href="#i-spark"></use></svg>
+            <div>
+              <div class="sq-kptip__title" id="kpTipTitle">知识点标题</div>
+              <div class="sq-kptip__desc" id="kpTipDesc">内容摘要</div>
             </div>
           </div>
         </div>
@@ -247,6 +309,9 @@
       options: ['立即海姆立克急救', '鼓励其用力咳嗽', '给予吸氧', '立即气管插管'], answer: [1], strategy: 'deny', strategyText: '答错结束本次学习' }
   ];
   var quizzes = defaultQuizzes;
+  var knowledgePoints = [];
+  var firedKp = {};
+  var readKp = {};
 
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -266,13 +331,19 @@
     if(cfg.quizzes.length && !valid.length) return false;
     if(cfg.duration && !isNaN(cfg.duration)) DURATION = Math.round(cfg.duration);
     quizzes = valid.slice().sort(function(a, b){ return a.time - b.time; });
+    knowledgePoints = Array.isArray(cfg.points) ? cfg.points.filter(function(kp){
+      return kp && typeof kp.title === 'string' && typeof kp.time === 'number';
+    }).sort(function(a, b){ return a.time - b.time; }) : [];
     fired = {};
+    firedKp = {};
     quizzes.forEach(function(q){ if(q.time <= current) fired[q.id] = true; });
+    knowledgePoints.forEach(function(kp){ if(kp.time <= current) firedKp[kp.id] = true; });
     renderMarks();
     renderPoints();
     renderRecords();
-    $('#syncText').textContent = '已同步教师配置 · ' + quizzes.length + ' 个互动点';
-    $('#pointTag').textContent = '共 ' + quizzes.length + ' 个';
+    $('#syncText').textContent = '已同步教师配置 · ' + quizzes.length + ' 个互动点' +
+      (knowledgePoints.length ? ' / ' + knowledgePoints.length + ' 个知识点' : '');
+    $('#pointTag').textContent = '共 ' + (quizzes.length + knowledgePoints.length) + ' 个';
     if(!silent) toast('教师已更新互动点，学生端已同步');
     return true;
   }
@@ -314,6 +385,19 @@
       });
       track.appendChild(b);
     });
+    knowledgePoints.forEach(function(kp){
+      var b = document.createElement('button');
+      b.className = 'sq-mark sq-mark--kp';
+      b.style.left = (kp.time / DURATION * 100) + '%';
+      b.title = fmt(kp.time) + ' · 知识点 · ' + kp.title;
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(overlayOpen()){ toast('请先完成当前题目'); return; }
+        seek(kp.time);
+        toast('已定位到知识点「' + kp.title + '」');
+      });
+      track.appendChild(b);
+    });
   }
 
   function seek(t){
@@ -334,12 +418,14 @@
       try { video.currentTime = current; } catch(e) {}
     }
     fired = {};
+    firedKp = {};
     quizzes.forEach(function(q){ if(q.time <= current - 0.2) fired[q.id] = true; });
+    knowledgePoints.forEach(function(kp){ if(kp.time <= current - 0.2) firedKp[kp.id] = true; });
     updateTimeUI();
   }
 
   function overlayOpen(){
-    return $('#overlay').classList.contains('is-open');
+    return $('#overlay').classList.contains('is-open') || $('#kpOverlay').classList.contains('is-open');
   }
 
   function setPlaying(on){
@@ -384,6 +470,20 @@
         return;
       }
     }
+    for(var j = 0; j < knowledgePoints.length; j++){
+      var kp = knowledgePoints[j];
+      if(!firedKp[kp.id] && prev < kp.time && current >= kp.time){
+        firedKp[kp.id] = true;
+        readKp[kp.id] = true;
+        if(kp.mode === 'toast'){
+          showKpTip(kp);
+        } else {
+          video.pause();
+          openKpCard(kp);
+          return;
+        }
+      }
+    }
   });
   video.addEventListener('loadedmetadata', function(){
     if(video.duration && !isNaN(video.duration)) DURATION = Math.round(video.duration);
@@ -391,7 +491,7 @@
   });
 
   $('#stage').addEventListener('click', function(e){
-    if(e.target.closest('.sq-overlay') || e.target.closest('.sq-stage__play')) return;
+    if(e.target.closest('.sq-overlay') || e.target.closest('.sq-stage__play') || e.target.closest('.sq-kptip')) return;
     setPlaying(video.paused);
   });
   $('#playBtn').addEventListener('click', function(e){ e.stopPropagation(); setPlaying(video.paused); });
@@ -434,6 +534,36 @@
   function closeOverlay(){
     $('#overlay').classList.remove('is-open');
     activeQuiz = null;
+  }
+
+  /* ---------- 知识点卡片 ---------- */
+  function openKpCard(kp){
+    video.pause();
+    $('#kpOvTag').textContent = kp.tag || '知识点';
+    $('#kpOvTitle').textContent = kp.title;
+    $('#kpOvContent').textContent = kp.content || '';
+    $('#kpOvTime').textContent = fmt(kp.time);
+    $('#kpOverlay').classList.add('is-open');
+    renderPoints();
+  }
+
+  function closeKpCard(){
+    $('#kpOverlay').classList.remove('is-open');
+  }
+
+  $('#kpOvContinue').addEventListener('click', function(){
+    closeKpCard();
+    setPlaying(true);
+  });
+
+  var kpTipTimer = null;
+  function showKpTip(kp){
+    $('#kpTipTitle').textContent = kp.title;
+    $('#kpTipDesc').textContent = kp.content || '';
+    $('#kpTip').classList.add('is-open');
+    if(kpTipTimer) clearTimeout(kpTipTimer);
+    kpTipTimer = setTimeout(function(){ $('#kpTip').classList.remove('is-open'); }, 4500);
+    renderPoints();
   }
 
   function pickOption(i){
@@ -502,13 +632,32 @@
   function renderPoints(){
     var box = $('#pointsList');
     box.innerHTML = '';
-    if(!quizzes.length){
+    if(!quizzes.length && !knowledgePoints.length){
       box.innerHTML = '<div class="sq-empty">教师暂未配置互动点</div>';
       return;
     }
+    var items = [];
     quizzes.forEach(function(q){
-      var state = results[q.id] === true ? '已答对' : results[q.id] === false ? '已答错' : '待触发';
+      items.push({ time: q.time, kind: 'quiz', data: q });
+    });
+    knowledgePoints.forEach(function(kp){
+      items.push({ time: kp.time, kind: 'kp', data: kp });
+    });
+    items.sort(function(a, b){ return a.time - b.time; });
+    items.forEach(function(it){
       var div = document.createElement('div');
+      if(it.kind === 'kp'){
+        var kp = it.data;
+        div.className = 'sq-point sq-point--kp';
+        div.innerHTML = '<span class="sq-point__time">' + fmt(kp.time) + '</span>' +
+          '<span class="pm-tag pm-tag--purple pm-tag--sm">知识点</span>' +
+          '<span class="sq-point__q" title="' + kp.title + '">' + kp.title + '</span>' +
+          '<span class="sq-point__state">' + (readKp[kp.id] ? '已阅读' : '待触发') + '</span>';
+        box.appendChild(div);
+        return;
+      }
+      var q = it.data;
+      var state = results[q.id] === true ? '已答对' : results[q.id] === false ? '已答错' : '待触发';
       div.className = 'sq-point' + (results[q.id] === true ? ' is-done' : results[q.id] === false ? ' is-wrong' : '');
       div.innerHTML = '<span class="sq-point__time">' + fmt(q.time) + '</span>' +
         '<span class="pm-tag pm-tag--primary pm-tag--sm">' + q.type + '</span>' +
@@ -554,8 +703,11 @@
   $('#restartBtn').addEventListener('click', function(){
     results = {};
     fired = {};
+    firedKp = {};
+    readKp = {};
     answerState = [];
     closeOverlay();
+    closeKpCard();
     seek(0);
     renderMarks();
     renderPoints();

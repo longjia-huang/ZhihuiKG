@@ -20,8 +20,12 @@
 | 答错可设置回看多少分钟或回看时间段 | 选择策略后展开条件表单（分钟数、起止时间、次数上限） |
 | 支持学生作答后查看答案 | "学生作答后可查看答案"开关 |
 | 视频播放到时间点触发测验 | 播放器到点自动暂停，视频内弹出答题卡并即时判分 |
+| 可在时间点插入知识点讲解 | 工具条"插入知识点"按钮 + 弹窗填写标题 / 内容 / 标签 / 时间点 / 展示方式 |
+| 知识点随进度触发 | 暂停弹出：视频内卡片暂停讲解；浮出提示：右上角浮层不打断播放 |
+| 互动点可删除 | 列表每行"删除"，二次确认后移除节点、时间轴标记与学生端配置 |
+| 配置需发布后生效 | 新增 / 删除只标记"有未发布的修改"，点击"保存并发布"后才同步学生端 |
 
-**演示目标**：评审可完整走通"插入测验 → 时间轴出现节点 → 播放到点自动弹题 → 判分 → 按策略回看 / 继续"的闭环。
+**演示目标**：评审可完整走通"插入测验 / 知识点 → 时间轴出现节点 → 播放到点自动弹题或弹知识点 → 判分 → 按策略回看 / 继续 → 删除 → 保存并发布"的闭环。
 
 ---
 
@@ -54,13 +58,14 @@ pm-page（全屏，无顶部导航与左侧功能栏）
 ├─ vd-toolbar       插入测验、插入图片PPT、知识点、批注、字幕
 ├─ vd-work          两栏工作区
 │  ├─ 左栏 vd-panel
-│  │  ├─ vd-stage   视频舞台（高度随视口收敛，内含答题浮层）
-│  │  ├─ vd-controls 播放键 + 时间轴（含互动节点）+ 时间码
+│  │  ├─ vd-stage   视频舞台（内含答题浮层、知识点卡片、知识点浮出提示）
+│  │  ├─ vd-controls 播放键 + 时间轴（圆形=测验，菱形=知识点）+ 时间码
 │  │  └─ pm-alert   时间轴操作提示
 │  └─ 右栏 vd-side
 │     ├─ 互动点详情（题型、时间、题干、选项、答案、策略）
 │     └─ 测验与播放设置（查看答案、重复作答、答错策略 + 条件表单）
-└─ 互动点列表 pm-panel + pm-table（时间点 / 题型 / 内容 / 策略 / 状态 / 操作）
+├─ 互动点列表 pm-panel + pm-table（时间点 / 题型 / 内容 / 策略 / 状态 / 操作）
+└─ 知识点列表 pm-panel + pm-table（时间点 / 标题 / 内容摘要 / 展示方式 / 状态 / 操作）
 ```
 
 - 桌面端：左视频区自适应，右设置栏固定 356px。
@@ -80,9 +85,13 @@ pm-page（全屏，无顶部导航与左侧功能栏）
 | 视频内答题卡 | 视频舞台浮层 | 到点自动暂停弹出；选择后提交，正确项绿色、错选项红色 |
 | 答错策略 | 右侧设置 | 切换后动态显示"回看分钟数"或"回看时间段"表单 |
 | 查看答案开关 | 右侧设置 | 控制提交后是否展示答案与解析（演示为开关反馈） |
-| 互动点列表 | 页面底部 | 展示全部节点；"定位"跳转时间轴并同步右侧详情 |
-| 保存并发布 | 页头 | Toast 反馈保存结果 |
-| 预览学生学习效果 | 页头 | 回到 00:00 并提示切换学生视角 |
+| 互动点列表 | 页面底部 | 展示全部节点；"定位"跳转时间轴并同步右侧详情；"删除"二次确认后移除 |
+| 插入知识点 | 工具条 | 打开弹窗，填写标题、内容、所属章节、时间点，并选择"暂停弹出 / 浮出提示" |
+| 知识点卡片 | 视频舞台浮层 | 到点自动暂停并展示标题与内容，点击"继续观看"恢复播放 |
+| 知识点浮出提示 | 视频舞台右上角 | 不打断播放，浮出 4.5 秒后自动收起 |
+| 知识点列表 | 页面底部 | 展示时间点、标题、内容摘要、展示方式与状态，支持定位与删除 |
+| 保存并发布 | 页头 | 写入配置并同步学生端；存在未发布修改时页头显示提示标签 |
+| 预览学生学习效果 | 页头 | 打开学生端页面回放已发布内容 |
 
 判分规则：单选 / 对错取单个索引，多选比较索引集合；答错后按当前节点策略展示"回看指定时长""回看指定时间段""结束学习"或"继续观看"。
 
@@ -90,7 +99,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
 
 ## 五、HTML / CSS 代码
 
-- 基础样式：`../02.UI主题内容/skills/polymas-ui/assets/pm-ui.css`
+- 基础样式：`../../02.UI主题内容/skills/polymas-ui/assets/pm-ui.css`
 - 页面级样式：写在 `videoInteractiveQuiz.html` 的 `<style>` 中，只使用 `--pm-*` 变量
 - 图标：`icons.svg` 雪碧图已内联至页面 `<body>` 顶部
 - 以下为页面完整可运行代码（与 `videoInteractiveQuiz.html` 一致）：
@@ -176,6 +185,33 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   .vd-feedback__btns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
   .vd-overlay__foot{display:flex;justify-content:flex-end;margin-top:18px}
 
+  /* 知识点卡片 */
+  .vd-kpcard__card{width:100%;max-width:480px;max-height:100%;overflow:auto;background:#fff;border-radius:20px;
+    padding:20px 22px 18px;color:var(--pm-text-title);box-shadow:0 24px 60px rgba(10,20,50,.28);
+    border-top:3px solid var(--pm-color-purple);animation:vd-pop .22s ease}
+  .vd-kpcard__head{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;margin-bottom:12px;
+    border-bottom:1px dashed var(--pm-border-default)}
+  .vd-kpcard__icon{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;
+    background:var(--pm-color-purple-bg);color:var(--pm-color-purple)}
+  .vd-kpcard__icon .pm-icon{width:18px;height:18px}
+  .vd-kpcard__kicker{font-size:12px;color:var(--pm-color-purple)}
+  .vd-kpcard__title{margin-top:4px;font-size:16px;line-height:24px;font-weight:600}
+  .vd-kpcard__content{margin:0;font-size:13px;line-height:22px;color:var(--pm-text-content)}
+  .vd-kpcard__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+  .vd-kpcard__hint{font-size:12px;color:var(--pm-text-sub)}
+
+  /* 知识点浮出提示 */
+  .vd-kptip{position:absolute;right:18px;top:18px;z-index:7;display:none;align-items:flex-start;gap:10px;max-width:320px;
+    padding:12px 14px;border-radius:var(--pm-radius-lg);background:rgba(255,255,255,.96);
+    border-left:3px solid var(--pm-color-purple);box-shadow:var(--pm-shadow-lg);color:var(--pm-text-title);
+    animation:vd-kptip-in .24s ease}
+  .vd-kptip.is-open{display:flex}
+  @keyframes vd-kptip-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+  .vd-kptip .pm-icon{width:16px;height:16px;flex:none;margin-top:2px;color:var(--pm-color-purple)}
+  .vd-kptip__title{font-size:13px;font-weight:600;line-height:20px}
+  .vd-kptip__desc{font-size:12px;line-height:18px;color:var(--pm-text-sub);margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
   /* 播放控制 */
   .vd-controls{display:flex;align-items:center;gap:12px;margin-top:14px}
   .vd-controls__play{width:34px;height:34px;border:0;border-radius:50%;background:var(--pm-color-primary-bg);
@@ -189,6 +225,11 @@ pm-page（全屏，无顶部导航与左侧功能栏）
     transition:transform var(--pm-transition)}
   .vd-mark:hover{transform:translate(-50%,-50%) scale(1.18)}
   .vd-mark.is-active{background:var(--pm-color-warning);box-shadow:0 0 0 3px rgba(255,162,0,.22)}
+  /* 知识点节点：菱形，区别于测验圆点 */
+  .vd-mark--kp{width:12px;height:12px;border-radius:2px;border-width:2px;background:var(--pm-color-purple);
+    box-shadow:0 0 0 1px var(--pm-color-purple);transform:translate(-50%,-50%) rotate(45deg)}
+  .vd-mark--kp:hover{transform:translate(-50%,-50%) rotate(45deg) scale(1.18)}
+  .vd-mark--kp.is-active{background:var(--pm-color-purple);box-shadow:0 0 0 3px rgba(131,33,255,.22)}
   .vd-time{flex:none;min-width:92px;text-align:right;font-size:12px;color:var(--pm-text-sub);font-variant-numeric:tabular-nums}
 
   /* 右侧设置 */
@@ -212,6 +253,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   /* 列表 */
   .vd-table-wrap{margin-top:16px}
   .vd-table__time{font-variant-numeric:tabular-nums;color:var(--pm-color-primary);font-weight:500}
+  .vd-table__time--kp{color:var(--pm-color-purple)}
   .vd-row-actions{display:flex;align-items:center;gap:4px}
 
   /* 弹窗表单 */
@@ -294,7 +336,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
         <button class="pm-btn pm-btn--secondary pm-btn--sm" data-tip="插入图片 / PPT">
           <svg class="pm-icon"><use href="#i-folder"></use></svg>插入图片 / PPT
         </button>
-        <button class="pm-btn pm-btn--secondary pm-btn--sm" data-tip="插入知识点">
+        <button class="pm-btn pm-btn--secondary pm-btn--sm" id="addKpBtn">
           <svg class="pm-icon"><use href="#i-spark"></use></svg>插入知识点
         </button>
         <button class="pm-btn pm-btn--secondary pm-btn--sm" data-tip="插入批注">
@@ -349,6 +391,34 @@ pm-page（全屏，无顶部导航与左侧功能栏）
                 <div class="vd-overlay__foot" id="ovSubmitRow">
                   <button class="pm-btn pm-btn--primary pm-btn--sm" id="ovSubmitBtn">提交答案</button>
                 </div>
+              </div>
+            </div>
+
+            <!-- 视频内知识点卡片 -->
+            <div class="vd-overlay vd-kpcard" id="kpOverlay">
+              <div class="vd-kpcard__card">
+                <div class="vd-kpcard__head">
+                  <span class="vd-kpcard__icon"><svg class="pm-icon"><use href="#i-spark"></use></svg></span>
+                  <div style="flex:1;min-width:0">
+                    <div class="vd-kpcard__kicker">知识点 · <span id="kpOvTag">第三章 · 呼吸系统</span></div>
+                    <div class="vd-kpcard__title" id="kpOvTitle">知识点标题</div>
+                  </div>
+                  <span class="vd-overlay__time" id="kpOvTime">02:10</span>
+                </div>
+                <p class="vd-kpcard__content" id="kpOvContent">知识点内容</p>
+                <div class="vd-kpcard__foot">
+                  <span class="vd-kpcard__hint">已暂停播放，阅读后可继续</span>
+                  <button class="pm-btn pm-btn--primary pm-btn--sm" id="kpOvContinue">继续观看</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 知识点浮出提示 -->
+            <div class="vd-kptip" id="kpTip">
+              <svg class="pm-icon"><use href="#i-spark"></use></svg>
+              <div>
+                <div class="vd-kptip__title" id="kpTipTitle">知识点标题</div>
+                <div class="vd-kptip__desc" id="kpTipDesc">内容摘要</div>
               </div>
             </div>
           </div>
@@ -488,6 +558,29 @@ pm-page（全屏，无顶部导航与左侧功能栏）
           <tbody id="quizTbody"></tbody>
         </table>
       </section>
+
+      <!-- 知识点列表 -->
+      <section class="pm-panel vd-table-wrap">
+        <div class="pm-panel__head">
+          <h2 class="pm-panel__title">知识点列表</h2>
+          <div class="pm-toolbar__right">
+            <span class="pm-tag pm-tag--purple pm-tag--sm" id="kpCountTag">已插入 0 个知识点</span>
+          </div>
+        </div>
+        <table class="pm-table">
+          <thead>
+            <tr>
+              <th style="width:96px">时间点</th>
+              <th style="width:230px">知识点标题</th>
+              <th>内容摘要</th>
+              <th style="width:110px">展示方式</th>
+              <th style="width:96px">状态</th>
+              <th style="width:110px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="kpTbody"></tbody>
+        </table>
+      </section>
     </main>
   </div>
 </div>
@@ -549,6 +642,55 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   </div>
 </div>
 
+<!-- 插入知识点弹窗 -->
+<div class="pm-mask" id="kpDialog">
+  <div class="pm-dialog" role="dialog" aria-modal="true" aria-label="插入知识点">
+    <div class="pm-dialog__head">
+      <span class="pm-dialog__title">插入知识点</span>
+      <button class="pm-icon-btn" data-close-kp><svg class="pm-icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="pm-dialog__body">
+      <div class="dlg-grid">
+        <div class="pm-field">
+          <label class="pm-label pm-label--required">知识点标题</label>
+          <input class="pm-input" id="kpTitle" value="COPD 的典型临床表现" placeholder="请输入知识点标题">
+        </div>
+        <div class="pm-field">
+          <label class="pm-label pm-label--required">知识点内容</label>
+          <textarea class="pm-textarea" id="kpContent" rows="4" placeholder="请输入知识点讲解内容，将展示在视频画面内的知识点卡片中">慢性咳嗽、咳痰、气短或呼吸困难是慢阻肺的标志性症状，其中进行性加重的呼吸困难是最重要的症状。</textarea>
+        </div>
+        <div class="dlg-two">
+          <div class="pm-field">
+            <label class="pm-label">所属章节 / 标签</label>
+            <input class="pm-input" id="kpTag" value="第三章 · 呼吸系统" placeholder="如：第三章 · 呼吸系统">
+          </div>
+          <div class="pm-field">
+            <label class="pm-label pm-label--required">插入时间点</label>
+            <input class="pm-input" id="kpTime" value="02:10" placeholder="mm:ss">
+            <span class="pm-help">当前播放位置：<b id="kpCurrent">00:00</b></span>
+          </div>
+        </div>
+        <div class="pm-field">
+          <label class="pm-label">展示方式</label>
+          <div class="dlg-types" id="kpModes">
+            <button class="dlg-type is-active" data-mode="pause">暂停并弹出卡片</button>
+            <button class="dlg-type" data-mode="toast">右上角浮出提示</button>
+          </div>
+          <span class="pm-help">暂停弹出：学生看到知识点卡片后手动继续；浮出提示：不打断播放，仅在画面内短暂提示。</span>
+        </div>
+        <div class="pm-alert pm-alert--info">
+          <svg class="pm-icon"><use href="#i-spark"></use></svg>
+          <span>知识点用于补充讲解要点，不参与作答统计；发布后会同步到学生端对应时间点。</span>
+        </div>
+      </div>
+    </div>
+    <div class="pm-dialog__foot">
+      <button class="pm-btn pm-btn--ghost" data-close-kp>取消</button>
+      <button class="pm-btn pm-btn--primary" id="kpConfirm">插入知识点</button>
+    </div>
+  </div>
+</div>
+
 <div class="pm-mask" id="delDialog">
   <div class="pm-dialog" role="dialog" aria-modal="true" aria-label="删除互动点">
     <div class="pm-dialog__head">
@@ -556,7 +698,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
       <button class="pm-icon-btn" data-close-del><svg class="pm-icon"><use href="#i-close"></use></svg></button>
     </div>
     <div class="pm-dialog__body">
-      <p class="vd-del-text">确定删除 <b id="delTime">04:14</b> 处的互动点吗？删除后学生端将同步移除该题目，且不可恢复。</p>
+      <p class="vd-del-text" id="delText">确定删除 <b id="delTime">04:14</b> 处的互动点吗？删除后学生端将同步移除该题目，且不可恢复。</p>
     </div>
     <div class="pm-dialog__foot">
       <button class="pm-btn pm-btn--ghost" data-close-del>取消</button>
@@ -577,7 +719,9 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   var current = 0;
   var playing = false;
   var fired = new Set();
+  var firedKp = new Set();
   var selectedId = 1;
+  var selectedKpId = null;
   var activeQuiz = null;
   var answerState = []; // 用户选择
   var STORAGE_KEY = 'pm_video_quiz_config_v1';
@@ -607,6 +751,18 @@ pm-page（全屏，无顶部导航与左侧功能栏）
       question: '气道异物梗阻患者尚能有效咳嗽时，首要处理是？',
       options: ['立即海姆立克急救', '鼓励其用力咳嗽', '给予吸氧', '立即气管插管'],
       answer: [1], strategy: 'deny', strategyText: '答错结束本次学习'
+    }
+  ];
+
+  // 知识点：不参与作答统计，按时间点在视频内弹卡片或浮出提示
+  var knowledgePoints = [
+    {
+      id: 1, time: 127, title: 'COPD 的典型临床表现', tag: '第三章 · 呼吸系统', mode: 'pause',
+      content: '慢性咳嗽、咳痰、气短或呼吸困难是慢阻肺的标志性症状，其中进行性加重的呼吸困难是最重要的症状。'
+    },
+    {
+      id: 2, time: 526, title: '呼吸功能评估要点', tag: '第三章 · 呼吸系统', mode: 'toast',
+      content: '重点观察呼吸频率、节律、深度与血氧饱和度，结合呼吸困难分级判断病情严重程度。'
     }
   ];
 
@@ -640,6 +796,18 @@ pm-page（全屏，无顶部导航与左侧功能栏）
       });
       $('#track').appendChild(b);
     });
+    knowledgePoints.forEach(function(kp){
+      var b = document.createElement('button');
+      b.className = 'vd-mark vd-mark--kp' + (kp.id === selectedKpId ? ' is-active' : '');
+      b.style.left = (kp.time / DURATION * 100) + '%';
+      b.title = fmt(kp.time) + ' · 知识点 · ' + kp.title;
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        seek(kp.time);
+        showToast('已定位到知识点「' + kp.title + '」');
+      });
+      $('#track').appendChild(b);
+    });
   }
 
   function updateTimeUI(){
@@ -653,6 +821,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
       try { video.currentTime = current; } catch(e) {}
     }
     fired = new Set(quizzes.filter(function(q){ return q.time < current - 0.2; }).map(function(q){ return q.id; }));
+    firedKp = new Set(knowledgePoints.filter(function(kp){ return kp.time < current - 0.2; }).map(function(kp){ return kp.id; }));
     updateTimeUI();
   }
 
@@ -663,6 +832,9 @@ pm-page（全屏，无顶部导航与左侧功能栏）
         quizzes: quizzes.map(function(q){
           return { id: q.id, time: q.time, type: q.type, question: q.question,
                    options: q.options, answer: q.answer, strategy: q.strategy, strategyText: q.strategyText };
+        }),
+        points: knowledgePoints.map(function(kp){
+          return { id: kp.id, time: kp.time, title: kp.title, content: kp.content, tag: kp.tag, mode: kp.mode };
         })
       }));
       return true;
@@ -690,6 +862,13 @@ pm-page（全屏，无顶部导航与左侧功能栏）
                Array.isArray(q.answer) && typeof q.time === 'number' && q.answer.length;
       });
       quizzes = valid;
+      if(Array.isArray(cfg.points)){
+        knowledgePoints = cfg.points.filter(function(kp){
+          return kp && typeof kp.title === 'string' && typeof kp.time === 'number';
+        });
+      } else {
+        knowledgePoints = [];
+      }
       if(cfg.duration && !isNaN(cfg.duration)) DURATION = Math.round(cfg.duration);
       useSavedTimes = true;
       return true;
@@ -702,9 +881,12 @@ pm-page（全屏，无顶部导航与左侧功能栏）
     if(!useSavedTimes){
       var fracs = [0.14, 0.415, 0.60, 0.83];
       quizzes.forEach(function(q, i){ q.time = Math.round(DURATION * fracs[i]); });
+      var kpFracs = [0.07, 0.29];
+      knowledgePoints.forEach(function(kp, i){ kp.time = Math.round(DURATION * (kpFracs[i] || 0.5)); });
     }
     renderMarks();
     renderTable();
+    renderKpTable();
     selectQuiz(selectedId);
     updateTimeUI();
   }
@@ -752,6 +934,19 @@ pm-page（全屏，无顶部导航与左侧功能栏）
         return;
       }
     }
+    for(var j = 0; j < knowledgePoints.length; j++){
+      var kp = knowledgePoints[j];
+      if(!firedKp.has(kp.id) && prev < kp.time && current >= kp.time){
+        firedKp.add(kp.id);
+        if(kp.mode === 'toast'){
+          showKpTip(kp);
+        } else {
+          video.pause();
+          openKpCard(kp);
+          return;
+        }
+      }
+    }
   });
   video.addEventListener('loadedmetadata', function(){
     setDuration(video.duration);
@@ -759,7 +954,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   });
 
   $('#stage').addEventListener('click', function(e){
-    if(e.target.closest('.vd-overlay') || e.target.closest('.vd-stage__play')) return;
+    if(e.target.closest('.vd-overlay') || e.target.closest('.vd-stage__play') || e.target.closest('.vd-kptip')) return;
     setPlaying(video.paused);
   });
   $('#track').addEventListener('click', function(e){
@@ -866,6 +1061,72 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   function closeOverlay(){
     $('#overlay').classList.remove('is-open');
     activeQuiz = null;
+  }
+
+  /* ---------- 视频内知识点 ---------- */
+  function openKpCard(kp){
+    video.pause();
+    selectedKpId = kp.id;
+    $('#kpOvTag').textContent = kp.tag || '知识点';
+    $('#kpOvTitle').textContent = kp.title;
+    $('#kpOvContent').textContent = kp.content || '';
+    $('#kpOvTime').textContent = fmt(kp.time);
+    $('#kpOverlay').classList.add('is-open');
+    renderMarks();
+  }
+
+  function closeKpCard(){
+    $('#kpOverlay').classList.remove('is-open');
+  }
+
+  $('#kpOvContinue').addEventListener('click', function(){
+    closeKpCard();
+    setPlaying(true);
+  });
+
+  var kpTipTimer = null;
+  function showKpTip(kp){
+    $('#kpTipTitle').textContent = kp.title;
+    $('#kpTipDesc').textContent = kp.content || '';
+    $('#kpTip').classList.add('is-open');
+    if(kpTipTimer) clearTimeout(kpTipTimer);
+    kpTipTimer = setTimeout(function(){ $('#kpTip').classList.remove('is-open'); }, 4500);
+  }
+
+  function renderKpTable(){
+    var tbody = $('#kpTbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    if($('#kpCountTag')) $('#kpCountTag').textContent = '已插入 ' + knowledgePoints.length + ' 个知识点';
+    knowledgePoints.slice().sort(function(a, b){ return a.time - b.time; }).forEach(function(kp){
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><span class="vd-table__time vd-table__time--kp">' + fmt(kp.time) + '</span></td>' +
+        '<td class="pm-line1" title="' + kp.title + '">' + kp.title + '</td>' +
+        '<td class="pm-muted pm-line1" style="max-width:360px" title="' + (kp.content || '') + '">' + (kp.content || '—') + '</td>' +
+        '<td><span class="pm-tag ' + (kp.mode === 'toast' ? 'pm-tag--warning' : 'pm-tag--purple') + ' pm-tag--sm">' +
+          (kp.mode === 'toast' ? '浮出提示' : '暂停弹出') + '</span></td>' +
+        '<td><span class="pm-tag pm-tag--success pm-tag--sm"><span class="pm-dot"></span>已发布</span></td>' +
+        '<td><div class="vd-row-actions">' +
+          '<button class="pm-btn pm-btn--text pm-btn--sm" data-kp-locate="' + kp.id + '">定位</button>' +
+          '<button class="pm-btn pm-btn--text pm-btn--sm" data-kp-delete="' + kp.id + '">删除</button>' +
+        '</div></td>';
+      tr.querySelector('[data-kp-locate]').addEventListener('click', function(){
+        selectedKpId = kp.id;
+        seek(kp.time);
+        renderMarks();
+        showToast('已定位到 ' + fmt(kp.time) + ' 的知识点');
+      });
+      tr.querySelector('[data-kp-delete]').addEventListener('click', function(e){
+        e.stopPropagation();
+        askDeleteKp(kp.id);
+      });
+      tbody.appendChild(tr);
+    });
+    if(!knowledgePoints.length){
+      tbody.innerHTML = '<tr><td colspan="6" class="pm-muted" style="text-align:center;padding:28px 0">' +
+        '暂无知识点，点击工具条「插入知识点」创建</td></tr>';
+    }
   }
 
   /* ---------- 互动点详情 ---------- */
@@ -985,7 +1246,9 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   $('#addQuizBtn2').addEventListener('click', openDialog);
   $$('[data-close-dialog]').forEach(function(b){ b.addEventListener('click', closeDialog); });
   $('#quizDialog').addEventListener('click', function(e){ if(e.target === this) closeDialog(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDialog(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeDialog(); closeKpDialog(); }
+  });
 
   $('#dlgConfirm').addEventListener('click', function(){
     var qText = $('#dlgQuestion').value.trim();
@@ -1017,6 +1280,49 @@ pm-page（全屏，无顶部导航与左侧功能栏）
     showToast('互动测验已插入 ' + fmt(t));
   });
 
+  /* ---------- 插入知识点弹窗 ---------- */
+  var kpMode = 'pause';
+
+  function openKpDialog(){
+    $('#kpCurrent').textContent = fmt(current);
+    $('#kpTime').value = fmt(current);
+    $('#kpDialog').classList.add('is-open');
+  }
+  function closeKpDialog(){ $('#kpDialog').classList.remove('is-open'); }
+
+  $$('#kpModes .dlg-type').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $$('#kpModes .dlg-type').forEach(function(b){ b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      kpMode = btn.dataset.mode;
+    });
+  });
+
+  $('#addKpBtn').addEventListener('click', openKpDialog);
+  $$('[data-close-kp]').forEach(function(b){ b.addEventListener('click', closeKpDialog); });
+  $('#kpDialog').addEventListener('click', function(e){ if(e.target === this) closeKpDialog(); });
+
+  $('#kpConfirm').addEventListener('click', function(){
+    var title = $('#kpTitle').value.trim();
+    var content = $('#kpContent').value.trim();
+    var tag = $('#kpTag').value.trim();
+    var t = parseTime($('#kpTime').value.trim());
+    if(!title){ showToast('请填写知识点标题'); return; }
+    if(!content){ showToast('请填写知识点内容'); return; }
+    if(t === null){ showToast('时间点格式应为 mm:ss，且在视频时长内'); return; }
+
+    var id = knowledgePoints.length ? Math.max.apply(null, knowledgePoints.map(function(kp){ return kp.id; })) + 1 : 1;
+    knowledgePoints.push({ id: id, time: t, title: title, content: content, tag: tag || '未分类', mode: kpMode });
+    useSavedTimes = true;
+    markDirty();
+    selectedKpId = id;
+    renderMarks();
+    renderKpTable();
+    seek(t);
+    closeKpDialog();
+    showToast('知识点已插入 ' + fmt(t) + '，发布后学生端同步');
+  });
+
   /* ---------- Toast ---------- */
   var toastTimer = null;
   function showToast(msg){
@@ -1027,20 +1333,32 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   }
 
   /* ---------- 其他入口 ---------- */
-  /* ---------- 删除互动点 ---------- */
-  var pendingDeleteId = null;
+  /* ---------- 删除互动点 / 知识点 ---------- */
+  var pendingDelete = null;
 
   function askDelete(id){
     var q = quizzes.filter(function(x){ return x.id === id; })[0];
     if(!q) return;
-    pendingDeleteId = id;
-    $('#delTime').textContent = fmt(q.time);
+    pendingDelete = { kind: 'quiz', id: id };
+    $('#delDialog').querySelector('.pm-dialog__title').textContent = '删除互动点';
+    $('#delText').innerHTML = '确定删除 <b id="delTime">' + fmt(q.time) + '</b> 处的互动点吗？' +
+      '删除后学生端将同步移除该题目，且不可恢复。';
+    $('#delDialog').classList.add('is-open');
+  }
+
+  function askDeleteKp(id){
+    var kp = knowledgePoints.filter(function(x){ return x.id === id; })[0];
+    if(!kp) return;
+    pendingDelete = { kind: 'kp', id: id };
+    $('#delDialog').querySelector('.pm-dialog__title').textContent = '删除知识点';
+    $('#delText').innerHTML = '确定删除 <b id="delTime">' + fmt(kp.time) + '</b> 处的知识点「' + kp.title + '」吗？' +
+      '删除后学生端将同步移除该知识点，且不可恢复。';
     $('#delDialog').classList.add('is-open');
   }
 
   function closeDel(){
     $('#delDialog').classList.remove('is-open');
-    pendingDeleteId = null;
+    pendingDelete = null;
   }
 
   function clearDetail(){
@@ -1053,10 +1371,22 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   }
 
   $('#delConfirm').addEventListener('click', function(){
-    if(pendingDeleteId === null) return;
-    var delId = pendingDeleteId;
-    quizzes = quizzes.filter(function(q){ return q.id !== delId; });
+    if(!pendingDelete) return;
+    var target = pendingDelete;
     closeDel();
+
+    if(target.kind === 'kp'){
+      knowledgePoints = knowledgePoints.filter(function(kp){ return kp.id !== target.id; });
+      if(selectedKpId === target.id) selectedKpId = null;
+      markDirty();
+      renderMarks();
+      renderKpTable();
+      showToast('知识点已删除，发布后学生端同步更新');
+      return;
+    }
+
+    var delId = target.id;
+    quizzes = quizzes.filter(function(q){ return q.id !== delId; });
     markDirty();
     if(!quizzes.length){
       clearDetail();
@@ -1097,6 +1427,7 @@ pm-page（全屏，无顶部导航与左侧功能栏）
   buildDlgOptions();
   renderMarks();
   renderTable();
+  renderKpTable();
   if(quizzes.length) selectQuiz(quizzes[0].id); else clearDetail();
   updateTimeUI();
   if(video.readyState >= 1){
